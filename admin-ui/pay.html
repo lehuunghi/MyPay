@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Thanh toán · Mypay</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef4f3;color:#143d36;font:16px/1.5 system-ui,sans-serif;min-height:100svh;display:grid;place-items:center;padding:20px 12px}
+main{background:white;width:min(100%,440px);padding:26px;border:1px solid #d9e5e1;border-radius:24px;box-shadow:0 18px 60px #0c413516;text-align:center;overflow-wrap:anywhere}
+header{display:flex;justify-content:center;align-items:center;gap:12px;font-size:19px;font-weight:650}
+#logo{width:45px;height:45px;border-radius:12px;object-fit:contain}
+h1{font-size:32px;letter-spacing:-1px;margin:16px 0 6px}
+#status{display:inline-block;padding:6px 13px;border-radius:20px;background:#e0f5ea;color:#135e48;font-weight:600;font-size:14px}
+#qr{display:block;width:min(100%,286px);margin:12px auto}
+dl{margin:16px 0 0;text-align:left}dl div{padding:10px 0;display:flex;justify-content:space-between;gap:10px;border-top:1px solid #e1eae8}
+dt,footer{color:#55736b;font-size:14px}dd{font-weight:600;text-align:right;margin:0}button{border:0;border-radius:10px;background:#125c50;color:white;padding:12px;width:100%;font:inherit;cursor:pointer}
+footer{margin-top:16px}#test{background:#fff0ce;padding:10px;color:#804009;border-radius:10px}
+</style>
+<script src="/pay.js" defer></script>
+</head>
+<body>
+<main>
+<header><img id="logo" alt="" hidden><span id="shop">Mypay</span></header>
+<p hidden id="test">Giao dịch thử nghiệm · Không chuyển tiền thật</p>
+<h1 id="amount"></h1>
+<div id="status" role="status">Đang kiểm tra đơn hàng…</div>
+<section id="details" hidden>
+<img id="qr" alt="Mã QR thanh toán" referrerpolicy="no-referrer">
+<dl>
+<div><dt>Ngân hàng</dt><dd id="bank"></dd></div>
+<div><dt>Số tài khoản</dt><dd id="account"></dd></div>
+<div><dt>Người nhận</dt><dd id="name"></dd></div>
+<div><dt>Nội dung</dt><dd id="code"></dd></div>
+</dl>
+<button id="copy">Sao chép nội dung</button>
+</section>
+<footer id="hint">Mypay</footer>
+</main>
+</body></html>

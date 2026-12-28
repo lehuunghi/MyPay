@@ -1,0 +1,186 @@
+[
+ {
+  "name": "mapping",
+  "config": {
+   "name": "bank_1",
+   "type": "TECHCOMBANK",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123 456 789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100
+  },
+  "transactions": [
+   {
+    "id": "tx-1",
+    "arrangementId": "arr-1",
+    "reference": "FT1\\BNK",
+    "description": "A CHUYEN",
+    "creditDebitIndicator": "CRDT",
+    "transactionAmountCurrency": {
+     "amount": "11568",
+     "currencyCode": "VND"
+    },
+    "creationTime": "2026-06-13T16:18:32+07:00",
+    "additions": {
+     "additionalInfo": "{\"PAY.DETAILS\":\"PAYABC123\"}"
+    }
+   },
+   {
+    "arrangementId": "arr-1",
+    "reference": "FT1\\BNK",
+    "description": "A CHUYEN",
+    "creditDebitIndicator": "CRDT",
+    "transactionAmountCurrency": {
+     "amount": "11568",
+     "currencyCode": "VND"
+    },
+    "creationTime": "2026-06-13T16:18:32+07:00",
+    "additions": {
+     "additionalInfo": "{\"PAY.DETAILS\":\"PAYABC123\"}"
+    }
+   },
+   {
+    "id": "t2",
+    "arrangementId": "arr-1",
+    "reference": "FT1\\BNK",
+    "description": "A CHUYEN",
+    "creditDebitIndicator": "DBIT",
+    "transactionAmountCurrency": {
+     "amount": "11568",
+     "currencyCode": "VND"
+    },
+    "creationTime": "2026-06-13T16:18:32+07:00",
+    "additions": {
+     "additionalInfo": "{\"PAY.DETAILS\":\"PAYABC123\"}"
+    }
+   },
+   {
+    "id": "t3",
+    "arrangementId": "arr-1",
+    "reference": "FT1\\BNK",
+    "description": "A CHUYEN",
+    "transactionAmountCurrency": {
+     "amount": "11568",
+     "currencyCode": "VND"
+    },
+    "creationTime": "2026-06-13T16:18:32+07:00",
+    "additions": {
+     "creditAcctNo": "123-456-789",
+     "additionalInfo": "not json"
+    },
+    "category": "Income"
+   },
+   {
+    "id": "t4",
+    "arrangementId": "arr-2",
+    "reference": "FT1\\BNK",
+    "description": "A CHUYEN",
+    "creditDebitIndicator": "CRDT",
+    "transactionAmountCurrency": {
+     "amount": "11568",
+     "currencyCode": "VND"
+    },
+    "creationTime": "2026-06-13T16:18:32+07:00",
+    "additions": {
+     "additionalInfo": "{\"PAY.DETAILS\":\"PAYABC123\"}"
+    }
+   },
+   {
+    "id": "t5",
+    "arrangementId": "arr-1",
+    "creditDebitIndicator": "CRDT",
+    "transactionAmountCurrency": {
+     "amount": "11568",
+     "currencyCode": "VND"
+    },
+    "additions": {
+     "additionalInfo": "{\"PAY.DETAILS\":\"PAYABC123\"}"
+    },
+    "valueDate": "2026-06-12"
+   },
+   {
+    "id": "t6",
+    "arrangementId": "arr-1",
+    "reference": "FT1\\BNK",
+    "description": "A CHUYEN",
+    "creationTime": "2026-06-13T16:18:32+07:00",
+    "additions": {
+     "additionalInfo": "{\"PAY.DETAILS\":\"PAYABC123\"}"
+    },
+    "type": "CRDT"
+   },
+   {
+    "id": "t7",
+    "arrangementId": "arr-1",
+    "reference": "FT1\\BNK",
+    "description": "A CHUYEN",
+    "creditDebitIndicator": "CRDT",
+    "transactionAmountCurrency": {
+     "amount": "11568",
+     "currencyCode": "VND"
+    },
+    "creationTime": "2026-06-13T16:18:32+07:00",
+    "additions": {
+     "creditAcctNo": "999"
+    }
+   }
+  ],
+  "arrangements": [
+   {
+    "id": "arr-1",
+    "BBAN": "123456789"
+   },
+   {
+    "id": "arr-2",
+    "number": "888"
+   },
+   {
+    "BBAN": "123456789"
+   }
+  ],
+  "payments": [
+   {
+    "transaction_id": "techcombank-tx-1",
+    "amount": 11568,
+    "content": "A CHUYEN PAYABC123 FT1\\BNK",
+    "date": "2026-06-13T09:18:32.000Z",
+    "account_receiver": "123 456 789",
+    "gate": "TECHCOMBANK"
+   },
+   {
+    "transaction_id": "techcombank-FT1\\BNK",
+    "amount": 11568,
+    "content": "A CHUYEN PAYABC123 FT1\\BNK",
+    "date": "2026-06-13T09:18:32.000Z",
+    "account_receiver": "123 456 789",
+    "gate": "TECHCOMBANK"
+   },
+   {
+    "transaction_id": "techcombank-t3",
+    "amount": 11568,
+    "content": "A CHUYEN FT1\\BNK",
+    "date": "2026-06-13T09:18:32.000Z",
+    "account_receiver": "123 456 789",
+    "gate": "TECHCOMBANK"
+   },
+   {
+    "transaction_id": "techcombank-t5",
+    "amount": 11568,
+    "content": "PAYABC123",
+    "date": "2026-06-11T17:00:00.000Z",
+    "account_receiver": "123 456 789",
+    "gate": "TECHCOMBANK"
+   },
+   {
+    "transaction_id": "techcombank-t6",
+    "amount": 0,
+    "content": "A CHUYEN PAYABC123 FT1\\BNK",
+    "date": "2026-06-13T09:18:32.000Z",
+    "account_receiver": "123 456 789",
+    "gate": "TECHCOMBANK"
+   }
+  ]
+ }
+]

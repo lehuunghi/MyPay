@@ -1,0 +1,31 @@
+# Checked in CI by cargo-deny: https://embarkstudios.github.io/cargo-deny
+[advisories]
+version = 2
+ignore = [
+    # Unmaintained, with no known vulnerability. Moving to jiff touches every bank parser.
+    "RUSTSEC-2026-0543",
+]
+
+[licenses]
+version = 2
+# Permissive licenses, and MPL-2.0, which only covers the files of that library.
+allow = [
+    "0BSD",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "CDLA-Permissive-2.0",
+    "ISC",
+    "MIT",
+    "MPL-2.0",
+    "Unicode-3.0",
+    "Zlib",
+]
+
+[bans]
+multiple-versions = "allow"
+wildcards = "deny"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

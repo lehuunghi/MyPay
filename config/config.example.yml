@@ -1,0 +1,137 @@
+# Write passwords and tokens as plain text: Mypay encrypts them when it starts.
+
+# Easier on the dashboard, page Notifications.
+bots:
+  test_telegram_bot:
+    type: 'TELEGRAM'
+    token: '--'
+    chat_chanel_id: '222'
+    # Optional, for every type:
+    # enabled: true
+    # language: vi # or en, the default
+    # payments: true
+    # alerts: true # when a bank stops working or works again
+    # min_amount: 100000
+    # report_hour: 21 # summary of the day, 0-23 in Vietnam
+    conditions:
+      content_regex: '.*?'
+      account_regex: '.*?'
+    # Telegram only:
+    # these users can use /stopCron and /startCron
+    admin_ids:
+      - '123456789'
+  test_discord_bot:
+    type: 'DISCORD'
+    token: '--'
+    chat_chanel_id: '111'
+    conditions:
+      content_regex: '.*?'
+      account_regex: '.*?'
+  test_email:
+    type: 'EMAIL'
+    token: '--' # password of the mailbox; Gmail needs an app password
+    mail:
+      address: 'you@gmail.com'
+      host: 'smtp.gmail.com'
+      port: 465
+      to: ['you@gmail.com']
+webhooks:
+  test_webhook:
+    url: 'http://localhost:4000/api/payment/callback'
+    token: 'local-webhook-token'
+    conditions:
+      content_regex: '.*?'
+      account_regex: '^456$'
+proxies:
+  proxy_1:
+    schema: 'http'
+    ip: '127.0.0.1'
+    port: '60000'
+    username: ''
+    password: ''
+    change_url: ''
+    change_interval_in_sec: 1800
+  proxy_2:
+    schema: 'https'
+    ip: '0.0.0.0'
+    port: '11222'
+    username: 'proxyusername'
+    password: 'proxypass'
+    change_url: ''
+    change_interval_in_sec: 1800
+
+gateways:
+  tp_bank_1:
+    type: 'TPBANK'
+    enabled: true
+    password: 'PASSWORD'
+    account: 'ACCOUNT_NUMBER'
+    login_id: 'USERNAME'
+    device_id: 'abcxyz'
+    repeat_interval_in_sec: 30
+    proxy: 'proxy_1'
+    get_transaction_day_limit: 7
+    get_transaction_count_limit: 10
+  mb_bank_1:
+    type: 'MBBANK'
+    enabled: true
+    password: 'PASSWORD'
+    account: 'ACCOUNT_NUMBER'
+    account_name: 'ACCOUNT HOLDER'
+    bank_id: '970422'
+    login_id: 'USERNAME'
+    repeat_interval_in_sec: 10
+    proxy: 'proxy_1'
+  acb_bank_1:
+    type: 'ACBBANK'
+    enabled: true
+    password: 'PASSWORD'
+    account: 'ACCOUNT_NUMBER'
+    account_name: 'ACCOUNT HOLDER'
+    bank_id: '970416'
+    login_id: 'USERNAME'
+    repeat_interval_in_sec: 10
+  vcb_bank_1:
+    type: 'VCBBANK'
+    enabled: true
+    password: 'PASSWORD'
+    account: 'ACCOUNT_NUMBER'
+    account_name: 'ACCOUNT HOLDER'
+    bank_id: '970436'
+    login_id: 'USERNAME'
+    device_id: 'DEVICE_ID_VERIFIED_BY_VIETCOMBANK'
+    user_agent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.56 Safari/537.36'
+    repeat_interval_in_sec: 10
+    get_transaction_day_limit: 14
+    get_transaction_count_limit: 100
+  techcombank_1:
+    type: 'TECHCOMBANK'
+    enabled: true
+    login_id: 'USERNAME' # "Tên tài khoản" in the app, not your phone number
+    password: 'PASSWORD'
+    account: 'ACCOUNT_NUMBER'
+    account_name: 'ACCOUNT HOLDER'
+    bank_id: '970407'
+    repeat_interval_in_sec: 10
+    get_transaction_day_limit: 14
+    get_transaction_count_limit: 100
+  # VIETINBANK, BIDV, OCB and TIMO use the same fields; press "Connect" on the dashboard.
+  vpbank_1:
+    type: 'VPBANK'
+    enabled: true
+    login_id: 'KEYSHARE_CODE'
+    password: 'SHARING_PIN'
+    account: 'ACCOUNT_NUMBER'
+    account_name: 'ACCOUNT HOLDER'
+    bank_id: '970432'
+    repeat_interval_in_sec: 10
+    get_transaction_day_limit: 14
+    get_transaction_count_limit: 100
+
+# Written by Settings on the dashboard. Without this section, GATEWAY_AUTO_CRON
+# and PAYMENT_FAST_SCAN_INTERVAL_SEC are used.
+# settings:
+#   scan:
+#     order_interval_in_sec: 5 # while a payment is expected: 3-60, 0 turns it off
+#     continuous: true # scan all the time
+#     continuous_interval_in_sec: null # 5-3600, null uses repeat_interval_in_sec

@@ -1,0 +1,16 @@
+# Settings shared by both languages. build.sh sets the folder and language of each.
+[book]
+title = "Mypay"
+authors = ["NamHuynh208"]
+
+[output.html]
+no-section-label = true
+default-theme = "light"
+preferred-dark-theme = "navy"
+git-repository-url = "https://github.com/lehuunghi/MyPay"
+additional-css = ["site.css"]
+additional-js = ["language.js"]
+input-404 = ""
+
+[output.html.print]
+enable = false

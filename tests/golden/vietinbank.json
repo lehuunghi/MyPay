@@ -1,0 +1,714 @@
+[
+ {
+  "name": "wrong captcha, login, history",
+  "config": {
+   "name": "bank_1",
+   "type": "VIETINBANK",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100
+  },
+  "ops": [
+   [
+    "111111",
+    "222222"
+   ],
+   "history"
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api-ipay.vietinbank.vn/api/get-captcha/<captcha>",
+     "headers": {
+      "accept": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "origin": "https://ipay.vietinbank.vn",
+      "referer": "https://ipay.vietinbank.vn/"
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "image/svg+xml"
+     },
+     "body": "<svg>1</svg>"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://api-ipay.vietinbank.vn/ipay/wa/signIn",
+     "headers": {
+      "accept": "application/json",
+      "content-type": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "origin": "https://ipay.vietinbank.vn",
+      "referer": "https://ipay.vietinbank.vn/"
+     },
+     "body": null,
+     "plain": "{\"userName\":\"0900000000\",\"accessCode\":\"p@ss 'w\\\"ord&=đ\",\"captchaCode\":\"111111\",\"captchaId\":\"<captcha>\",\"browserInfo\":\"Chrome-147\",\"clientInfo\":\"127.0.0.1;Windows\",\"deviceIdentity\":\"e6bacbf1a02f14d1c4ea59d95552f9f0f12d7d43728fbf8fc69e64515a2e7628\",\"screenResolution\":\"1440x900\",\"lang\":\"vi\",\"channel\":\"IB\",\"requestId\":\"<random>|<ms>\",\"signature\":\"<signature>\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"error\":true,\"errorCode\":\"INVALID_CAPTCHA\"}"
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api-ipay.vietinbank.vn/api/get-captcha/<captcha>",
+     "headers": {
+      "accept": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "origin": "https://ipay.vietinbank.vn",
+      "referer": "https://ipay.vietinbank.vn/"
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "image/svg+xml"
+     },
+     "body": "<svg>1</svg>"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://api-ipay.vietinbank.vn/ipay/wa/signIn",
+     "headers": {
+      "accept": "application/json",
+      "content-type": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "origin": "https://ipay.vietinbank.vn",
+      "referer": "https://ipay.vietinbank.vn/"
+     },
+     "body": null,
+     "plain": "{\"userName\":\"0900000000\",\"accessCode\":\"p@ss 'w\\\"ord&=đ\",\"captchaCode\":\"222222\",\"captchaId\":\"<captcha>\",\"browserInfo\":\"Chrome-147\",\"clientInfo\":\"127.0.0.1;Windows\",\"deviceIdentity\":\"e6bacbf1a02f14d1c4ea59d95552f9f0f12d7d43728fbf8fc69e64515a2e7628\",\"screenResolution\":\"1440x900\",\"lang\":\"vi\",\"channel\":\"IB\",\"requestId\":\"<random>|<ms>\",\"signature\":\"<signature>\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"error\":false,\"sessionId\":\"SESSION\"}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://api-ipay.vietinbank.vn/ipay/wa/getEntitiesAndAccounts",
+     "headers": {
+      "accept": "application/json",
+      "content-type": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "origin": "https://ipay.vietinbank.vn",
+      "referer": "https://ipay.vietinbank.vn/"
+     },
+     "body": null,
+     "plain": "{\"lang\":\"vi\",\"channel\":\"IB\",\"requestId\":\"<random>|<ms>\",\"sessionId\":\"SESSION\",\"signature\":\"<signature>\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"error\":false,\"accounts\":[{\"number\":\"1\"},{\"number\":\"123456789\"}]}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://api-ipay.vietinbank.vn/ipay/wa/getHistTransactions",
+     "headers": {
+      "accept": "application/json",
+      "content-type": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "origin": "https://ipay.vietinbank.vn",
+      "referer": "https://ipay.vietinbank.vn/"
+     },
+     "body": null,
+     "plain": "{\"accountNumber\":\"123456789\",\"startDate\":\"<from YYYY-MM-DD>\",\"endDate\":\"<today YYYY-MM-DD>\",\"maxResult\":\"100\",\"pageNumber\":\"0\",\"searchFromAmt\":\"\",\"searchToAmt\":\"\",\"searchKey\":\"\",\"tranType\":\"\",\"lang\":\"vi\",\"channel\":\"IB\",\"requestId\":\"<random>|<ms>\",\"sessionId\":\"SESSION\",\"signature\":\"<signature>\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"error\":false,\"transactions\":[{\"trxId\":\"T1\",\"dorC\":\"C\",\"amount\":\"10,000\",\"currency\":\"VND\",\"remark\":\"MYPAY 1\",\"processDate\":\"24-10-2026 10:20:30\"},{\"trxId\":\"T2\",\"dorC\":\"D\",\"amount\":\"10,000\",\"currency\":\"VND\",\"remark\":\"MYPAY 1\",\"processDate\":\"24-10-2026 10:20:30\"},{\"trxId\":\"T3\",\"dorC\":\"c\",\"amount\":20000,\"currency\":\"VND\",\"remark\":\"MYPAY 1\",\"processDate\":\"24/10/2026 10:20:31\"},{\"trxId\":\"T4\",\"dorC\":\"C\",\"amount\":\"10,000\",\"currency\":\"USD\",\"remark\":\"MYPAY 1\",\"processDate\":\"24-10-2026 10:20:30\"},{\"trxId\":\"T5\",\"dorC\":\"C\",\"amount\":\"10,000\",\"currency\":\"VND\",\"remark\":\"MYPAY 1\",\"processDate\":\"2026-10-24T10:20:30\"},{\"trxId\":\"T6\",\"dorC\":\"C\",\"amount\":\"10,000\",\"currency\":\"VND\",\"remark\":null,\"processDate\":\"2026-10-24T10:20:30+07:00\"},{\"trxId\":\"T7\",\"dorC\":\"C\",\"amount\":\"10,000\",\"currency\":\"VND\",\"remark\":\"MYPAY 1\"},{\"trxId\":null,\"dorC\":\"C\",\"amount\":\"10,000\",\"currency\":\"VND\",\"remark\":\"MYPAY 1\",\"processDate\":\"24-10-2026 10:20:30\"},{\"trxId\":88,\"dorC\":\"C\",\"amount\":\"10,000\",\"currency\":\"VND\",\"remark\":\"MYPAY 1\",\"processDate\":\"2026-10-24\"}]}"
+    }
+   }
+  ],
+  "payments": [
+   {
+    "transaction_id": "vietinbank-T1",
+    "amount": 10000,
+    "content": "MYPAY 1",
+    "date": "2026-10-24T03:20:30.000Z",
+    "account_receiver": "123456789",
+    "gate": "VIETINBANK"
+   },
+   {
+    "transaction_id": "vietinbank-T3",
+    "amount": 20000,
+    "content": "MYPAY 1",
+    "date": "2026-10-24T03:20:31.000Z",
+    "account_receiver": "123456789",
+    "gate": "VIETINBANK"
+   },
+   {
+    "transaction_id": "vietinbank-T5",
+    "amount": 10000,
+    "content": "MYPAY 1",
+    "date": "2026-10-24T03:20:30.000Z",
+    "account_receiver": "123456789",
+    "gate": "VIETINBANK"
+   },
+   {
+    "transaction_id": "vietinbank-T6",
+    "amount": 10000,
+    "content": "",
+    "date": "2026-10-24T03:20:30.000Z",
+    "account_receiver": "123456789",
+    "gate": "VIETINBANK"
+   },
+   {
+    "transaction_id": "vietinbank-88",
+    "amount": 10000,
+    "content": "MYPAY 1",
+    "date": "2026-10-23T17:00:00.000Z",
+    "account_receiver": "123456789",
+    "gate": "VIETINBANK"
+   }
+  ],
+  "connected": true
+ },
+ {
+  "name": "wrong captcha three times",
+  "config": {
+   "name": "bank_1",
+   "type": "VIETINBANK",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100
+  },
+  "ops": [
+   [
+    "1",
+    "2",
+    "3"
+   ]
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api-ipay.vietinbank.vn/api/get-captcha/<captcha>",
+     "headers": {
+      "accept": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "origin": "https://ipay.vietinbank.vn",
+      "referer": "https://ipay.vietinbank.vn/"
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "image/svg+xml"
+     },
+     "body": "<svg>1</svg>"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://api-ipay.vietinbank.vn/ipay/wa/signIn",
+     "headers": {
+      "accept": "application/json",
+      "content-type": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "origin": "https://ipay.vietinbank.vn",
+      "referer": "https://ipay.vietinbank.vn/"
+     },
+     "body": null,
+     "plain": "{\"userName\":\"0900000000\",\"accessCode\":\"p@ss 'w\\\"ord&=đ\",\"captchaCode\":\"1\",\"captchaId\":\"<captcha>\",\"browserInfo\":\"Chrome-147\",\"clientInfo\":\"127.0.0.1;Windows\",\"deviceIdentity\":\"e6bacbf1a02f14d1c4ea59d95552f9f0f12d7d43728fbf8fc69e64515a2e7628\",\"screenResolution\":\"1440x900\",\"lang\":\"vi\",\"channel\":\"IB\",\"requestId\":\"<random>|<ms>\",\"signature\":\"<signature>\"}"
+    },
+    "response": {
+     "status": 400,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"error\":true,\"errorCode\":\"CAPTCHA_X\"}"
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api-ipay.vietinbank.vn/api/get-captcha/<captcha>",
+     "headers": {
+      "accept": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "origin": "https://ipay.vietinbank.vn",
+      "referer": "https://ipay.vietinbank.vn/"
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "image/svg+xml"
+     },
+     "body": "<svg>1</svg>"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://api-ipay.vietinbank.vn/ipay/wa/signIn",
+     "headers": {
+      "accept": "application/json",
+      "content-type": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "origin": "https://ipay.vietinbank.vn",
+      "referer": "https://ipay.vietinbank.vn/"
+     },
+     "body": null,
+     "plain": "{\"userName\":\"0900000000\",\"accessCode\":\"p@ss 'w\\\"ord&=đ\",\"captchaCode\":\"2\",\"captchaId\":\"<captcha>\",\"browserInfo\":\"Chrome-147\",\"clientInfo\":\"127.0.0.1;Windows\",\"deviceIdentity\":\"e6bacbf1a02f14d1c4ea59d95552f9f0f12d7d43728fbf8fc69e64515a2e7628\",\"screenResolution\":\"1440x900\",\"lang\":\"vi\",\"channel\":\"IB\",\"requestId\":\"<random>|<ms>\",\"signature\":\"<signature>\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"error\":true,\"errorCode\":\"CAPTCHA_X\"}"
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api-ipay.vietinbank.vn/api/get-captcha/<captcha>",
+     "headers": {
+      "accept": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "origin": "https://ipay.vietinbank.vn",
+      "referer": "https://ipay.vietinbank.vn/"
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "image/svg+xml"
+     },
+     "body": "<svg>1</svg>"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://api-ipay.vietinbank.vn/ipay/wa/signIn",
+     "headers": {
+      "accept": "application/json",
+      "content-type": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "origin": "https://ipay.vietinbank.vn",
+      "referer": "https://ipay.vietinbank.vn/"
+     },
+     "body": null,
+     "plain": "{\"userName\":\"0900000000\",\"accessCode\":\"p@ss 'w\\\"ord&=đ\",\"captchaCode\":\"3\",\"captchaId\":\"<captcha>\",\"browserInfo\":\"Chrome-147\",\"clientInfo\":\"127.0.0.1;Windows\",\"deviceIdentity\":\"e6bacbf1a02f14d1c4ea59d95552f9f0f12d7d43728fbf8fc69e64515a2e7628\",\"screenResolution\":\"1440x900\",\"lang\":\"vi\",\"channel\":\"IB\",\"requestId\":\"<random>|<ms>\",\"signature\":\"<signature>\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"error\":true,\"errorCode\":\"CAPTCHA_X\"}"
+    }
+   }
+  ],
+  "error": "Wrong VietinBank captcha 3 times, connect again",
+  "connected": false
+ },
+ {
+  "name": "wrong password",
+  "config": {
+   "name": "bank_1",
+   "type": "VIETINBANK",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100
+  },
+  "ops": [
+   [
+    "1"
+   ]
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api-ipay.vietinbank.vn/api/get-captcha/<captcha>",
+     "headers": {
+      "accept": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "origin": "https://ipay.vietinbank.vn",
+      "referer": "https://ipay.vietinbank.vn/"
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "image/svg+xml"
+     },
+     "body": "<svg>1</svg>"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://api-ipay.vietinbank.vn/ipay/wa/signIn",
+     "headers": {
+      "accept": "application/json",
+      "content-type": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "origin": "https://ipay.vietinbank.vn",
+      "referer": "https://ipay.vietinbank.vn/"
+     },
+     "body": null,
+     "plain": "{\"userName\":\"0900000000\",\"accessCode\":\"p@ss 'w\\\"ord&=đ\",\"captchaCode\":\"1\",\"captchaId\":\"<captcha>\",\"browserInfo\":\"Chrome-147\",\"clientInfo\":\"127.0.0.1;Windows\",\"deviceIdentity\":\"e6bacbf1a02f14d1c4ea59d95552f9f0f12d7d43728fbf8fc69e64515a2e7628\",\"screenResolution\":\"1440x900\",\"lang\":\"vi\",\"channel\":\"IB\",\"requestId\":\"<random>|<ms>\",\"signature\":\"<signature>\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"error\":true,\"errorCode\":\"LOGON_CREDENTIALS_REJECTED\"}"
+    }
+   }
+  ],
+  "error": "VietinBank refused the login: wrong username or password",
+  "refused": true,
+  "connected": false
+ },
+ {
+  "name": "account not found",
+  "config": {
+   "name": "bank_1",
+   "type": "VIETINBANK",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100
+  },
+  "ops": [
+   [
+    "1"
+   ]
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api-ipay.vietinbank.vn/api/get-captcha/<captcha>",
+     "headers": {
+      "accept": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "origin": "https://ipay.vietinbank.vn",
+      "referer": "https://ipay.vietinbank.vn/"
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "image/svg+xml"
+     },
+     "body": "<svg>1</svg>"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://api-ipay.vietinbank.vn/ipay/wa/signIn",
+     "headers": {
+      "accept": "application/json",
+      "content-type": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "origin": "https://ipay.vietinbank.vn",
+      "referer": "https://ipay.vietinbank.vn/"
+     },
+     "body": null,
+     "plain": "{\"userName\":\"0900000000\",\"accessCode\":\"p@ss 'w\\\"ord&=đ\",\"captchaCode\":\"1\",\"captchaId\":\"<captcha>\",\"browserInfo\":\"Chrome-147\",\"clientInfo\":\"127.0.0.1;Windows\",\"deviceIdentity\":\"e6bacbf1a02f14d1c4ea59d95552f9f0f12d7d43728fbf8fc69e64515a2e7628\",\"screenResolution\":\"1440x900\",\"lang\":\"vi\",\"channel\":\"IB\",\"requestId\":\"<random>|<ms>\",\"signature\":\"<signature>\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"error\":false,\"sessionId\":\"SESSION\"}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://api-ipay.vietinbank.vn/ipay/wa/getEntitiesAndAccounts",
+     "headers": {
+      "accept": "application/json",
+      "content-type": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "origin": "https://ipay.vietinbank.vn",
+      "referer": "https://ipay.vietinbank.vn/"
+     },
+     "body": null,
+     "plain": "{\"lang\":\"vi\",\"channel\":\"IB\",\"requestId\":\"<random>|<ms>\",\"sessionId\":\"SESSION\",\"signature\":\"<signature>\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"accounts\":[{\"number\":\"2\"}]}"
+    }
+   }
+  ],
+  "error": "This account number was not found in VietinBank iPay",
+  "connected": false
+ },
+ {
+  "name": "expired session",
+  "config": {
+   "name": "bank_1",
+   "type": "VIETINBANK",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100
+  },
+  "ops": [
+   [
+    "1"
+   ],
+   "history"
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api-ipay.vietinbank.vn/api/get-captcha/<captcha>",
+     "headers": {
+      "accept": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "origin": "https://ipay.vietinbank.vn",
+      "referer": "https://ipay.vietinbank.vn/"
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "image/svg+xml"
+     },
+     "body": "<svg>1</svg>"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://api-ipay.vietinbank.vn/ipay/wa/signIn",
+     "headers": {
+      "accept": "application/json",
+      "content-type": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "origin": "https://ipay.vietinbank.vn",
+      "referer": "https://ipay.vietinbank.vn/"
+     },
+     "body": null,
+     "plain": "{\"userName\":\"0900000000\",\"accessCode\":\"p@ss 'w\\\"ord&=đ\",\"captchaCode\":\"1\",\"captchaId\":\"<captcha>\",\"browserInfo\":\"Chrome-147\",\"clientInfo\":\"127.0.0.1;Windows\",\"deviceIdentity\":\"e6bacbf1a02f14d1c4ea59d95552f9f0f12d7d43728fbf8fc69e64515a2e7628\",\"screenResolution\":\"1440x900\",\"lang\":\"vi\",\"channel\":\"IB\",\"requestId\":\"<random>|<ms>\",\"signature\":\"<signature>\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"error\":false,\"sessionId\":\"SESSION\"}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://api-ipay.vietinbank.vn/ipay/wa/getEntitiesAndAccounts",
+     "headers": {
+      "accept": "application/json",
+      "content-type": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "origin": "https://ipay.vietinbank.vn",
+      "referer": "https://ipay.vietinbank.vn/"
+     },
+     "body": null,
+     "plain": "{\"lang\":\"vi\",\"channel\":\"IB\",\"requestId\":\"<random>|<ms>\",\"sessionId\":\"SESSION\",\"signature\":\"<signature>\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"error\":false,\"accounts\":[{\"number\":\"1\"},{\"number\":\"123456789\"}]}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://api-ipay.vietinbank.vn/ipay/wa/getHistTransactions",
+     "headers": {
+      "accept": "application/json",
+      "content-type": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "origin": "https://ipay.vietinbank.vn",
+      "referer": "https://ipay.vietinbank.vn/"
+     },
+     "body": null,
+     "plain": "{\"accountNumber\":\"123456789\",\"startDate\":\"<from YYYY-MM-DD>\",\"endDate\":\"<today YYYY-MM-DD>\",\"maxResult\":\"100\",\"pageNumber\":\"0\",\"searchFromAmt\":\"\",\"searchToAmt\":\"\",\"searchKey\":\"\",\"tranType\":\"\",\"lang\":\"vi\",\"channel\":\"IB\",\"requestId\":\"<random>|<ms>\",\"sessionId\":\"SESSION\",\"signature\":\"<signature>\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"error\":true,\"errorCode\":\"SESSION_EXPIRED\"}"
+    }
+   }
+  ],
+  "error": "The VietinBank session has expired (SESSION_EXPIRED), press \"Connect\" to log in again",
+  "connected": false
+ },
+ {
+  "name": "a page instead of data, signed out",
+  "config": {
+   "name": "bank_1",
+   "type": "VIETINBANK",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100
+  },
+  "ops": [
+   [
+    "1"
+   ],
+   "history"
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://api-ipay.vietinbank.vn/api/get-captcha/<captcha>",
+     "headers": {
+      "accept": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "origin": "https://ipay.vietinbank.vn",
+      "referer": "https://ipay.vietinbank.vn/"
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "image/svg+xml"
+     },
+     "body": "<svg>1</svg>"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://api-ipay.vietinbank.vn/ipay/wa/signIn",
+     "headers": {
+      "accept": "application/json",
+      "content-type": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "origin": "https://ipay.vietinbank.vn",
+      "referer": "https://ipay.vietinbank.vn/"
+     },
+     "body": null,
+     "plain": "{\"userName\":\"0900000000\",\"accessCode\":\"p@ss 'w\\\"ord&=đ\",\"captchaCode\":\"1\",\"captchaId\":\"<captcha>\",\"browserInfo\":\"Chrome-147\",\"clientInfo\":\"127.0.0.1;Windows\",\"deviceIdentity\":\"e6bacbf1a02f14d1c4ea59d95552f9f0f12d7d43728fbf8fc69e64515a2e7628\",\"screenResolution\":\"1440x900\",\"lang\":\"vi\",\"channel\":\"IB\",\"requestId\":\"<random>|<ms>\",\"signature\":\"<signature>\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"error\":false,\"sessionId\":\"SESSION\"}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://api-ipay.vietinbank.vn/ipay/wa/getEntitiesAndAccounts",
+     "headers": {
+      "accept": "application/json",
+      "content-type": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "origin": "https://ipay.vietinbank.vn",
+      "referer": "https://ipay.vietinbank.vn/"
+     },
+     "body": null,
+     "plain": "{\"lang\":\"vi\",\"channel\":\"IB\",\"requestId\":\"<random>|<ms>\",\"sessionId\":\"SESSION\",\"signature\":\"<signature>\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"error\":false,\"accounts\":[{\"number\":\"1\"},{\"number\":\"123456789\"}]}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://api-ipay.vietinbank.vn/ipay/wa/getHistTransactions",
+     "headers": {
+      "accept": "application/json",
+      "content-type": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "origin": "https://ipay.vietinbank.vn",
+      "referer": "https://ipay.vietinbank.vn/"
+     },
+     "body": null,
+     "plain": "{\"accountNumber\":\"123456789\",\"startDate\":\"<from YYYY-MM-DD>\",\"endDate\":\"<today YYYY-MM-DD>\",\"maxResult\":\"100\",\"pageNumber\":\"0\",\"searchFromAmt\":\"\",\"searchToAmt\":\"\",\"searchKey\":\"\",\"tranType\":\"\",\"lang\":\"vi\",\"channel\":\"IB\",\"requestId\":\"<random>|<ms>\",\"sessionId\":\"SESSION\",\"signature\":\"<signature>\"}"
+    },
+    "response": {
+     "status": 403,
+     "headers": {
+      "content-type": "text/html"
+     },
+     "body": "<html>"
+    }
+   }
+  ],
+  "error": "Unexpected response from VietinBank (HTTP 403)",
+  "connected": false
+ }
+]

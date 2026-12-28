@@ -1,0 +1,9 @@
+*
+!Cargo.toml
+!Cargo.lock
+!src/
+!admin-ui/
+!public/
+!assets/
+!LICENSE
+!scripts/docker-entrypoint.sh

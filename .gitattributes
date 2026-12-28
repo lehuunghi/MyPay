@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.jpg binary
+*.onnx binary
+/CLAUDE.md export-ignore
+/tests/golden/*.json linguist-generated

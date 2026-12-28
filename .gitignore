@@ -1,0 +1,31 @@
+/target
+/memory/
+.env*
+!.env.example
+!.env.vps.example
+/config/*
+!/config/config.example.yml
+/.browser-data/
+/.admin-data/
+/npm/bin/
+/mypay
+/mypay.exe
+/mypay.pid
+/npm/*.tgz
+node_modules/
+*.log
+.DS_Store
+.idea/
+.vscode/
+/.claude/settings.local.json
+
+# examples
+/examples/**/.next/
+/examples/**/shop.db*
+/examples/**/package-lock.json
+/examples/**/next-env.d.ts
+
+# documentation site
+/site/src/
+/site/out/
+/site/theme/

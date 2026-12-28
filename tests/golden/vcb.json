@@ -1,0 +1,728 @@
+[
+ {
+  "name": "wrong captcha, login, two pages",
+  "config": {
+   "name": "bank_1",
+   "type": "VCBBANK",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100,
+   "device_id": "BROWSER-ID",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.56 Safari/537.36"
+  },
+  "ops": [
+   "history"
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://digiapp.vietcombank.com.vn/utility-service/v2/captcha/MASS/<uuid>",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.56 Safari/537.36",
+      "referer": "https://vcbdigibank.vietcombank.com.vn/"
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "image/jpeg"
+     },
+     "body": "JPG"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://digiapp.vietcombank.com.vn/authen-service/v1/login",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json",
+      "x-request-id": "<ms+random>f7af",
+      "x-channel": "Web",
+      "x-lim-id": "435c8a952e5931686d6615f40cef6eb448318b12778642cf6b0e77a3718a6351",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.56 Safari/537.36",
+      "accept-language": "vi",
+      "referer": "https://vcbdigibank.vietcombank.com.vn/",
+      "origin": "https://vcbdigibank.vietcombank.com.vn"
+     },
+     "body": null,
+     "outer": {
+      "d": "<d>",
+      "k": "<k>"
+     },
+     "plain": "{\"clientPubKey\":\"<key>\",\"captchaToken\":\"<uuid>\",\"captchaValue\":\"12345\",\"password\":\"p@ss 'w\\\"ord&=đ\",\"user\":\"0900000000\",\"browserId\":\"BROWSER-ID\",\"mid\":6,\"lang\":\"vi\",\"E\":null,\"sessionId\":null,\"DT\":\"WINDOWS_WEB\",\"PM\":\"Chrome\",\"OV\":\"147.0.7727.56\",\"appVersion\":\"\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"code\":\"0111\",\"des\":\"sai captcha\"}"
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://digiapp.vietcombank.com.vn/utility-service/v2/captcha/MASS/<uuid>",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.56 Safari/537.36",
+      "referer": "https://vcbdigibank.vietcombank.com.vn/"
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "image/jpeg"
+     },
+     "body": "JPG"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://digiapp.vietcombank.com.vn/authen-service/v1/login",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json",
+      "x-request-id": "<ms+random>f7af",
+      "x-channel": "Web",
+      "x-lim-id": "435c8a952e5931686d6615f40cef6eb448318b12778642cf6b0e77a3718a6351",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.56 Safari/537.36",
+      "accept-language": "vi",
+      "referer": "https://vcbdigibank.vietcombank.com.vn/",
+      "origin": "https://vcbdigibank.vietcombank.com.vn"
+     },
+     "body": null,
+     "outer": {
+      "d": "<d>",
+      "k": "<k>"
+     },
+     "plain": "{\"clientPubKey\":\"<key>\",\"captchaToken\":\"<uuid>\",\"captchaValue\":\"12345\",\"password\":\"p@ss 'w\\\"ord&=đ\",\"user\":\"0900000000\",\"browserId\":\"BROWSER-ID\",\"mid\":6,\"lang\":\"vi\",\"E\":null,\"sessionId\":null,\"DT\":\"WINDOWS_WEB\",\"PM\":\"Chrome\",\"OV\":\"147.0.7727.56\",\"appVersion\":\"\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"code\":\"00\",\"sessionId\":\"SESSION\",\"userInfo\":{\"cif\":\"CIF\",\"mobileId\":\"MOBILE\",\"clientId\":\"CLIENT\"}}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://digiapp.vietcombank.com.vn/bank-service/v1/transaction-history",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json",
+      "x-request-id": "<ms+random>5653",
+      "x-channel": "Web",
+      "x-lim-id": "278d9454a1dbb937fbb451063602ace22e2d75a8b92945a27a8f7f943b0f8528",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.56 Safari/537.36",
+      "accept-language": "vi",
+      "referer": "https://vcbdigibank.vietcombank.com.vn/",
+      "origin": "https://vcbdigibank.vietcombank.com.vn"
+     },
+     "body": null,
+     "outer": {
+      "d": "<d>",
+      "k": "<k>"
+     },
+     "plain": "{\"clientPubKey\":\"<key>\",\"accountNo\":\"123456789\",\"accountType\":\"D\",\"fromDate\":\"<from DD/MM/YYYY>\",\"toDate\":\"<today DD/MM/YYYY>\",\"pageIndex\":0,\"lengthInPage\":100,\"mid\":14,\"lang\":\"vi\",\"user\":\"0900000000\",\"cif\":\"CIF\",\"mobileId\":\"MOBILE\",\"clientId\":\"CLIENT\",\"browserId\":\"BROWSER-ID\",\"E\":null,\"sessionId\":\"SESSION\",\"DT\":\"WINDOWS_WEB\",\"PM\":\"Chrome\",\"OV\":\"147.0.7727.56\",\"appVersion\":\"\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"code\":\"00\",\"nextIndex\":\"1\",\"transactions\":[{\"Reference\":\"5078 - A1\",\"CD\":\"+\",\"Amount\":\"1,000,000\",\"Description\":\"MYPAY đ 5078 - A1\",\"PostingDate\":\"2026-10-12\",\"PostingTime\":\"101112\"},{\"Reference\":\"5078 - B\",\"CD\":\"-\",\"Amount\":\"1,000,000\",\"Description\":\"MYPAY đ 5078 - B\",\"PostingDate\":\"2026-10-12\",\"PostingTime\":\"101112\"}]}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://digiapp.vietcombank.com.vn/bank-service/v1/transaction-history",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json",
+      "x-request-id": "<ms+random>5653",
+      "x-channel": "Web",
+      "x-lim-id": "278d9454a1dbb937fbb451063602ace22e2d75a8b92945a27a8f7f943b0f8528",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.56 Safari/537.36",
+      "accept-language": "vi",
+      "referer": "https://vcbdigibank.vietcombank.com.vn/",
+      "origin": "https://vcbdigibank.vietcombank.com.vn"
+     },
+     "body": null,
+     "outer": {
+      "d": "<d>",
+      "k": "<k>"
+     },
+     "plain": "{\"clientPubKey\":\"<key>\",\"accountNo\":\"123456789\",\"accountType\":\"D\",\"fromDate\":\"<from DD/MM/YYYY>\",\"toDate\":\"<today DD/MM/YYYY>\",\"pageIndex\":1,\"lengthInPage\":100,\"mid\":14,\"lang\":\"vi\",\"user\":\"0900000000\",\"cif\":\"CIF\",\"mobileId\":\"MOBILE\",\"clientId\":\"CLIENT\",\"browserId\":\"BROWSER-ID\",\"E\":null,\"sessionId\":\"SESSION\",\"DT\":\"WINDOWS_WEB\",\"PM\":\"Chrome\",\"OV\":\"147.0.7727.56\",\"appVersion\":\"\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"code\":\"00\",\"nextIndex\":0,\"transactions\":[{\"Reference\":\"5078 - A1\",\"CD\":\"+\",\"Amount\":\"1,000,000\",\"Description\":\"MYPAY đ 5078 - A1\",\"PostingDate\":\"2026-10-12\",\"PostingTime\":\"101112\"},{\"Reference\":\"C\",\"CD\":\"+\",\"Amount\":\"2,000\",\"Description\":\"MYPAY đ C\",\"PostingDate\":\"2026-10-12\",\"PostingTime\":\"000000\"}]}"
+    }
+   }
+  ],
+  "payments": [
+   {
+    "transaction_id": "vcbbank-5078 - A1",
+    "content": "MYPAY đ 5078 - A1",
+    "amount": 1000000,
+    "date": "2026-10-12T03:11:12.000Z",
+    "gate": "VCBBANK",
+    "account_receiver": "123456789"
+   },
+   {
+    "transaction_id": "vcbbank-C",
+    "content": "MYPAY đ C",
+    "amount": 2000,
+    "date": "2026-10-11T17:00:00.000Z",
+    "gate": "VCBBANK",
+    "account_receiver": "123456789"
+   }
+  ]
+ },
+ {
+  "name": "expired session",
+  "config": {
+   "name": "bank_1",
+   "type": "VCBBANK",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100,
+   "device_id": "BROWSER-ID",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.56 Safari/537.36"
+  },
+  "ops": [
+   "history",
+   "history"
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://digiapp.vietcombank.com.vn/utility-service/v2/captcha/MASS/<uuid>",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.56 Safari/537.36",
+      "referer": "https://vcbdigibank.vietcombank.com.vn/"
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "image/jpeg"
+     },
+     "body": "JPG"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://digiapp.vietcombank.com.vn/authen-service/v1/login",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json",
+      "x-request-id": "<ms+random>f7af",
+      "x-channel": "Web",
+      "x-lim-id": "435c8a952e5931686d6615f40cef6eb448318b12778642cf6b0e77a3718a6351",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.56 Safari/537.36",
+      "accept-language": "vi",
+      "referer": "https://vcbdigibank.vietcombank.com.vn/",
+      "origin": "https://vcbdigibank.vietcombank.com.vn"
+     },
+     "body": null,
+     "outer": {
+      "d": "<d>",
+      "k": "<k>"
+     },
+     "plain": "{\"clientPubKey\":\"<key>\",\"captchaToken\":\"<uuid>\",\"captchaValue\":\"12345\",\"password\":\"p@ss 'w\\\"ord&=đ\",\"user\":\"0900000000\",\"browserId\":\"BROWSER-ID\",\"mid\":6,\"lang\":\"vi\",\"E\":null,\"sessionId\":null,\"DT\":\"WINDOWS_WEB\",\"PM\":\"Chrome\",\"OV\":\"147.0.7727.56\",\"appVersion\":\"\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"code\":\"00\",\"sessionId\":\"SESSION\",\"userInfo\":{\"cif\":\"CIF\",\"mobileId\":\"MOBILE\",\"clientId\":\"CLIENT\"}}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://digiapp.vietcombank.com.vn/bank-service/v1/transaction-history",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json",
+      "x-request-id": "<ms+random>5653",
+      "x-channel": "Web",
+      "x-lim-id": "278d9454a1dbb937fbb451063602ace22e2d75a8b92945a27a8f7f943b0f8528",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.56 Safari/537.36",
+      "accept-language": "vi",
+      "referer": "https://vcbdigibank.vietcombank.com.vn/",
+      "origin": "https://vcbdigibank.vietcombank.com.vn"
+     },
+     "body": null,
+     "outer": {
+      "d": "<d>",
+      "k": "<k>"
+     },
+     "plain": "{\"clientPubKey\":\"<key>\",\"accountNo\":\"123456789\",\"accountType\":\"D\",\"fromDate\":\"<from DD/MM/YYYY>\",\"toDate\":\"<today DD/MM/YYYY>\",\"pageIndex\":0,\"lengthInPage\":100,\"mid\":14,\"lang\":\"vi\",\"user\":\"0900000000\",\"cif\":\"CIF\",\"mobileId\":\"MOBILE\",\"clientId\":\"CLIENT\",\"browserId\":\"BROWSER-ID\",\"E\":null,\"sessionId\":\"SESSION\",\"DT\":\"WINDOWS_WEB\",\"PM\":\"Chrome\",\"OV\":\"147.0.7727.56\",\"appVersion\":\"\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"code\":\"00\",\"nextIndex\":0,\"transactions\":[]}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://digiapp.vietcombank.com.vn/bank-service/v1/transaction-history",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json",
+      "x-request-id": "<ms+random>5653",
+      "x-channel": "Web",
+      "x-lim-id": "278d9454a1dbb937fbb451063602ace22e2d75a8b92945a27a8f7f943b0f8528",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.56 Safari/537.36",
+      "accept-language": "vi",
+      "referer": "https://vcbdigibank.vietcombank.com.vn/",
+      "origin": "https://vcbdigibank.vietcombank.com.vn"
+     },
+     "body": null,
+     "outer": {
+      "d": "<d>",
+      "k": "<k>"
+     },
+     "plain": "{\"clientPubKey\":\"<key>\",\"accountNo\":\"123456789\",\"accountType\":\"D\",\"fromDate\":\"<from DD/MM/YYYY>\",\"toDate\":\"<today DD/MM/YYYY>\",\"pageIndex\":0,\"lengthInPage\":100,\"mid\":14,\"lang\":\"vi\",\"user\":\"0900000000\",\"cif\":\"CIF\",\"mobileId\":\"MOBILE\",\"clientId\":\"CLIENT\",\"browserId\":\"BROWSER-ID\",\"E\":null,\"sessionId\":\"SESSION\",\"DT\":\"WINDOWS_WEB\",\"PM\":\"Chrome\",\"OV\":\"147.0.7727.56\",\"appVersion\":\"\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"code\":\"108\"}"
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://digiapp.vietcombank.com.vn/utility-service/v2/captcha/MASS/<uuid>",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.56 Safari/537.36",
+      "referer": "https://vcbdigibank.vietcombank.com.vn/"
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "image/jpeg"
+     },
+     "body": "JPG"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://digiapp.vietcombank.com.vn/authen-service/v1/login",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json",
+      "x-request-id": "<ms+random>f7af",
+      "x-channel": "Web",
+      "x-lim-id": "435c8a952e5931686d6615f40cef6eb448318b12778642cf6b0e77a3718a6351",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.56 Safari/537.36",
+      "accept-language": "vi",
+      "referer": "https://vcbdigibank.vietcombank.com.vn/",
+      "origin": "https://vcbdigibank.vietcombank.com.vn"
+     },
+     "body": null,
+     "outer": {
+      "d": "<d>",
+      "k": "<k>"
+     },
+     "plain": "{\"clientPubKey\":\"<key>\",\"captchaToken\":\"<uuid>\",\"captchaValue\":\"12345\",\"password\":\"p@ss 'w\\\"ord&=đ\",\"user\":\"0900000000\",\"browserId\":\"BROWSER-ID\",\"mid\":6,\"lang\":\"vi\",\"E\":null,\"sessionId\":null,\"DT\":\"WINDOWS_WEB\",\"PM\":\"Chrome\",\"OV\":\"147.0.7727.56\",\"appVersion\":\"\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"code\":\"00\",\"sessionId\":\"SESSION\",\"userInfo\":{\"cif\":\"CIF\",\"mobileId\":\"MOBILE\",\"clientId\":\"CLIENT\"}}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://digiapp.vietcombank.com.vn/bank-service/v1/transaction-history",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json",
+      "x-request-id": "<ms+random>5653",
+      "x-channel": "Web",
+      "x-lim-id": "278d9454a1dbb937fbb451063602ace22e2d75a8b92945a27a8f7f943b0f8528",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.56 Safari/537.36",
+      "accept-language": "vi",
+      "referer": "https://vcbdigibank.vietcombank.com.vn/",
+      "origin": "https://vcbdigibank.vietcombank.com.vn"
+     },
+     "body": null,
+     "outer": {
+      "d": "<d>",
+      "k": "<k>"
+     },
+     "plain": "{\"clientPubKey\":\"<key>\",\"accountNo\":\"123456789\",\"accountType\":\"D\",\"fromDate\":\"<from DD/MM/YYYY>\",\"toDate\":\"<today DD/MM/YYYY>\",\"pageIndex\":0,\"lengthInPage\":100,\"mid\":14,\"lang\":\"vi\",\"user\":\"0900000000\",\"cif\":\"CIF\",\"mobileId\":\"MOBILE\",\"clientId\":\"CLIENT\",\"browserId\":\"BROWSER-ID\",\"E\":null,\"sessionId\":\"SESSION\",\"DT\":\"WINDOWS_WEB\",\"PM\":\"Chrome\",\"OV\":\"147.0.7727.56\",\"appVersion\":\"\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"code\":\"00\",\"transactions\":[{\"Reference\":\"D\",\"CD\":\"+\",\"Amount\":\"1,000,000\",\"Description\":\"MYPAY đ D\",\"PostingDate\":\"2026-10-12\",\"PostingTime\":\"101112\"}]}"
+    }
+   }
+  ],
+  "payments": [
+   {
+    "transaction_id": "vcbbank-D",
+    "content": "MYPAY đ D",
+    "amount": 1000000,
+    "date": "2026-10-12T03:11:12.000Z",
+    "gate": "VCBBANK",
+    "account_receiver": "123456789"
+   }
+  ]
+ },
+ {
+  "name": "device not trusted",
+  "config": {
+   "name": "bank_1",
+   "type": "VCBBANK",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100,
+   "device_id": "BROWSER-ID",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.56 Safari/537.36"
+  },
+  "ops": [
+   "history"
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://digiapp.vietcombank.com.vn/utility-service/v2/captcha/MASS/<uuid>",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.56 Safari/537.36",
+      "referer": "https://vcbdigibank.vietcombank.com.vn/"
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "image/jpeg"
+     },
+     "body": "JPG"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://digiapp.vietcombank.com.vn/authen-service/v1/login",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json",
+      "x-request-id": "<ms+random>f7af",
+      "x-channel": "Web",
+      "x-lim-id": "435c8a952e5931686d6615f40cef6eb448318b12778642cf6b0e77a3718a6351",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.56 Safari/537.36",
+      "accept-language": "vi",
+      "referer": "https://vcbdigibank.vietcombank.com.vn/",
+      "origin": "https://vcbdigibank.vietcombank.com.vn"
+     },
+     "body": null,
+     "outer": {
+      "d": "<d>",
+      "k": "<k>"
+     },
+     "plain": "{\"clientPubKey\":\"<key>\",\"captchaToken\":\"<uuid>\",\"captchaValue\":\"12345\",\"password\":\"p@ss 'w\\\"ord&=đ\",\"user\":\"0900000000\",\"browserId\":\"BROWSER-ID\",\"mid\":6,\"lang\":\"vi\",\"E\":null,\"sessionId\":null,\"DT\":\"WINDOWS_WEB\",\"PM\":\"Chrome\",\"OV\":\"147.0.7727.56\",\"appVersion\":\"\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"code\":\"20231\",\"des\":\"Trình duyệt chưa xác thực\"}"
+    }
+   }
+  ],
+  "error": "VCB login failed (20231): Trình duyệt chưa xác thực. VCB has not verified this device_id; get a new one on the VCB website as described in docs/banks.md",
+  "refused": true
+ },
+ {
+  "name": "history refused",
+  "config": {
+   "name": "bank_1",
+   "type": "VCBBANK",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100,
+   "device_id": "BROWSER-ID",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.56 Safari/537.36"
+  },
+  "ops": [
+   "history"
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://digiapp.vietcombank.com.vn/utility-service/v2/captcha/MASS/<uuid>",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.56 Safari/537.36",
+      "referer": "https://vcbdigibank.vietcombank.com.vn/"
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "image/jpeg"
+     },
+     "body": "JPG"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://digiapp.vietcombank.com.vn/authen-service/v1/login",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json",
+      "x-request-id": "<ms+random>f7af",
+      "x-channel": "Web",
+      "x-lim-id": "435c8a952e5931686d6615f40cef6eb448318b12778642cf6b0e77a3718a6351",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.56 Safari/537.36",
+      "accept-language": "vi",
+      "referer": "https://vcbdigibank.vietcombank.com.vn/",
+      "origin": "https://vcbdigibank.vietcombank.com.vn"
+     },
+     "body": null,
+     "outer": {
+      "d": "<d>",
+      "k": "<k>"
+     },
+     "plain": "{\"clientPubKey\":\"<key>\",\"captchaToken\":\"<uuid>\",\"captchaValue\":\"12345\",\"password\":\"p@ss 'w\\\"ord&=đ\",\"user\":\"0900000000\",\"browserId\":\"BROWSER-ID\",\"mid\":6,\"lang\":\"vi\",\"E\":null,\"sessionId\":null,\"DT\":\"WINDOWS_WEB\",\"PM\":\"Chrome\",\"OV\":\"147.0.7727.56\",\"appVersion\":\"\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"code\":\"00\",\"sessionId\":\"SESSION\",\"userInfo\":{\"cif\":\"CIF\",\"mobileId\":\"MOBILE\",\"clientId\":\"CLIENT\"}}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://digiapp.vietcombank.com.vn/bank-service/v1/transaction-history",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json",
+      "x-request-id": "<ms+random>5653",
+      "x-channel": "Web",
+      "x-lim-id": "278d9454a1dbb937fbb451063602ace22e2d75a8b92945a27a8f7f943b0f8528",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.7727.56 Safari/537.36",
+      "accept-language": "vi",
+      "referer": "https://vcbdigibank.vietcombank.com.vn/",
+      "origin": "https://vcbdigibank.vietcombank.com.vn"
+     },
+     "body": null,
+     "outer": {
+      "d": "<d>",
+      "k": "<k>"
+     },
+     "plain": "{\"clientPubKey\":\"<key>\",\"accountNo\":\"123456789\",\"accountType\":\"D\",\"fromDate\":\"<from DD/MM/YYYY>\",\"toDate\":\"<today DD/MM/YYYY>\",\"pageIndex\":0,\"lengthInPage\":100,\"mid\":14,\"lang\":\"vi\",\"user\":\"0900000000\",\"cif\":\"CIF\",\"mobileId\":\"MOBILE\",\"clientId\":\"CLIENT\",\"browserId\":\"BROWSER-ID\",\"E\":null,\"sessionId\":\"SESSION\",\"DT\":\"WINDOWS_WEB\",\"PM\":\"Chrome\",\"OV\":\"147.0.7727.56\",\"appVersion\":\"\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"code\":\"99\",\"des\":\"Bao tri\"}"
+    }
+   }
+  ],
+  "error": "VCB transaction history failed (99): Bao tri"
+ },
+ {
+  "name": "mac safari user agent",
+  "config": {
+   "name": "bank_1",
+   "type": "VCBBANK",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100,
+   "device_id": "BROWSER-ID",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15"
+  },
+  "ops": [
+   "history"
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://digiapp.vietcombank.com.vn/utility-service/v2/captcha/MASS/<uuid>",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15",
+      "referer": "https://vcbdigibank.vietcombank.com.vn/"
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "image/jpeg"
+     },
+     "body": "JPG"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://digiapp.vietcombank.com.vn/authen-service/v1/login",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json",
+      "x-request-id": "<ms+random>f7af",
+      "x-channel": "Web",
+      "x-lim-id": "435c8a952e5931686d6615f40cef6eb448318b12778642cf6b0e77a3718a6351",
+      "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15",
+      "accept-language": "vi",
+      "referer": "https://vcbdigibank.vietcombank.com.vn/",
+      "origin": "https://vcbdigibank.vietcombank.com.vn"
+     },
+     "body": null,
+     "outer": {
+      "d": "<d>",
+      "k": "<k>"
+     },
+     "plain": "{\"clientPubKey\":\"<key>\",\"captchaToken\":\"<uuid>\",\"captchaValue\":\"12345\",\"password\":\"p@ss 'w\\\"ord&=đ\",\"user\":\"0900000000\",\"browserId\":\"BROWSER-ID\",\"mid\":6,\"lang\":\"vi\",\"E\":null,\"sessionId\":null,\"DT\":\"MACOS_WEB\",\"PM\":\"Safari\",\"OV\":\"18.5\",\"appVersion\":\"\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"code\":\"1\"}"
+    }
+   }
+  ],
+  "error": "VCB login failed (1): Unknown login error"
+ },
+ {
+  "name": "edge user agent",
+  "config": {
+   "name": "bank_1",
+   "type": "VCBBANK",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100,
+   "device_id": "BROWSER-ID",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.3179.54"
+  },
+  "ops": [
+   "history"
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://digiapp.vietcombank.com.vn/utility-service/v2/captcha/MASS/<uuid>",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.3179.54",
+      "referer": "https://vcbdigibank.vietcombank.com.vn/"
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "image/jpeg"
+     },
+     "body": "JPG"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://digiapp.vietcombank.com.vn/authen-service/v1/login",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json",
+      "x-request-id": "<ms+random>f7af",
+      "x-channel": "Web",
+      "x-lim-id": "435c8a952e5931686d6615f40cef6eb448318b12778642cf6b0e77a3718a6351",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.3179.54",
+      "accept-language": "vi",
+      "referer": "https://vcbdigibank.vietcombank.com.vn/",
+      "origin": "https://vcbdigibank.vietcombank.com.vn"
+     },
+     "body": null,
+     "outer": {
+      "d": "<d>",
+      "k": "<k>"
+     },
+     "plain": "{\"clientPubKey\":\"<key>\",\"captchaToken\":\"<uuid>\",\"captchaValue\":\"12345\",\"password\":\"p@ss 'w\\\"ord&=đ\",\"user\":\"0900000000\",\"browserId\":\"BROWSER-ID\",\"mid\":6,\"lang\":\"vi\",\"E\":null,\"sessionId\":null,\"DT\":\"WINDOWS_WEB\",\"PM\":\"Microsoft Edge\",\"OV\":\"147.0.3179.54\",\"appVersion\":\"\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"code\":\"1\"}"
+    }
+   }
+  ],
+  "error": "VCB login failed (1): Unknown login error"
+ }
+]

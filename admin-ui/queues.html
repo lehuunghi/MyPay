@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Delivery queue - Mypay</title>
+    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/admin.css?v=11" />
+    <script src="/prefs.js?v=2"></script>
+  </head>
+  <body>
+    <main class="app">
+      <div class="page-head">
+        <div>
+          <h1>Delivery queue</h1>
+          <p class="muted">
+            Each row is one transaction notification to a webhook or bot. If it fails,
+            Mypay keeps trying for about a day.
+          </p>
+        </div>
+        <div class="filters">
+          <select id="state" aria-label="Filter by status">
+            <option value="">All</option>
+            <option value="failed">Failed</option>
+            <option value="waiting">Waiting</option>
+            <option value="done">Sent</option>
+          </select>
+          <button class="btn ghost" id="refresh" type="button">Refresh</button>
+          <a class="btn ghost" href="/">Back to dashboard</a>
+        </div>
+      </div>
+      <p class="form-error hidden" id="error" role="alert"></p>
+      <div class="card table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Destination</th>
+              <th>Description</th>
+              <th class="right">Amount</th>
+              <th>Status</th>
+              <th>Error</th>
+              <th><span class="visually-hidden">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="jobs"></tbody>
+        </table>
+        <p class="empty hidden" id="empty">Nothing here yet.</p>
+      </div>
+    </main>
+    <script src="/queues.js?v=4" defer></script>
+  </body>
+</html>

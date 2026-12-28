@@ -1,0 +1,34 @@
+name: Bank report
+description: Tell us that a bank works, or what stopped it, so the status table stays honest
+labels: [bank]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never include** passwords, account numbers, names or transfer descriptions.
+  - type: input
+    id: bank
+    attributes:
+      label: Bank
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Mypay version
+      placeholder: 0.2.0
+    validations:
+      required: true
+  - type: checkboxes
+    id: worked
+    attributes:
+      label: What worked with a real account?
+      options:
+        - label: Logging in
+        - label: Reading the transaction history
+        - label: Confirming a payment request after a real transfer
+        - label: Receiving the webhook
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything others should know

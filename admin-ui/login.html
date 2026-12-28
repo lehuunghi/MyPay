@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Log in to Mypay</title>
+    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/admin.css?v=11" />
+    <script src="/prefs.js?v=2"></script>
+  </head>
+  <body class="login-page">
+    <div class="login-frame">
+      <main class="login-card">
+        <svg class="login-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#2563c4" />
+          <g
+            fill="none"
+            stroke="#fff"
+            stroke-width="5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 35V21l8 8 17-17" />
+            <path d="M36 24v11" opacity="0.55" />
+          </g>
+        </svg>
+        <div>
+          <h1>Log in</h1>
+          <p>to continue to Mypay</p>
+        </div>
+        <!-- POST, so that a page without its script never puts the password in the address. -->
+        <form id="password-form" method="post">
+          <!-- For password managers, which store a name with each password. -->
+          <input class="hidden" type="text" name="username" value="mypay" autocomplete="username" readonly />
+          <label class="login-field">
+            <input
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              placeholder=" "
+              aria-describedby="password-error"
+              required
+              autofocus
+            />
+            <span>Enter your password</span>
+          </label>
+          <label class="login-field" id="admin-code">
+            <input name="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" placeholder=" " />
+            <span>Admin authenticator code</span>
+          </label>
+          <p class="login-error hidden" id="password-error" role="alert"></p>
+          <label class="login-show">
+            <input id="show-password" type="checkbox" />
+            <span>Show password</span>
+          </label>
+          <p class="login-help">
+            The password is <code>ADMIN_PASSWORD</code> in the file
+            <code>config/mypay.env</code> of your Mypay folder.
+          </p>
+          <button class="login-next" type="submit">Next</button>
+        </form>
+      </main>
+      <footer class="login-foot">
+        <button id="language" type="button">
+          <span lang="en" class="when-vi">English</span>
+          <span lang="vi" class="when-en">Tiếng Việt</span>
+        </button>
+        <a href="/demo">See the demo</a>
+      </footer>
+    </div>
+    <script src="/login.js?v=8" defer></script>
+  </body>
+</html>

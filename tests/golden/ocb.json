@@ -1,0 +1,1016 @@
+[
+ {
+  "name": "password, OTP, history",
+  "config": {
+   "name": "bank_1",
+   "type": "OCB",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100
+  },
+  "ops": [
+   [
+    "111111",
+    "222222"
+   ],
+   "history"
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://identity-omni.ocb.com.vn/auth/realms/backbase/protocol/openid-connect/auth?response_type=code&client_id=bb-web-client&redirect_uri=https%3A%2F%2Focbomni.ocb.com.vn%2Fselect-context&scope=openid&state=<state>&nonce=<nonce>&code_challenge=<code_challenge>&code_challenge_method=S256&ui_locales=vi",
+     "headers": {
+      "accept": "text/html, application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "cookie": ""
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "text/html",
+      "set-cookie": [
+       "SID=abc=1; Path=/; HttpOnly",
+       "B=2; Path=/",
+       "GONE=1; Max-Age=0"
+      ]
+     },
+     "body": "<html><form id=\"f\" action=\"/auth/step?a=1&amp;b=2\" method=\"post\"><input type=\"hidden\" name=\"x\" value=\"a&amp;b&#39;\"><input name=\"username\"><input type=\"password\" name=\"password\"><input type=\"checkbox\" name=\"remember\"><input type=\"submit\" name=\"go\"></form></html>"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://identity-omni.ocb.com.vn/auth/step?a=1&b=2",
+     "headers": {
+      "accept": "text/html, application/json",
+      "content-type": "application/x-www-form-urlencoded",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "cookie": "SID=abc=1; B=2"
+     },
+     "body": "x=a%26b%27&username=0900000000&password=p%40ss+%27w%22ord%26%3D%C4%91&threatMetrixBrowserType=DESKTOP_BROWSER"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "text/html"
+     },
+     "body": "<html><form id=\"f\" action=\"/auth/step?a=1&amp;b=2\" method=\"post\"><input name=\"otp\"><input type=\"hidden\" name=\"h\" value=\"1\"></form></html>"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://identity-omni.ocb.com.vn/auth/step?a=1&b=2",
+     "headers": {
+      "accept": "text/html, application/json",
+      "content-type": "application/x-www-form-urlencoded",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "cookie": "SID=abc=1; B=2"
+     },
+     "body": "otp=111111&h=1"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "text/html"
+     },
+     "body": "<html><form id=\"f\" action=\"/auth/step?a=1&amp;b=2\" method=\"post\"><input name=\"otp\"><input type=\"hidden\" name=\"h\" value=\"2\"></form></html>"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://identity-omni.ocb.com.vn/auth/step?a=1&b=2",
+     "headers": {
+      "accept": "text/html, application/json",
+      "content-type": "application/x-www-form-urlencoded",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "cookie": "SID=abc=1; B=2"
+     },
+     "body": "otp=222222&h=2"
+    },
+    "response": {
+     "status": 302,
+     "headers": {
+      "location": "https://ocbomni.ocb.com.vn/select-context?state=CaU8PR8cZ4YMvIrvXjunJCrVkRvur5f9&code=the-code"
+     },
+     "body": ""
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://identity-omni.ocb.com.vn/auth/realms/backbase/protocol/openid-connect/token",
+     "headers": {
+      "accept": "text/html, application/json",
+      "content-type": "application/x-www-form-urlencoded",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "cookie": "SID=abc=1; B=2"
+     },
+     "body": "grant_type=authorization_code&code=the-code&redirect_uri=https%3A%2F%2Focbomni.ocb.com.vn%2Fselect-context&code_verifier=<code_verifier>&client_id=bb-web-client"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"access_token\":\"acc-1\",\"refresh_token\":\"ref-1\",\"expires_in\":900}"
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://ocbomni.ocb.com.vn/api/arrangement-manager/client-api/v2/productsummary",
+     "headers": {
+      "accept": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "authorization": "Bearer acc-1"
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"currentAccounts\":{\"products\":[{\"id\":\"other\",\"BBAN\":\"1\"},{\"nested\":{\"id\":\"arr-1\",\"accountNumber\":123456789}}]}}"
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://ocbomni.ocb.com.vn/api/transaction-manager/client-api/v3/transactions?bookingDateGreaterThan=<from YYYY-MM-DD>&bookingDateLessThan=<tomorrow YYYY-MM-DD>&arrangementId=arr-1&from=0&size=100&orderBy=bookingDate&direction=DESC",
+     "headers": {
+      "accept": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "authorization": "Bearer acc-1"
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "[{\"id\":\"O1\",\"arrangementId\":\"arr-1\",\"description\":\"MYPAY 1\",\"creditDebitIndicator\":\"CRDT\",\"transactionAmountCurrency\":{\"amount\":\"10000\",\"currencyCode\":\"VND\"},\"creationTime\":\"2026-10-24T10:20:30+07:00\",\"bookingDate\":\"2026-10-24\"},{\"id\":\"O2\",\"arrangementId\":\"arr-1\",\"description\":\"MYPAY 1\",\"creditDebitIndicator\":\"DBIT\",\"transactionAmountCurrency\":{\"amount\":\"10000\",\"currencyCode\":\"VND\"},\"creationTime\":\"2026-10-24T10:20:30+07:00\",\"bookingDate\":\"2026-10-24\"},{\"arrangementId\":\"arr-1\",\"description\":\"MYPAY 1\",\"creditDebitIndicator\":\"CRDT\",\"transactionAmountCurrency\":{\"amount\":\"10000\",\"currencyCode\":\"VND\"},\"bookingDate\":\"2026-10-24\",\"reference\":\"REF\"},{\"id\":\"O3\",\"arrangementId\":\"other\",\"description\":\"MYPAY 1\",\"creditDebitIndicator\":\"CRDT\",\"transactionAmountCurrency\":{\"amount\":\"10000\",\"currencyCode\":\"VND\"},\"creationTime\":\"2026-10-24T10:20:30+07:00\",\"bookingDate\":\"2026-10-24\"},{\"id\":\"O4\",\"creditDebitIndicator\":\"CRDT\",\"transactionAmountCurrency\":{\"amount\":\"10000\",\"currencyCode\":\"VND\"},\"creationTime\":\"2026-10-24T10:20:30.123Z\",\"bookingDate\":\"2026-10-24\"},{\"id\":\"O5\",\"arrangementId\":\"arr-1\",\"description\":\"MYPAY 1\",\"creditDebitIndicator\":\"CRDT\",\"transactionAmountCurrency\":{\"amount\":\"10000\",\"currencyCode\":\"VND\"},\"creationTime\":\"x\",\"bookingDate\":\"2026-10-24\"},{\"id\":\"O6\",\"arrangementId\":\"arr-1\",\"description\":\"MYPAY 1\",\"creditDebitIndicator\":\"CRDT\",\"transactionAmountCurrency\":{\"amount\":5,\"currencyCode\":\"USD\"},\"creationTime\":\"2026-10-24T10:20:30+07:00\",\"bookingDate\":\"2026-10-24\"},{\"id\":\"O7\",\"arrangementId\":\"arr-1\",\"description\":\"MYPAY 1\",\"creditDebitIndicator\":\"CRDT\",\"transactionAmountCurrency\":{\"amount\":\"10000\",\"currencyCode\":\"VND\"},\"creationTime\":\"2026-10-24T10:20:30\",\"bookingDate\":\"2026-10-24\"},{\"id\":\"O8\",\"arrangementId\":\"arr-1\",\"description\":\"MYPAY 1\",\"creditDebitIndicator\":\"CRDT\",\"transactionAmountCurrency\":{\"amount\":25000,\"currencyCode\":\"VND\"},\"creationTime\":\"2026-10-24T10:20:30+07:00\",\"bookingDate\":\"2026-10-24\"}]"
+    }
+   }
+  ],
+  "payments": [
+   {
+    "transaction_id": "ocb-O1",
+    "amount": 10000,
+    "content": "MYPAY 1",
+    "date": "2026-10-24T03:20:30.000Z",
+    "account_receiver": "123456789",
+    "gate": "OCB"
+   },
+   {
+    "transaction_id": "ocb-REF",
+    "amount": 10000,
+    "content": "MYPAY 1",
+    "date": "2026-10-23T17:00:00.000Z",
+    "account_receiver": "123456789",
+    "gate": "OCB"
+   },
+   {
+    "transaction_id": "ocb-O4",
+    "amount": 10000,
+    "content": "",
+    "date": "2026-10-24T10:20:30.123Z",
+    "account_receiver": "123456789",
+    "gate": "OCB"
+   },
+   {
+    "transaction_id": "ocb-O5",
+    "amount": 10000,
+    "content": "MYPAY 1",
+    "date": "2026-10-23T17:00:00.000Z",
+    "account_receiver": "123456789",
+    "gate": "OCB"
+   },
+   {
+    "transaction_id": "ocb-O7",
+    "amount": 10000,
+    "content": "MYPAY 1",
+    "date": "2026-10-24T03:20:30.000Z",
+    "account_receiver": "123456789",
+    "gate": "OCB"
+   },
+   {
+    "transaction_id": "ocb-O8",
+    "amount": 25000,
+    "content": "MYPAY 1",
+    "date": "2026-10-24T03:20:30.000Z",
+    "account_receiver": "123456789",
+    "gate": "OCB"
+   }
+  ],
+  "connected": true
+ },
+ {
+  "name": "approve in the app",
+  "config": {
+   "name": "bank_1",
+   "type": "OCB",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100
+  },
+  "ops": [
+   [],
+   "history"
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://identity-omni.ocb.com.vn/auth/realms/backbase/protocol/openid-connect/auth?response_type=code&client_id=bb-web-client&redirect_uri=https%3A%2F%2Focbomni.ocb.com.vn%2Fselect-context&scope=openid&state=<state>&nonce=<nonce>&code_challenge=<code_challenge>&code_challenge_method=S256&ui_locales=vi",
+     "headers": {
+      "accept": "text/html, application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "cookie": ""
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "text/html",
+      "set-cookie": [
+       "SID=abc=1; Path=/; HttpOnly",
+       "B=2; Path=/",
+       "GONE=1; Max-Age=0"
+      ]
+     },
+     "body": "<html><form id=\"f\" action=\"/auth/step?a=1&amp;b=2\" method=\"post\"><input type=\"hidden\" name=\"x\" value=\"a&amp;b&#39;\"><input name=\"username\"><input type=\"password\" name=\"password\"><input type=\"checkbox\" name=\"remember\"><input type=\"submit\" name=\"go\"></form></html>"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://identity-omni.ocb.com.vn/auth/step?a=1&b=2",
+     "headers": {
+      "accept": "text/html, application/json",
+      "content-type": "application/x-www-form-urlencoded",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "cookie": "SID=abc=1; B=2"
+     },
+     "body": "x=a%26b%27&username=0900000000&password=p%40ss+%27w%22ord%26%3D%C4%91&threatMetrixBrowserType=DESKTOP_BROWSER"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "text/html"
+     },
+     "body": "<html><form id=\"f\" action=\"/auth/step?a=1&amp;b=2\" method=\"post\"><input type=\"hidden\" name=\"p\" value=\"1\"><div id=\"bb-check-device-continue-form\"></div></form></html>"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://identity-omni.ocb.com.vn/auth/step?a=1&b=2",
+     "headers": {
+      "accept": "text/html, application/json",
+      "content-type": "application/x-www-form-urlencoded",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "cookie": "SID=abc=1; B=2"
+     },
+     "body": "oob-authn-action=confirmation-poll"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"status\":\"CONFIRMED\",\"actionUrl\":\"/auth/confirmed?x=1\"}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://identity-omni.ocb.com.vn/auth/confirmed?x=1",
+     "headers": {
+      "accept": "text/html, application/json",
+      "content-type": "application/x-www-form-urlencoded",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "cookie": "SID=abc=1; B=2"
+     },
+     "body": "oob-authn-action=confirmation-continue"
+    },
+    "response": {
+     "status": 302,
+     "headers": {
+      "location": "/auth/next"
+     },
+     "body": ""
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://identity-omni.ocb.com.vn/auth/next",
+     "headers": {
+      "accept": "text/html, application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "cookie": "SID=abc=1; B=2"
+     },
+     "body": null
+    },
+    "response": {
+     "status": 302,
+     "headers": {
+      "location": "https://ocbomni.ocb.com.vn/select-context?state=kguXCUaao1llFD2HNVCF1zeASn3RbNaD&code=the-code"
+     },
+     "body": ""
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://identity-omni.ocb.com.vn/auth/realms/backbase/protocol/openid-connect/token",
+     "headers": {
+      "accept": "text/html, application/json",
+      "content-type": "application/x-www-form-urlencoded",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "cookie": "SID=abc=1; B=2"
+     },
+     "body": "grant_type=authorization_code&code=the-code&redirect_uri=https%3A%2F%2Focbomni.ocb.com.vn%2Fselect-context&code_verifier=<code_verifier>&client_id=bb-web-client"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"access_token\":\"acc-1\",\"refresh_token\":\"ref-1\",\"expires_in\":900}"
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://ocbomni.ocb.com.vn/api/arrangement-manager/client-api/v2/productsummary",
+     "headers": {
+      "accept": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "authorization": "Bearer acc-1"
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"currentAccounts\":{\"products\":[{\"id\":\"other\",\"BBAN\":\"1\"},{\"nested\":{\"id\":\"arr-1\",\"accountNumber\":123456789}}]}}"
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://ocbomni.ocb.com.vn/api/transaction-manager/client-api/v3/transactions?bookingDateGreaterThan=<from YYYY-MM-DD>&bookingDateLessThan=<tomorrow YYYY-MM-DD>&arrangementId=arr-1&from=0&size=100&orderBy=bookingDate&direction=DESC",
+     "headers": {
+      "accept": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "authorization": "Bearer acc-1"
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"items\":[{\"id\":\"O1\",\"arrangementId\":\"arr-1\",\"description\":\"MYPAY 1\",\"creditDebitIndicator\":\"CRDT\",\"transactionAmountCurrency\":{\"amount\":\"10000\",\"currencyCode\":\"VND\"},\"creationTime\":\"2026-10-24T10:20:30+07:00\",\"bookingDate\":\"2026-10-24\"}]}"
+    }
+   }
+  ],
+  "payments": [
+   {
+    "transaction_id": "ocb-O1",
+    "amount": 10000,
+    "content": "MYPAY 1",
+    "date": "2026-10-24T03:20:30.000Z",
+    "account_receiver": "123456789",
+    "gate": "OCB"
+   }
+  ],
+  "connected": true
+ },
+ {
+  "name": "refresh token, then expired",
+  "config": {
+   "name": "bank_1",
+   "type": "OCB",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100
+  },
+  "ops": [
+   [],
+   "history",
+   "history"
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://identity-omni.ocb.com.vn/auth/realms/backbase/protocol/openid-connect/auth?response_type=code&client_id=bb-web-client&redirect_uri=https%3A%2F%2Focbomni.ocb.com.vn%2Fselect-context&scope=openid&state=<state>&nonce=<nonce>&code_challenge=<code_challenge>&code_challenge_method=S256&ui_locales=vi",
+     "headers": {
+      "accept": "text/html, application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "cookie": ""
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "text/html",
+      "set-cookie": [
+       "SID=abc=1; Path=/; HttpOnly",
+       "B=2; Path=/",
+       "GONE=1; Max-Age=0"
+      ]
+     },
+     "body": "<html><form id=\"f\" action=\"/auth/step?a=1&amp;b=2\" method=\"post\"><input type=\"hidden\" name=\"x\" value=\"a&amp;b&#39;\"><input name=\"username\"><input type=\"password\" name=\"password\"><input type=\"checkbox\" name=\"remember\"><input type=\"submit\" name=\"go\"></form></html>"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://identity-omni.ocb.com.vn/auth/step?a=1&b=2",
+     "headers": {
+      "accept": "text/html, application/json",
+      "content-type": "application/x-www-form-urlencoded",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "cookie": "SID=abc=1; B=2"
+     },
+     "body": "x=a%26b%27&username=0900000000&password=p%40ss+%27w%22ord%26%3D%C4%91&threatMetrixBrowserType=DESKTOP_BROWSER"
+    },
+    "response": {
+     "status": 302,
+     "headers": {
+      "location": "https://ocbomni.ocb.com.vn/select-context?state=3Q7cI6QICyMNKlvFJVjBhMYOHmyGxaRM&code=the-code"
+     },
+     "body": ""
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://identity-omni.ocb.com.vn/auth/realms/backbase/protocol/openid-connect/token",
+     "headers": {
+      "accept": "text/html, application/json",
+      "content-type": "application/x-www-form-urlencoded",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "cookie": "SID=abc=1; B=2"
+     },
+     "body": "grant_type=authorization_code&code=the-code&redirect_uri=https%3A%2F%2Focbomni.ocb.com.vn%2Fselect-context&code_verifier=<code_verifier>&client_id=bb-web-client"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"access_token\":\"acc-1\",\"refresh_token\":\"ref-1\",\"expires_in\":10}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://identity-omni.ocb.com.vn/auth/realms/backbase/protocol/openid-connect/token",
+     "headers": {
+      "accept": "text/html, application/json",
+      "content-type": "application/x-www-form-urlencoded",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "cookie": "SID=abc=1; B=2"
+     },
+     "body": "grant_type=refresh_token&refresh_token=ref-1&client_id=bb-web-client"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"access_token\":\"acc-2\",\"expires_in\":900}"
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://ocbomni.ocb.com.vn/api/arrangement-manager/client-api/v2/productsummary",
+     "headers": {
+      "accept": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "authorization": "Bearer acc-2"
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"currentAccounts\":{\"products\":[{\"id\":\"other\",\"BBAN\":\"1\"},{\"nested\":{\"id\":\"arr-1\",\"accountNumber\":123456789}}]}}"
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://ocbomni.ocb.com.vn/api/transaction-manager/client-api/v3/transactions?bookingDateGreaterThan=<from YYYY-MM-DD>&bookingDateLessThan=<tomorrow YYYY-MM-DD>&arrangementId=arr-1&from=0&size=100&orderBy=bookingDate&direction=DESC",
+     "headers": {
+      "accept": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "authorization": "Bearer acc-2"
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "[]"
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://ocbomni.ocb.com.vn/api/transaction-manager/client-api/v3/transactions?bookingDateGreaterThan=<from YYYY-MM-DD>&bookingDateLessThan=<tomorrow YYYY-MM-DD>&arrangementId=arr-1&from=0&size=100&orderBy=bookingDate&direction=DESC",
+     "headers": {
+      "accept": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "authorization": "Bearer acc-2"
+     },
+     "body": null
+    },
+    "response": {
+     "status": 401,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://identity-omni.ocb.com.vn/auth/realms/backbase/protocol/openid-connect/token",
+     "headers": {
+      "accept": "text/html, application/json",
+      "content-type": "application/x-www-form-urlencoded",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "cookie": "SID=abc=1; B=2"
+     },
+     "body": "grant_type=refresh_token&refresh_token=ref-1&client_id=bb-web-client"
+    },
+    "response": {
+     "status": 400,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{}"
+    }
+   }
+  ],
+  "error": "The OCB session has expired, press \"Connect\" to log in again",
+  "connected": false
+ },
+ {
+  "name": "refresh refused",
+  "config": {
+   "name": "bank_1",
+   "type": "OCB",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100
+  },
+  "ops": [
+   [],
+   "history"
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://identity-omni.ocb.com.vn/auth/realms/backbase/protocol/openid-connect/auth?response_type=code&client_id=bb-web-client&redirect_uri=https%3A%2F%2Focbomni.ocb.com.vn%2Fselect-context&scope=openid&state=<state>&nonce=<nonce>&code_challenge=<code_challenge>&code_challenge_method=S256&ui_locales=vi",
+     "headers": {
+      "accept": "text/html, application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "cookie": ""
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "text/html",
+      "set-cookie": [
+       "SID=abc=1; Path=/; HttpOnly",
+       "B=2; Path=/",
+       "GONE=1; Max-Age=0"
+      ]
+     },
+     "body": "<html><form id=\"f\" action=\"/auth/step?a=1&amp;b=2\" method=\"post\"><input type=\"hidden\" name=\"x\" value=\"a&amp;b&#39;\"><input name=\"username\"><input type=\"password\" name=\"password\"><input type=\"checkbox\" name=\"remember\"><input type=\"submit\" name=\"go\"></form></html>"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://identity-omni.ocb.com.vn/auth/step?a=1&b=2",
+     "headers": {
+      "accept": "text/html, application/json",
+      "content-type": "application/x-www-form-urlencoded",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "cookie": "SID=abc=1; B=2"
+     },
+     "body": "x=a%26b%27&username=0900000000&password=p%40ss+%27w%22ord%26%3D%C4%91&threatMetrixBrowserType=DESKTOP_BROWSER"
+    },
+    "response": {
+     "status": 302,
+     "headers": {
+      "location": "https://ocbomni.ocb.com.vn/select-context?state=LNoHnHzh2wblF6QcDmN2F6jhB3y9iUF9&code=the-code"
+     },
+     "body": ""
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://identity-omni.ocb.com.vn/auth/realms/backbase/protocol/openid-connect/token",
+     "headers": {
+      "accept": "text/html, application/json",
+      "content-type": "application/x-www-form-urlencoded",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "cookie": "SID=abc=1; B=2"
+     },
+     "body": "grant_type=authorization_code&code=the-code&redirect_uri=https%3A%2F%2Focbomni.ocb.com.vn%2Fselect-context&code_verifier=<code_verifier>&client_id=bb-web-client"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"access_token\":\"acc-1\",\"refresh_token\":\"ref-1\",\"expires_in\":10}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://identity-omni.ocb.com.vn/auth/realms/backbase/protocol/openid-connect/token",
+     "headers": {
+      "accept": "text/html, application/json",
+      "content-type": "application/x-www-form-urlencoded",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "cookie": "SID=abc=1; B=2"
+     },
+     "body": "grant_type=refresh_token&refresh_token=ref-1&client_id=bb-web-client"
+    },
+    "response": {
+     "status": 400,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"error\":\"invalid_grant\"}"
+    }
+   }
+  ],
+  "error": "The OCB session has expired, press \"Connect\" to log in again",
+  "connected": false
+ },
+ {
+  "name": "wrong password",
+  "config": {
+   "name": "bank_1",
+   "type": "OCB",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100
+  },
+  "ops": [
+   []
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://identity-omni.ocb.com.vn/auth/realms/backbase/protocol/openid-connect/auth?response_type=code&client_id=bb-web-client&redirect_uri=https%3A%2F%2Focbomni.ocb.com.vn%2Fselect-context&scope=openid&state=<state>&nonce=<nonce>&code_challenge=<code_challenge>&code_challenge_method=S256&ui_locales=vi",
+     "headers": {
+      "accept": "text/html, application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "cookie": ""
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "text/html",
+      "set-cookie": [
+       "SID=abc=1; Path=/; HttpOnly",
+       "B=2; Path=/",
+       "GONE=1; Max-Age=0"
+      ]
+     },
+     "body": "<html><form id=\"f\" action=\"/auth/step?a=1&amp;b=2\" method=\"post\"><input type=\"hidden\" name=\"x\" value=\"a&amp;b&#39;\"><input name=\"username\"><input type=\"password\" name=\"password\"><input type=\"checkbox\" name=\"remember\"><input type=\"submit\" name=\"go\"></form></html>"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://identity-omni.ocb.com.vn/auth/step?a=1&b=2",
+     "headers": {
+      "accept": "text/html, application/json",
+      "content-type": "application/x-www-form-urlencoded",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "cookie": "SID=abc=1; B=2"
+     },
+     "body": "x=a%26b%27&username=0900000000&password=p%40ss+%27w%22ord%26%3D%C4%91&threatMetrixBrowserType=DESKTOP_BROWSER"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "text/html",
+      "set-cookie": [
+       "SID=abc=1; Path=/; HttpOnly",
+       "B=2; Path=/",
+       "GONE=1; Max-Age=0"
+      ]
+     },
+     "body": "<html><form id=\"f\" action=\"/auth/step?a=1&amp;b=2\" method=\"post\"><input type=\"hidden\" name=\"x\" value=\"a&amp;b&#39;\"><input name=\"username\"><input type=\"password\" name=\"password\"><input type=\"checkbox\" name=\"remember\"><input type=\"submit\" name=\"go\"></form></html>"
+    }
+   }
+  ],
+  "error": "OCB refused the login: wrong username or password",
+  "refused": true,
+  "connected": false
+ },
+ {
+  "name": "form to another host",
+  "config": {
+   "name": "bank_1",
+   "type": "OCB",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100
+  },
+  "ops": [
+   []
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://identity-omni.ocb.com.vn/auth/realms/backbase/protocol/openid-connect/auth?response_type=code&client_id=bb-web-client&redirect_uri=https%3A%2F%2Focbomni.ocb.com.vn%2Fselect-context&scope=openid&state=<state>&nonce=<nonce>&code_challenge=<code_challenge>&code_challenge_method=S256&ui_locales=vi",
+     "headers": {
+      "accept": "text/html, application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "cookie": ""
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "text/html",
+      "set-cookie": [
+       "SID=abc=1; Path=/; HttpOnly",
+       "B=2; Path=/",
+       "GONE=1; Max-Age=0"
+      ]
+     },
+     "body": "<html><form id=\"f\" action=\"https://evil.example/x\" method=\"post\"><input type=\"hidden\" name=\"x\" value=\"a&amp;b&#39;\"><input name=\"username\"><input type=\"password\" name=\"password\"><input type=\"checkbox\" name=\"remember\"><input type=\"submit\" name=\"go\"></form></html>"
+    }
+   }
+  ],
+  "error": "OCB redirected the login to an unknown address, stopped",
+  "connected": false
+ },
+ {
+  "name": "wrong state",
+  "config": {
+   "name": "bank_1",
+   "type": "OCB",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100
+  },
+  "ops": [
+   []
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://identity-omni.ocb.com.vn/auth/realms/backbase/protocol/openid-connect/auth?response_type=code&client_id=bb-web-client&redirect_uri=https%3A%2F%2Focbomni.ocb.com.vn%2Fselect-context&scope=openid&state=<state>&nonce=<nonce>&code_challenge=<code_challenge>&code_challenge_method=S256&ui_locales=vi",
+     "headers": {
+      "accept": "text/html, application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "cookie": ""
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "text/html",
+      "set-cookie": [
+       "SID=abc=1; Path=/; HttpOnly",
+       "B=2; Path=/",
+       "GONE=1; Max-Age=0"
+      ]
+     },
+     "body": "<html><form id=\"f\" action=\"/auth/step?a=1&amp;b=2\" method=\"post\"><input type=\"hidden\" name=\"x\" value=\"a&amp;b&#39;\"><input name=\"username\"><input type=\"password\" name=\"password\"><input type=\"checkbox\" name=\"remember\"><input type=\"submit\" name=\"go\"></form></html>"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://identity-omni.ocb.com.vn/auth/step?a=1&b=2",
+     "headers": {
+      "accept": "text/html, application/json",
+      "content-type": "application/x-www-form-urlencoded",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "cookie": "SID=abc=1; B=2"
+     },
+     "body": "x=a%26b%27&username=0900000000&password=p%40ss+%27w%22ord%26%3D%C4%91&threatMetrixBrowserType=DESKTOP_BROWSER"
+    },
+    "response": {
+     "status": 302,
+     "headers": {
+      "location": "https://ocbomni.ocb.com.vn/select-context?state=zzz&code=c"
+     },
+     "body": ""
+    }
+   }
+  ],
+  "error": "OCB returned an invalid login result",
+  "connected": false
+ },
+ {
+  "name": "three wrong OTPs",
+  "config": {
+   "name": "bank_1",
+   "type": "OCB",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100
+  },
+  "ops": [
+   [
+    "1",
+    "2",
+    "3"
+   ]
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://identity-omni.ocb.com.vn/auth/realms/backbase/protocol/openid-connect/auth?response_type=code&client_id=bb-web-client&redirect_uri=https%3A%2F%2Focbomni.ocb.com.vn%2Fselect-context&scope=openid&state=<state>&nonce=<nonce>&code_challenge=<code_challenge>&code_challenge_method=S256&ui_locales=vi",
+     "headers": {
+      "accept": "text/html, application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "cookie": ""
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "text/html"
+     },
+     "body": "<html><form id=\"f\" action=\"/auth/step?a=1&amp;b=2\" method=\"post\"><input name=\"otp\"></form></html>"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://identity-omni.ocb.com.vn/auth/step?a=1&b=2",
+     "headers": {
+      "accept": "text/html, application/json",
+      "content-type": "application/x-www-form-urlencoded",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "cookie": ""
+     },
+     "body": "otp=1"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "text/html"
+     },
+     "body": "<html><form id=\"f\" action=\"/auth/step?a=1&amp;b=2\" method=\"post\"><input name=\"otp\"></form></html>"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://identity-omni.ocb.com.vn/auth/step?a=1&b=2",
+     "headers": {
+      "accept": "text/html, application/json",
+      "content-type": "application/x-www-form-urlencoded",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "cookie": ""
+     },
+     "body": "otp=2"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "text/html"
+     },
+     "body": "<html><form id=\"f\" action=\"/auth/step?a=1&amp;b=2\" method=\"post\"><input name=\"otp\"></form></html>"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://identity-omni.ocb.com.vn/auth/step?a=1&b=2",
+     "headers": {
+      "accept": "text/html, application/json",
+      "content-type": "application/x-www-form-urlencoded",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "cookie": ""
+     },
+     "body": "otp=3"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "text/html"
+     },
+     "body": "<html><form id=\"f\" action=\"/auth/step?a=1&amp;b=2\" method=\"post\"><input name=\"otp\"></form></html>"
+    }
+   }
+  ],
+  "error": "Wrong OCB OTP 3 times",
+  "connected": false
+ },
+ {
+  "name": "no form",
+  "config": {
+   "name": "bank_1",
+   "type": "OCB",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100
+  },
+  "ops": [
+   []
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://identity-omni.ocb.com.vn/auth/realms/backbase/protocol/openid-connect/auth?response_type=code&client_id=bb-web-client&redirect_uri=https%3A%2F%2Focbomni.ocb.com.vn%2Fselect-context&scope=openid&state=<state>&nonce=<nonce>&code_challenge=<code_challenge>&code_challenge_method=S256&ui_locales=vi",
+     "headers": {
+      "accept": "text/html, application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "cookie": ""
+     },
+     "body": null
+    },
+    "response": {
+     "status": 404,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "nothing"
+    }
+   }
+  ],
+  "error": "Unexpected OCB login page (HTTP 404)",
+  "connected": false
+ }
+]

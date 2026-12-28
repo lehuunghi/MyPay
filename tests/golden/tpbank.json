@@ -1,0 +1,796 @@
+[
+ {
+  "name": "login and history",
+  "config": {
+   "name": "bank_1",
+   "type": "TPBANK",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100,
+   "device_id": "device-1"
+  },
+  "ops": [
+   "history"
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://ebank.tpb.vn/gateway/api/auth/login/v4/non-trust",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json",
+      "app_version": "2026.01.30",
+      "accept-language": "vi",
+      "connection": "keep-alive",
+      "device_name": "Chrome",
+      "origin": "https://ebank.tpb.vn",
+      "platform_name": "WEB",
+      "platform_version": "145",
+      "source_app": "HYDRO",
+      "user_name": "HYD",
+      "sec-fetch-dest": "empty",
+      "sec-fetch-mode": "cors",
+      "sec-fetch-site": "same-origin",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+      "sec-ch-ua": "\"Not:A-Brand\";v=\"99\", \"Google Chrome\";v=\"145\", \"Chromium\";v=\"145\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "authorization": "Bearer",
+      "device_id": "device-1",
+      "referer": "https://ebank.tpb.vn/retail/vX/"
+     },
+     "body": "{\"username\":\"0900000000\",\"password\":\"p@ss 'w\\\"ord&=đ\",\"step_2FA\":\"VERIFY\",\"deviceId\":\"device-1\",\"transactionId\":\"\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"access_token\":\"token-1\",\"expires_in\":900}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://ebank.tpb.vn/gateway/api/smart-search-presentation-service/v2/account-transactions/find",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json",
+      "app_version": "2026.01.30",
+      "accept-language": "vi,en-US;q=0.9,en;q=0.8",
+      "connection": "keep-alive",
+      "device_name": "Chrome",
+      "origin": "https://ebank.tpb.vn",
+      "platform_name": "WEB",
+      "platform_version": "145",
+      "source_app": "HYDRO",
+      "user_name": "HYD",
+      "sec-fetch-dest": "empty",
+      "sec-fetch-mode": "cors",
+      "sec-fetch-site": "same-origin",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+      "sec-ch-ua": "\"Not:A-Brand\";v=\"99\", \"Google Chrome\";v=\"145\", \"Chromium\";v=\"145\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "authorization": "Bearer token-1",
+      "device_id": "device-1"
+     },
+     "body": "{\"pageNumber\":1,\"pageSize\":100,\"accountNo\":\"123456789\",\"currency\":\"VND\",\"maxAcentrysrno\":\"\",\"fromDate\":\"<from YYYYMMDD>\",\"toDate\":\"<today YYYYMMDD>\",\"keyword\":\"\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"transactionInfos\":[{\"id\":\"55\",\"amount\":\"150000\",\"description\":\"MYPAY tiếng Việt\",\"creditDebitIndicator\":\"CRDT\",\"transactionDate\":\"2026-10-11T10:20:30.000+0700\",\"bookingDate\":\"2026-10-11\"},{\"id\":\"56\",\"amount\":\"150000\",\"description\":\"MYPAY tiếng Việt\",\"creditDebitIndicator\":\"DBIT\",\"transactionDate\":\"2026-10-11T10:20:30.000+0700\",\"bookingDate\":\"2026-10-11\"},{\"id\":\"57\",\"amount\":2500,\"description\":\"MYPAY tiếng Việt\",\"creditDebitIndicator\":\"CRDT\",\"bookingDate\":\"2026-10-11\",\"valueDate\":\"2026-10-10\"},{\"id\":\"58\",\"amount\":\"150000\",\"creditDebitIndicator\":\"CRDT\",\"bookingDate\":\"2026-10-11\"},{\"id\":\"59\",\"amount\":\"150000\",\"description\":\"MYPAY tiếng Việt\",\"creditDebitIndicator\":\"CRDT\",\"transactionDate\":\"2026-10-11 08:09:10\",\"bookingDate\":\"2026-10-11\"},{\"id\":60,\"amount\":\"150000\",\"description\":\"MYPAY tiếng Việt\",\"creditDebitIndicator\":\"CRDT\",\"transactionDate\":\"2026-10-11T10:20:30Z\",\"bookingDate\":\"2026-10-11\"}]}"
+    }
+   }
+  ],
+  "payments": [
+   {
+    "transaction_id": "tpbank-55",
+    "amount": 150000,
+    "content": "MYPAY tiếng Việt",
+    "date": "2026-10-11T03:20:30.000Z",
+    "account_receiver": "123456789",
+    "gate": "TPBANK"
+   },
+   {
+    "transaction_id": "tpbank-57",
+    "amount": 2500,
+    "content": "MYPAY tiếng Việt",
+    "date": "2026-10-09T17:00:00.000Z",
+    "account_receiver": "123456789",
+    "gate": "TPBANK"
+   },
+   {
+    "transaction_id": "tpbank-58",
+    "amount": 150000,
+    "content": "",
+    "date": "2026-10-10T17:00:00.000Z",
+    "account_receiver": "123456789",
+    "gate": "TPBANK"
+   },
+   {
+    "transaction_id": "tpbank-59",
+    "amount": 150000,
+    "content": "MYPAY tiếng Việt",
+    "date": "2026-10-11T01:09:10.000Z",
+    "account_receiver": "123456789",
+    "gate": "TPBANK"
+   },
+   {
+    "transaction_id": "tpbank-60",
+    "amount": 150000,
+    "content": "MYPAY tiếng Việt",
+    "date": "2026-10-11T10:20:30.000Z",
+    "account_receiver": "123456789",
+    "gate": "TPBANK"
+   }
+  ]
+ },
+ {
+  "name": "401 then re-login",
+  "config": {
+   "name": "bank_1",
+   "type": "TPBANK",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100,
+   "device_id": "device-1"
+  },
+  "ops": [
+   "history"
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://ebank.tpb.vn/gateway/api/auth/login/v4/non-trust",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json",
+      "app_version": "2026.01.30",
+      "accept-language": "vi",
+      "connection": "keep-alive",
+      "device_name": "Chrome",
+      "origin": "https://ebank.tpb.vn",
+      "platform_name": "WEB",
+      "platform_version": "145",
+      "source_app": "HYDRO",
+      "user_name": "HYD",
+      "sec-fetch-dest": "empty",
+      "sec-fetch-mode": "cors",
+      "sec-fetch-site": "same-origin",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+      "sec-ch-ua": "\"Not:A-Brand\";v=\"99\", \"Google Chrome\";v=\"145\", \"Chromium\";v=\"145\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "authorization": "Bearer",
+      "device_id": "device-1",
+      "referer": "https://ebank.tpb.vn/retail/vX/"
+     },
+     "body": "{\"username\":\"0900000000\",\"password\":\"p@ss 'w\\\"ord&=đ\",\"step_2FA\":\"VERIFY\",\"deviceId\":\"device-1\",\"transactionId\":\"\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"access_token\":\"token-1\",\"expires_in\":900}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://ebank.tpb.vn/gateway/api/smart-search-presentation-service/v2/account-transactions/find",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json",
+      "app_version": "2026.01.30",
+      "accept-language": "vi,en-US;q=0.9,en;q=0.8",
+      "connection": "keep-alive",
+      "device_name": "Chrome",
+      "origin": "https://ebank.tpb.vn",
+      "platform_name": "WEB",
+      "platform_version": "145",
+      "source_app": "HYDRO",
+      "user_name": "HYD",
+      "sec-fetch-dest": "empty",
+      "sec-fetch-mode": "cors",
+      "sec-fetch-site": "same-origin",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+      "sec-ch-ua": "\"Not:A-Brand\";v=\"99\", \"Google Chrome\";v=\"145\", \"Chromium\";v=\"145\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "authorization": "Bearer token-1",
+      "device_id": "device-1"
+     },
+     "body": "{\"pageNumber\":1,\"pageSize\":100,\"accountNo\":\"123456789\",\"currency\":\"VND\",\"maxAcentrysrno\":\"\",\"fromDate\":\"<from YYYYMMDD>\",\"toDate\":\"<today YYYYMMDD>\",\"keyword\":\"\"}"
+    },
+    "response": {
+     "status": 401,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://ebank.tpb.vn/gateway/api/auth/login/v4/non-trust",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json",
+      "app_version": "2026.01.30",
+      "accept-language": "vi",
+      "connection": "keep-alive",
+      "device_name": "Chrome",
+      "origin": "https://ebank.tpb.vn",
+      "platform_name": "WEB",
+      "platform_version": "145",
+      "source_app": "HYDRO",
+      "user_name": "HYD",
+      "sec-fetch-dest": "empty",
+      "sec-fetch-mode": "cors",
+      "sec-fetch-site": "same-origin",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+      "sec-ch-ua": "\"Not:A-Brand\";v=\"99\", \"Google Chrome\";v=\"145\", \"Chromium\";v=\"145\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "authorization": "Bearer",
+      "device_id": "device-1",
+      "referer": "https://ebank.tpb.vn/retail/vX/"
+     },
+     "body": "{\"username\":\"0900000000\",\"password\":\"p@ss 'w\\\"ord&=đ\",\"step_2FA\":\"VERIFY\",\"deviceId\":\"device-1\",\"transactionId\":\"\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"access_token\":\"token-2\",\"expires_in\":900}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://ebank.tpb.vn/gateway/api/smart-search-presentation-service/v2/account-transactions/find",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json",
+      "app_version": "2026.01.30",
+      "accept-language": "vi,en-US;q=0.9,en;q=0.8",
+      "connection": "keep-alive",
+      "device_name": "Chrome",
+      "origin": "https://ebank.tpb.vn",
+      "platform_name": "WEB",
+      "platform_version": "145",
+      "source_app": "HYDRO",
+      "user_name": "HYD",
+      "sec-fetch-dest": "empty",
+      "sec-fetch-mode": "cors",
+      "sec-fetch-site": "same-origin",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+      "sec-ch-ua": "\"Not:A-Brand\";v=\"99\", \"Google Chrome\";v=\"145\", \"Chromium\";v=\"145\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "authorization": "Bearer token-2",
+      "device_id": "device-1"
+     },
+     "body": "{\"pageNumber\":1,\"pageSize\":100,\"accountNo\":\"123456789\",\"currency\":\"VND\",\"maxAcentrysrno\":\"\",\"fromDate\":\"<from YYYYMMDD>\",\"toDate\":\"<today YYYYMMDD>\",\"keyword\":\"\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"transactionInfos\":[{\"id\":\"55\",\"amount\":\"150000\",\"description\":\"MYPAY tiếng Việt\",\"creditDebitIndicator\":\"CRDT\",\"transactionDate\":\"2026-10-11T10:20:30.000+0700\",\"bookingDate\":\"2026-10-11\"}]}"
+    }
+   }
+  ],
+  "payments": [
+   {
+    "transaction_id": "tpbank-55",
+    "amount": 150000,
+    "content": "MYPAY tiếng Việt",
+    "date": "2026-10-11T03:20:30.000Z",
+    "account_receiver": "123456789",
+    "gate": "TPBANK"
+   }
+  ]
+ },
+ {
+  "name": "401 twice",
+  "config": {
+   "name": "bank_1",
+   "type": "TPBANK",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100,
+   "device_id": "device-1"
+  },
+  "ops": [
+   "history"
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://ebank.tpb.vn/gateway/api/auth/login/v4/non-trust",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json",
+      "app_version": "2026.01.30",
+      "accept-language": "vi",
+      "connection": "keep-alive",
+      "device_name": "Chrome",
+      "origin": "https://ebank.tpb.vn",
+      "platform_name": "WEB",
+      "platform_version": "145",
+      "source_app": "HYDRO",
+      "user_name": "HYD",
+      "sec-fetch-dest": "empty",
+      "sec-fetch-mode": "cors",
+      "sec-fetch-site": "same-origin",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+      "sec-ch-ua": "\"Not:A-Brand\";v=\"99\", \"Google Chrome\";v=\"145\", \"Chromium\";v=\"145\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "authorization": "Bearer",
+      "device_id": "device-1",
+      "referer": "https://ebank.tpb.vn/retail/vX/"
+     },
+     "body": "{\"username\":\"0900000000\",\"password\":\"p@ss 'w\\\"ord&=đ\",\"step_2FA\":\"VERIFY\",\"deviceId\":\"device-1\",\"transactionId\":\"\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"access_token\":\"token-1\",\"expires_in\":900}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://ebank.tpb.vn/gateway/api/smart-search-presentation-service/v2/account-transactions/find",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json",
+      "app_version": "2026.01.30",
+      "accept-language": "vi,en-US;q=0.9,en;q=0.8",
+      "connection": "keep-alive",
+      "device_name": "Chrome",
+      "origin": "https://ebank.tpb.vn",
+      "platform_name": "WEB",
+      "platform_version": "145",
+      "source_app": "HYDRO",
+      "user_name": "HYD",
+      "sec-fetch-dest": "empty",
+      "sec-fetch-mode": "cors",
+      "sec-fetch-site": "same-origin",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+      "sec-ch-ua": "\"Not:A-Brand\";v=\"99\", \"Google Chrome\";v=\"145\", \"Chromium\";v=\"145\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "authorization": "Bearer token-1",
+      "device_id": "device-1"
+     },
+     "body": "{\"pageNumber\":1,\"pageSize\":100,\"accountNo\":\"123456789\",\"currency\":\"VND\",\"maxAcentrysrno\":\"\",\"fromDate\":\"<from YYYYMMDD>\",\"toDate\":\"<today YYYYMMDD>\",\"keyword\":\"\"}"
+    },
+    "response": {
+     "status": 401,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://ebank.tpb.vn/gateway/api/auth/login/v4/non-trust",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json",
+      "app_version": "2026.01.30",
+      "accept-language": "vi",
+      "connection": "keep-alive",
+      "device_name": "Chrome",
+      "origin": "https://ebank.tpb.vn",
+      "platform_name": "WEB",
+      "platform_version": "145",
+      "source_app": "HYDRO",
+      "user_name": "HYD",
+      "sec-fetch-dest": "empty",
+      "sec-fetch-mode": "cors",
+      "sec-fetch-site": "same-origin",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+      "sec-ch-ua": "\"Not:A-Brand\";v=\"99\", \"Google Chrome\";v=\"145\", \"Chromium\";v=\"145\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "authorization": "Bearer",
+      "device_id": "device-1",
+      "referer": "https://ebank.tpb.vn/retail/vX/"
+     },
+     "body": "{\"username\":\"0900000000\",\"password\":\"p@ss 'w\\\"ord&=đ\",\"step_2FA\":\"VERIFY\",\"deviceId\":\"device-1\",\"transactionId\":\"\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"access_token\":\"token-1\",\"expires_in\":900}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://ebank.tpb.vn/gateway/api/smart-search-presentation-service/v2/account-transactions/find",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json",
+      "app_version": "2026.01.30",
+      "accept-language": "vi,en-US;q=0.9,en;q=0.8",
+      "connection": "keep-alive",
+      "device_name": "Chrome",
+      "origin": "https://ebank.tpb.vn",
+      "platform_name": "WEB",
+      "platform_version": "145",
+      "source_app": "HYDRO",
+      "user_name": "HYD",
+      "sec-fetch-dest": "empty",
+      "sec-fetch-mode": "cors",
+      "sec-fetch-site": "same-origin",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+      "sec-ch-ua": "\"Not:A-Brand\";v=\"99\", \"Google Chrome\";v=\"145\", \"Chromium\";v=\"145\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "authorization": "Bearer token-1",
+      "device_id": "device-1"
+     },
+     "body": "{\"pageNumber\":1,\"pageSize\":100,\"accountNo\":\"123456789\",\"currency\":\"VND\",\"maxAcentrysrno\":\"\",\"fromDate\":\"<from YYYYMMDD>\",\"toDate\":\"<today YYYYMMDD>\",\"keyword\":\"\"}"
+    },
+    "response": {
+     "status": 401,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{}"
+    }
+   }
+  ],
+  "error": "Error while fetching transaction history"
+ },
+ {
+  "name": "a second 500 clears the session",
+  "config": {
+   "name": "bank_1",
+   "type": "TPBANK",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100,
+   "device_id": "device-1"
+  },
+  "ops": [
+   "history",
+   "history",
+   "history"
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://ebank.tpb.vn/gateway/api/auth/login/v4/non-trust",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json",
+      "app_version": "2026.01.30",
+      "accept-language": "vi",
+      "connection": "keep-alive",
+      "device_name": "Chrome",
+      "origin": "https://ebank.tpb.vn",
+      "platform_name": "WEB",
+      "platform_version": "145",
+      "source_app": "HYDRO",
+      "user_name": "HYD",
+      "sec-fetch-dest": "empty",
+      "sec-fetch-mode": "cors",
+      "sec-fetch-site": "same-origin",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+      "sec-ch-ua": "\"Not:A-Brand\";v=\"99\", \"Google Chrome\";v=\"145\", \"Chromium\";v=\"145\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "authorization": "Bearer",
+      "device_id": "device-1",
+      "referer": "https://ebank.tpb.vn/retail/vX/"
+     },
+     "body": "{\"username\":\"0900000000\",\"password\":\"p@ss 'w\\\"ord&=đ\",\"step_2FA\":\"VERIFY\",\"deviceId\":\"device-1\",\"transactionId\":\"\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"access_token\":\"token-1\",\"expires_in\":900}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://ebank.tpb.vn/gateway/api/smart-search-presentation-service/v2/account-transactions/find",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json",
+      "app_version": "2026.01.30",
+      "accept-language": "vi,en-US;q=0.9,en;q=0.8",
+      "connection": "keep-alive",
+      "device_name": "Chrome",
+      "origin": "https://ebank.tpb.vn",
+      "platform_name": "WEB",
+      "platform_version": "145",
+      "source_app": "HYDRO",
+      "user_name": "HYD",
+      "sec-fetch-dest": "empty",
+      "sec-fetch-mode": "cors",
+      "sec-fetch-site": "same-origin",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+      "sec-ch-ua": "\"Not:A-Brand\";v=\"99\", \"Google Chrome\";v=\"145\", \"Chromium\";v=\"145\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "authorization": "Bearer token-1",
+      "device_id": "device-1"
+     },
+     "body": "{\"pageNumber\":1,\"pageSize\":100,\"accountNo\":\"123456789\",\"currency\":\"VND\",\"maxAcentrysrno\":\"\",\"fromDate\":\"<from YYYYMMDD>\",\"toDate\":\"<today YYYYMMDD>\",\"keyword\":\"\"}"
+    },
+    "response": {
+     "status": 500,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://ebank.tpb.vn/gateway/api/smart-search-presentation-service/v2/account-transactions/find",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json",
+      "app_version": "2026.01.30",
+      "accept-language": "vi,en-US;q=0.9,en;q=0.8",
+      "connection": "keep-alive",
+      "device_name": "Chrome",
+      "origin": "https://ebank.tpb.vn",
+      "platform_name": "WEB",
+      "platform_version": "145",
+      "source_app": "HYDRO",
+      "user_name": "HYD",
+      "sec-fetch-dest": "empty",
+      "sec-fetch-mode": "cors",
+      "sec-fetch-site": "same-origin",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+      "sec-ch-ua": "\"Not:A-Brand\";v=\"99\", \"Google Chrome\";v=\"145\", \"Chromium\";v=\"145\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "authorization": "Bearer token-1",
+      "device_id": "device-1"
+     },
+     "body": "{\"pageNumber\":1,\"pageSize\":100,\"accountNo\":\"123456789\",\"currency\":\"VND\",\"maxAcentrysrno\":\"\",\"fromDate\":\"<from YYYYMMDD>\",\"toDate\":\"<today YYYYMMDD>\",\"keyword\":\"\"}"
+    },
+    "response": {
+     "status": 500,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://ebank.tpb.vn/gateway/api/auth/login/v4/non-trust",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json",
+      "app_version": "2026.01.30",
+      "accept-language": "vi",
+      "connection": "keep-alive",
+      "device_name": "Chrome",
+      "origin": "https://ebank.tpb.vn",
+      "platform_name": "WEB",
+      "platform_version": "145",
+      "source_app": "HYDRO",
+      "user_name": "HYD",
+      "sec-fetch-dest": "empty",
+      "sec-fetch-mode": "cors",
+      "sec-fetch-site": "same-origin",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+      "sec-ch-ua": "\"Not:A-Brand\";v=\"99\", \"Google Chrome\";v=\"145\", \"Chromium\";v=\"145\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "authorization": "Bearer",
+      "device_id": "device-1",
+      "referer": "https://ebank.tpb.vn/retail/vX/"
+     },
+     "body": "{\"username\":\"0900000000\",\"password\":\"p@ss 'w\\\"ord&=đ\",\"step_2FA\":\"VERIFY\",\"deviceId\":\"device-1\",\"transactionId\":\"\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"access_token\":\"token-1\",\"expires_in\":900}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://ebank.tpb.vn/gateway/api/smart-search-presentation-service/v2/account-transactions/find",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json",
+      "app_version": "2026.01.30",
+      "accept-language": "vi,en-US;q=0.9,en;q=0.8",
+      "connection": "keep-alive",
+      "device_name": "Chrome",
+      "origin": "https://ebank.tpb.vn",
+      "platform_name": "WEB",
+      "platform_version": "145",
+      "source_app": "HYDRO",
+      "user_name": "HYD",
+      "sec-fetch-dest": "empty",
+      "sec-fetch-mode": "cors",
+      "sec-fetch-site": "same-origin",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+      "sec-ch-ua": "\"Not:A-Brand\";v=\"99\", \"Google Chrome\";v=\"145\", \"Chromium\";v=\"145\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "authorization": "Bearer token-1",
+      "device_id": "device-1"
+     },
+     "body": "{\"pageNumber\":1,\"pageSize\":100,\"accountNo\":\"123456789\",\"currency\":\"VND\",\"maxAcentrysrno\":\"\",\"fromDate\":\"<from YYYYMMDD>\",\"toDate\":\"<today YYYYMMDD>\",\"keyword\":\"\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{}"
+    }
+   }
+  ],
+  "payments": []
+ },
+ {
+  "name": "login refused",
+  "config": {
+   "name": "bank_1",
+   "type": "TPBANK",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100,
+   "device_id": "device-1"
+  },
+  "ops": [
+   "history"
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://ebank.tpb.vn/gateway/api/auth/login/v4/non-trust",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json",
+      "app_version": "2026.01.30",
+      "accept-language": "vi",
+      "connection": "keep-alive",
+      "device_name": "Chrome",
+      "origin": "https://ebank.tpb.vn",
+      "platform_name": "WEB",
+      "platform_version": "145",
+      "source_app": "HYDRO",
+      "user_name": "HYD",
+      "sec-fetch-dest": "empty",
+      "sec-fetch-mode": "cors",
+      "sec-fetch-site": "same-origin",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+      "sec-ch-ua": "\"Not:A-Brand\";v=\"99\", \"Google Chrome\";v=\"145\", \"Chromium\";v=\"145\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "authorization": "Bearer",
+      "device_id": "device-1",
+      "referer": "https://ebank.tpb.vn/retail/vX/"
+     },
+     "body": "{\"username\":\"0900000000\",\"password\":\"p@ss 'w\\\"ord&=đ\",\"step_2FA\":\"VERIFY\",\"deviceId\":\"device-1\",\"transactionId\":\"\"}"
+    },
+    "response": {
+     "status": 400,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"error\":\"x\"}"
+    }
+   }
+  ],
+  "error": "TPBank login failed: Request failed with status code 400",
+  "refused": true
+ },
+ {
+  "name": "login without token",
+  "config": {
+   "name": "bank_1",
+   "type": "TPBANK",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100,
+   "device_id": "device-1"
+  },
+  "ops": [
+   "history"
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://ebank.tpb.vn/gateway/api/auth/login/v4/non-trust",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json",
+      "app_version": "2026.01.30",
+      "accept-language": "vi",
+      "connection": "keep-alive",
+      "device_name": "Chrome",
+      "origin": "https://ebank.tpb.vn",
+      "platform_name": "WEB",
+      "platform_version": "145",
+      "source_app": "HYDRO",
+      "user_name": "HYD",
+      "sec-fetch-dest": "empty",
+      "sec-fetch-mode": "cors",
+      "sec-fetch-site": "same-origin",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+      "sec-ch-ua": "\"Not:A-Brand\";v=\"99\", \"Google Chrome\";v=\"145\", \"Chromium\";v=\"145\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "authorization": "Bearer",
+      "device_id": "device-1",
+      "referer": "https://ebank.tpb.vn/retail/vX/"
+     },
+     "body": "{\"username\":\"0900000000\",\"password\":\"p@ss 'w\\\"ord&=đ\",\"step_2FA\":\"VERIFY\",\"deviceId\":\"device-1\",\"transactionId\":\"\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{}"
+    }
+   }
+  ],
+  "error": "TPBank login failed: TPBank login response does not contain access_token"
+ }
+]

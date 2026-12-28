@@ -1,0 +1,227 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 2 * * 1' # New security advisories appear without a new commit.
+  workflow_dispatch:
+    inputs:
+      all-platforms:
+        description: Also test on Windows and macOS
+        type: boolean
+        default: true
+  workflow_call: # by release.yml
+    inputs:
+      all-platforms:
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  # A run on main is kept, because it fills the caches of the next ones.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  checks:
+    name: Files, scripts and links
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust formatting
+        run: cargo fmt --check
+      - name: Dashboard and npm scripts
+        run: git ls-files -z '*.js' '*.mjs' | xargs -0 -n1 node --check
+      - name: Shell scripts
+        run: git ls-files -z '*.sh' | xargs -0 shellcheck
+      - name: PowerShell scripts
+        shell: pwsh
+        run: |
+          Invoke-ScriptAnalyzer -Path scripts -Severity Error -EnableExit
+          # Windows PowerShell 5.1 misreads other characters in a file without a BOM.
+          if (Select-String -Path scripts/*.ps1 -Pattern '[^\x00-\x7F]') { throw 'Only ASCII is allowed in scripts/*.ps1' }
+      - name: Workflows
+        uses: docker://rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+      - name: Docker Compose files
+        run: |
+          docker compose -f docker-compose.yml config --quiet
+      - name: Links between files
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: --offline --include-fragments --no-progress '**/*.md'
+
+  clippy:
+    name: Clippy
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        with:
+          toolchain: stable
+          components: clippy
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends cmake clang libclang-dev ninja-build nasm
+      - run: cargo clippy --locked --all-targets -- -D warnings
+
+  test:
+    name: Test (Linux)
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 20 # the oldest version the npm package supports
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends cmake clang libclang-dev ninja-build nasm
+      - run: cargo test --locked
+        env:
+          # Preinstalled. The runner's Chromium comes first otherwise, and its sandbox is blocked.
+          CHROME_PATH: /usr/bin/google-chrome
+      - run: cargo build --locked --bin mypay
+      - name: npm package
+        run: npm test
+        working-directory: npm
+        env:
+          MYPAY_BINARY: ${{ github.workspace }}/target/debug/mypay
+
+  platforms:
+    name: Test (${{ matrix.name }})
+    # Windows and macOS minutes are free for public repositories only. Until then they
+    # run before a release and when CI is started by hand.
+    if: github.event_name != 'schedule' && (inputs.all-platforms || !github.event.repository.private)
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows
+            runner: windows-latest
+            exe: .exe
+          - name: macOS
+            runner: macos-latest
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 20
+      - name: Install Windows build dependencies
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          choco install nasm -y
+          echo "C:\Program Files\NASM" >> $env:GITHUB_PATH
+          if (Test-Path 'C:\Program Files\LLVM\bin') {
+            echo "LIBCLANG_PATH=C:\Program Files\LLVM\bin" >> $env:GITHUB_ENV
+          }
+      - run: cargo test --locked --no-fail-fast
+      - run: cargo build --locked --bin mypay
+      - name: npm package
+        run: npm test
+        working-directory: npm
+        env:
+          MYPAY_BINARY: ${{ github.workspace }}/target/debug/mypay${{ matrix.exe }}
+      - name: Install, update and uninstall
+        shell: bash
+        env:
+          MYPAY_DIR: ${{ runner.temp }}/my pay
+        run: |
+          target/debug/mypay install
+          "$MYPAY_DIR/mypay" install
+          "$MYPAY_DIR/mypay" uninstall
+          if curl -s -o /dev/null http://localhost:3001/login; then exit 1; fi
+
+  dependencies:
+    name: Advisories and licenses
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
+
+  examples:
+    name: Sample shops
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Next.js
+        run: npm install --no-audit --no-fund && npm run build
+        working-directory: examples/nextjs
+      - name: Express
+        run: npm install --no-audit --no-fund && npm ls express
+        working-directory: examples/express
+      - name: PHP
+        run: php -l examples/php/index.php
+
+  docker:
+    name: Docker image
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      # Otherwise the log and a build record show the event of GitHub, with the email address of who pushed.
+      BUILDX_METADATA_PROVENANCE: disabled
+      DOCKER_BUILD_RECORD_UPLOAD: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          cache-from: type=gha
+          cache-to: ${{ github.ref == 'refs/heads/main' && 'type=gha,mode=max' || '' }}
+          load: true
+          provenance: false
+          tags: mypay:ci
+      - name: Start the image and wait until it is healthy
+        run: |
+          docker run -d --name mypay mypay:ci
+          for _ in $(seq 30); do
+            if docker exec mypay mypay healthcheck; then
+              test "$(docker exec mypay stat -c %u /proc/1)" != 0 # not root
+              exit 0
+            fi
+            sleep 1
+          done
+          docker logs mypay
+          exit 1

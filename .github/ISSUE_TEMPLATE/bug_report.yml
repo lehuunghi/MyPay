@@ -1,0 +1,55 @@
+name: Bug report
+description: Something is wrong with the installation, a bank login, webhooks or the dashboard
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Remove private data first:** passwords, tokens, cookies, OTP codes, account numbers, names and transfer descriptions. Do not attach any file from the `config` folder.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part has the problem?
+      options:
+        - Installation / startup
+        - Dashboard
+        - Webhooks / API
+        - Embedded npm package
+        - Vietcombank
+        - MB Bank
+        - ACB
+        - TPBank
+        - Techcombank
+        - VPBank
+        - VietinBank
+        - BIDV
+        - OCB
+        - Timo
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version and how you run it
+      placeholder: 0.2.0, Docker on Windows
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do, what did you expect, and what happened?
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log, with private data removed
+      description: The end of mypay.log, or docker compose logs --tail 50 app
+      render: text
+  - type: checkboxes
+    id: clean
+    attributes:
+      label: Confirmation
+      options:
+        - label: I removed passwords, tokens, account numbers and transaction data.
+          required: true

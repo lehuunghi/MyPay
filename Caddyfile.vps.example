@@ -1,0 +1,22 @@
+pay.example.com {
+	# Public checkout only. Keep dashboard and merchant access on a private origin.
+	@checkout {
+		method GET HEAD
+		path /pay/* /pay.js
+	}
+	handle @checkout {
+		reverse_proxy 127.0.0.1:3001
+	}
+
+	@scan {
+		method POST
+		path /gateways/scan
+	}
+
+	handle @scan {
+		reverse_proxy 127.0.0.1:3001
+	}
+	handle {
+		respond 404
+	}
+}

@@ -1,0 +1,42 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mypay", "healthcheck"]
+      interval: 30s
+      timeout: 8s
+      retries: 3
+      start_period: 45s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    init: true
+    # Lets Chromium use its own, stricter sandbox. Without this line it runs without one.
+    security_opt:
+      - seccomp=unconfined
+    env_file:
+      - ${GATEWAY_ENV_FILE:-.env.vps}
+    environment:
+      # This deployment always requires dashboard authentication.
+      ADMIN_AUTH_DISABLED: "false"
+      PORT: "3001"
+      # Fixed, because a .env written for the app can say otherwise. A container has no screen.
+      MYPAY_HOST: 0.0.0.0
+      CHROME_PATH: /usr/bin/chromium
+      TECHCOMBANK_HEADLESS: "true"
+      ACB_MANUAL_LOGIN: "false"
+      # Only MB Bank and ACB need a captcha resolver.
+      CAPTCHA_API_BASE_URL: "${CAPTCHA_API_BASE_URL_DOCKER:-}"
+    volumes:
+      # Mount the directory because Mypay replaces config.yml by rename.
+      - ./config:/app/config
+      - ./.browser-data:/app/.browser-data
+    ports:
+      - "127.0.0.1:3001:3001"
+    # Lets a webhook reach a shop running on this computer: http://host.docker.internal:<port>
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    shm_size: "1gb"

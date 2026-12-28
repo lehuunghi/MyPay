@@ -1,0 +1,1300 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Mypay</title>
+    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/admin.css?v=13" />
+    <script src="/prefs.js?v=4"></script>
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <button class="round-button" id="menu-toggle" type="button" aria-controls="navigation" aria-label="Toggle navigation">
+            <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+          <div>
+            <h1 id="page-title">Overview</h1>
+            <p id="page-subtitle">
+              Follow your cash flow and the activity of your accounts
+            </p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <form class="search" id="search-form" role="search">
+            <input
+              id="global-search"
+              type="search"
+              placeholder="Search transactions…"
+              aria-label="Search transactions"
+            />
+            <button type="submit" aria-label="Search">
+              <svg viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+            </button>
+          </form>
+          <button
+            class="round-button"
+            id="refresh-button"
+            type="button"
+            aria-label="Refresh"
+            title="Refresh"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M20 12a8 8 0 1 1-2.3-5.6" />
+              <path d="M20 4v5h-5" />
+            </svg>
+          </button>
+          <span id="greeting"></span>
+          <span class="avatar" id="avatar" title="">M</span>
+        </div>
+      </header>
+
+      <div class="layout">
+        <button type="button" id="menu-shade" aria-label="Close navigation" hidden></button>
+        <nav class="rail" id="navigation" aria-label="Navigation">
+          <div class="wordmark"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+            <rect width="48" height="48" rx="12" fill="#2563c4" />
+            <g
+              fill="none"
+              stroke="#fff"
+              stroke-width="5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 35V21l8 8 17-17" />
+              <path d="M36 24v11" opacity="0.55" />
+            </g>
+          </svg> Mypay</div>
+          <div class="rail-group">
+            <button
+              class="rail-item active"
+              data-page="overview"
+              aria-label="Overview"
+            >
+              <svg viewBox="0 0 24 24">
+                <rect x="4" y="4" width="7" height="7" rx="2" />
+                <rect x="13" y="4" width="7" height="7" rx="2" />
+                <rect x="4" y="13" width="7" height="7" rx="2" />
+                <rect x="13" y="13" width="7" height="7" rx="2" />
+              </svg>
+              <span>Overview</span>
+            </button>
+            <button
+              class="rail-item"
+              data-page="banks"
+              aria-label="Banks"
+            >
+              <svg viewBox="0 0 24 24">
+                <rect x="3" y="5" width="18" height="14" rx="3" />
+                <path d="M3 10h18M7 15h4" />
+              </svg>
+              <span>Banks</span>
+            </button>
+            <button class="rail-item hidden" data-page="customers" aria-label="Customers">
+              <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-2c0-5 14-5 14 0v2M16 5a3 3 0 0 1 0 6m2 3q4 1 4 5"/></svg>
+              <span>Customers</span>
+            </button>
+            <button class="rail-item" data-page="orders" aria-label="Orders">
+              <svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6M9 12h6"/></svg>
+              <span>Orders</span>
+            </button>
+            <button
+              class="rail-item"
+              data-page="transactions"
+              aria-label="Transactions"
+            >
+              <svg viewBox="0 0 24 24">
+                <path d="M6 20V10M12 20V4M18 20v-7" />
+              </svg>
+              <span>Transactions</span>
+            </button>
+            <button
+              class="rail-item"
+              data-page="webhooks"
+              aria-label="Webhooks and API"
+            >
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M10 14a4 4 0 0 1 0-5.7l2.6-2.6a4 4 0 0 1 5.7 5.7l-1.3 1.3"
+                />
+                <path
+                  d="M14 10a4 4 0 0 1 0 5.7l-2.6 2.6a4 4 0 0 1-5.7-5.7l1.3-1.3"
+                />
+              </svg>
+              <span>Webhooks &amp; API</span>
+            </button>
+            <button
+              class="rail-item"
+              data-page="bots"
+              aria-label="Notifications"
+            >
+              <svg viewBox="0 0 24 24">
+                <path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" />
+                <path d="M10 21h4" />
+              </svg>
+              <span>Notifications</span>
+            </button>
+            <button
+              class="rail-item"
+              data-page="connect"
+              aria-label="MCP"
+            >
+              <svg viewBox="0 0 24 24">
+                <path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" />
+              </svg>
+              <span>MCP</span>
+            </button>
+          </div>
+          <div class="rail-group">
+            <button
+              class="rail-item"
+              data-page="settings"
+              aria-label="Settings"
+            >
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="3" />
+                <path
+                  d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.9 2.9l-.1-.1a1.7 1.7 0 0 0-2.8 1.2v.1a2 2 0 1 1-4 0V21a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.9l.1-.1A1.7 1.7 0 0 0 3 14h-.1a2 2 0 1 1 0-4H3a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.9-2.8l.1.1A1.7 1.7 0 0 0 10 3v-.1a2 2 0 1 1 4 0V3a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.9l-.1.1A1.7 1.7 0 0 0 21 10h.1a2 2 0 1 1 0 4H21a1.7 1.7 0 0 0-1.6 1Z"
+                />
+              </svg>
+              <span>Settings</span>
+            </button>
+            <a
+              class="rail-item"
+              href="/logout"
+              aria-label="Log out"
+            >
+              <svg viewBox="0 0 24 24">
+                <path d="M14 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3" />
+                <path d="M10 16l-4-4 4-4M6 12h9" />
+              </svg>
+              <span>Log out</span>
+            </a>
+          </div>
+        </nav>
+
+        <main>
+          <p class="sim-banner hidden" id="simulator-banner" role="status">
+            Simulator mode is on: transactions created here are fake, but webhooks are
+            still sent. Turn it off before selling for real.
+            <button class="btn ghost small" data-simulator="off" type="button">Turn off</button>
+          </p>
+          <!-- Overview -->
+          <section class="page active" id="page-overview">
+            <details class="card review-panel hidden" id="health-panel">
+              <summary><span>System health</span> <span id="health-state"></span></summary>
+              <div id="health-data"></div>
+              <div class="review-toolbar">
+                <a class="btn small" href="/admin/queues">Delivery queue</a>
+                <button class="btn small" type="button" data-open-page="orders">Orders</button>
+              </div>
+            </details>
+            <article class="card start-card hidden" id="start-card">
+              <div class="card-head">
+                <h2>Get started</h2>
+                <button class="link" id="start-hide" type="button">Hide</button>
+              </div>
+              <ol id="start-steps"></ol>
+            </article>
+            <div class="grid">
+              <article class="card stat">
+                <div>
+                  <p class="label">Received today</p>
+                  <strong id="stat-today-amount">0 ₫</strong>
+                </div>
+                <div class="mini-bars" id="mini-bars" aria-hidden="true"></div>
+              </article>
+              <article class="card stat">
+                <span class="icon-bubble">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M4 7h16M4 12h16M4 17h10" />
+                  </svg>
+                </span>
+                <div>
+                  <p class="label">Transactions today</p>
+                  <strong id="stat-today-count">0</strong>
+                </div>
+                <svg
+                  class="spark"
+                  id="spark"
+                  viewBox="0 0 80 32"
+                  aria-hidden="true"
+                ></svg>
+              </article>
+              <article class="card stat">
+                <span class="icon-bubble">
+                  <svg viewBox="0 0 24 24">
+                    <rect x="3" y="5" width="18" height="14" rx="3" />
+                    <path d="M3 10h18" />
+                  </svg>
+                </span>
+                <div>
+                  <p class="label">Banks ready</p>
+                  <strong id="stat-ready">0/0</strong>
+                </div>
+              </article>
+              <article class="card stat accent">
+                <div>
+                  <p class="label" id="stat-period-label">Last 30 days</p>
+                  <strong id="stat-period">0 ₫</strong>
+                </div>
+                <svg class="squiggle" viewBox="0 0 80 40" aria-hidden="true">
+                  <path
+                    d="M4 30c8 0 8-22 18-22s6 26 16 26S48 6 58 6s10 14 18 14"
+                  />
+                </svg>
+              </article>
+
+              <article class="card chart-card">
+                <div class="card-head">
+                  <h2>
+                    Cash flow
+                    <span class="chip-ok" id="flow-status">Watching</span>
+                  </h2>
+                  <select id="flow-unit" aria-label="Group revenue by">
+                    <option value="day">Day</option><option value="week">Week</option><option value="month">Month</option>
+                  </select>
+                  <div class="period" id="overview-period">
+                    <select aria-label="Period"></select>
+                    <span class="period-dates hidden">
+                      <input type="date" aria-label="From" />
+                      <input type="date" aria-label="To" />
+                    </span>
+                  </div>
+                </div>
+                <div class="floating-pills">
+                  <div class="pill-card">
+                    <span class="label">Transactions</span>
+                    <strong id="flow-count">0</strong>
+                  </div>
+                  <div class="pill-card">
+                    <span class="label">Average / day</span>
+                    <strong id="flow-avg">0 ₫</strong>
+                  </div>
+                </div>
+                <svg
+                  class="flow-chart"
+                  id="flow-chart"
+                  viewBox="0 0 600 150"
+                  preserveAspectRatio="none"
+                  aria-label="Cash flow chart"
+                ></svg>
+                <p class="flow-range muted small">
+                  <span id="flow-from"></span><span id="flow-to"></span>
+                </p>
+              </article>
+
+              <article class="card gauge-card">
+                <h2>Status</h2>
+                <p class="label">Banks on</p>
+                <strong class="big-accent" id="gauge-enabled">0</strong>
+                <p class="muted small" id="gauge-caption">No banks yet</p>
+                <div class="gauge">
+                  <svg viewBox="0 0 200 110" aria-hidden="true">
+                    <path class="gauge-track" d="M20 100a80 80 0 0 1 160 0" />
+                    <path
+                      class="gauge-fill"
+                      id="gauge-fill"
+                      d="M20 100a80 80 0 0 1 160 0"
+                      pathLength="100"
+                    />
+                  </svg>
+                  <span id="gauge-value">0%</span>
+                </div>
+              </article>
+
+              <article class="card latest">
+                <div class="card-head">
+                  <h2>New transactions</h2>
+                  <button
+                    class="link"
+                    data-open-page="transactions"
+                    type="button"
+                  >
+                    All
+                  </button>
+                </div>
+                <div class="table-wrap" id="recent-list"></div>
+              </article>
+
+              <article class="card profile-card">
+                <span class="profile-avatar" id="profile-avatar">M</span>
+                <h2 id="profile-name">Mypay</h2>
+                <p class="muted" id="profile-email">—</p>
+                <div class="profile-stats">
+                  <div>
+                    <span>Banks</span><strong id="count-banks">0</strong>
+                  </div>
+                  <div>
+                    <span>Webhooks</span><strong id="count-webhooks">0</strong>
+                  </div>
+                  <div>
+                    <span>Transactions</span><strong id="count-tx">0</strong>
+                  </div>
+                </div>
+              </article>
+
+              <article class="card wallet-card span-2">
+                <div class="wallet-copy">
+                  <h2>Receiving accounts</h2>
+                  <p class="muted" id="wallet-copy">
+                    Mypay logs in to web banking, scans the history and matches incoming
+                    transfers.
+                  </p>
+                  <button
+                    class="btn primary"
+                    data-action="add-bank"
+                    type="button"
+                  >
+                    Add bank +
+                  </button>
+                </div>
+                <div class="card-stack" id="card-stack"></div>
+              </article>
+
+              <article class="card secure-card">
+                <svg class="fingerprint" viewBox="0 0 48 48" aria-hidden="true">
+                  <path d="M14 40c2-4 3-9 3-15a7 7 0 0 1 14 0c0 4 0 8-1 11" />
+                  <path d="M10 33c1-3 1-6 1-8a13 13 0 0 1 26 0c0 3 0 6-.5 9" />
+                  <path d="M24 25c0 7-1 12-4 17" />
+                  <path d="M8 18a17 17 0 0 1 32 0" />
+                  <path d="M13 8a19 19 0 0 1 22 0" />
+                </svg>
+                <h2>Kept private</h2>
+                <p class="muted">
+                  Only people who can log in are able to open this page.
+                </p>
+                <a class="btn primary" href="/logout"
+                  >Log out</a
+                >
+              </article>
+            </div>
+          </section>
+
+          <!-- Banks -->
+          <section class="page" id="page-banks">
+            <div class="page-head">
+              <div>
+                <h2>Banks</h2>
+                <p class="muted">
+                  Turn on, turn off, edit or add receiving accounts.
+                </p>
+              </div>
+              <button class="btn primary" data-action="add-bank" type="button">
+                Add bank +
+              </button>
+            </div>
+            <div class="list-grid" id="banks-grid"></div>
+          </section>
+
+          <section class="page" id="page-orders">
+            <div class="page-head">
+              <div><h2>Orders</h2><p class="muted">Payment requests by creation date</p></div>
+              <button class="btn primary" id="orders-export" type="button">Export Excel</button>
+            </div>
+            <div class="order-tools">
+              <input type="search" id="orders-query" placeholder="Code, order ID, transaction or gateway" aria-label="Search orders" maxlength="128"/>
+              <select id="orders-site" class="hidden" aria-label="Website"><option value="">All websites</option></select>
+              <select id="orders-status" aria-label="Order status">
+                <option value="">All statuses</option>
+                <option value="pending">Pending</option>
+                <option value="success">Paid</option>
+                <option value="expired">Expired</option>
+                <option value="failed">Check failed</option>
+                <option value="review">Needs review</option>
+              </select>
+              <div class="period" id="orders-period">
+                <select aria-label="Period"><option value="">All dates</option></select>
+                <span class="period-dates hidden">
+                  <input type="date" aria-label="From"/><input type="date" aria-label="To"/>
+                </span>
+              </div>
+            </div>
+            <div class="card table-card">
+              <table class="order-list">
+                <thead><tr><th>Order code</th><th>Created</th><th>Gateway</th><th>Order status</th><th class="right">Expected / received</th></tr></thead>
+                <tbody id="orders-rows"></tbody>
+              </table>
+              <p class="empty hidden" id="orders-empty">No matching orders.</p>
+            </div>
+            <div class="review-toolbar">
+              <button class="btn small" id="orders-prev" type="button">Previous</button>
+              <button class="btn small" id="orders-next" type="button">Next</button>
+              <span class="muted" id="orders-count" role="status"></span>
+            </div>
+          </section>
+
+          <!-- Transactions -->
+          <section class="page" id="page-transactions">
+            <div class="page-head">
+              <div>
+                <h2>Transactions</h2>
+                <p class="muted">Every incoming transaction recorded so far.</p>
+              </div>
+              <div class="filters">
+                <input
+                  id="transaction-search"
+                  type="search"
+                  placeholder="Id, description, account…"
+                  aria-label="Search transactions"
+                />
+                <select id="transaction-bank-filter" aria-label="Filter by bank">
+                  <option value="">All banks</option>
+                  <option value="VCBBANK">Vietcombank</option>
+                  <option value="MBBANK">MB Bank</option>
+                  <option value="ACBBANK">ACB</option>
+                  <option value="TPBANK">TPBank</option>
+                  <option value="TECHCOMBANK">Techcombank</option>
+                  <option value="VPBANK">VPBank</option>
+                  <option value="VIETINBANK">VietinBank</option>
+                  <option value="BIDV">BIDV</option>
+                  <option value="OCB">OCB</option>
+                  <option value="TIMO">Timo</option>
+                  <option value="TEST">Simulated</option>
+                </select>
+                <div class="period" id="transaction-period">
+                <select aria-label="Period"><option value="">All time</option></select>
+                <span class="period-dates hidden">
+                  <input type="date" aria-label="From" />
+                  <input type="date" aria-label="To" />
+                </span>
+              </div>
+              </div>
+            </div>
+            <form class="card sim-form hidden" id="simulator-form">
+              <label
+                >Transfer description
+                <input name="content" maxlength="200" required />
+              </label>
+              <label
+                >Amount (VND)
+                <input name="amount" type="number" min="1" step="1" required />
+              </label>
+              <button class="btn primary" type="submit">
+                Create fake transaction
+              </button>
+            </form>
+            <details class="card review-panel" id="review-panel">
+              <summary>Payment review</summary>
+              <div class="review-toolbar">
+                <input type="search" id="review-code" placeholder="Order code" aria-label="Order code"/>
+                <select id="review-view" aria-label="Review list">
+                  <option value="open">Needs review</option>
+                  <option value="history">Decision history</option>
+                </select>
+                <button class="btn small" id="review-first" type="button">Newest</button>
+                <button class="btn small" id="review-more" type="button">Older</button>
+              </div>
+              <p class="muted small">Approval marks the order paid in Mypay only. Check the bank statement and update your shop separately.</p>
+              <div class="table-card">
+                <table>
+                  <thead><tr><th>Order code</th><th>Transfer</th><th>Expected / received</th><th>Decision</th></tr></thead>
+                  <tbody id="review-rows"></tbody>
+                </table>
+                <p class="empty hidden" id="review-empty">No payments to review.</p>
+              </div>
+            </details>
+            <p class="muted small table-summary" id="transactions-summary" role="status"></p>
+            <div class="card table-card">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Bank</th>
+                    <th>Description</th>
+                    <th>Receiving account</th>
+                    <th>Transaction id</th>
+                    <th class="right">Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="transactions-body"></tbody>
+              </table>
+              <p class="empty hidden" id="transactions-empty">
+                No matching transactions.
+              </p>
+            </div>
+          </section>
+
+          <!-- Webhooks -->
+          <section class="page" id="page-customers">
+            <div class="page-head">
+              <div><h2>Customers</h2><p class="muted">One profile per website</p></div>
+              <button class="btn primary" type="button" id="customer-add">Add website</button>
+            </div>
+            <div class="customer-metrics" id="customer-metrics"></div>
+            <details class="card review-panel" id="pricing">
+              <summary>Pricing templates</summary>
+              <p class="muted">Template changes do not affect assigned plans.</p>
+              <form id="template-editor" class="site-fields">
+                <input name="id" type="hidden">
+                <label>Plan name<input name="title" maxlength="60" required></label>
+                <label>Orders per month<input type="number" name="monthlyLimit" placeholder="Unlimited" min="1" max="4294967295"></label>
+                <label>Renewal fee (VND)<input type="number" name="price" min="2000" max="9999999999999" required></label>
+                <label>Days per renewal<input type="number" name="days" min="1" max="366" value="30" required></label>
+                <div class="review-toolbar"><button class="btn primary">Save template</button><button type="reset" class="btn">Clear</button></div>
+              </form>
+              <div id="template-list"></div>
+            </details>
+            <div class="card hidden" id="sites-panel">
+              <form id="site-create" class="site-fields">
+                <label>Website name<input name="title" required maxlength="80"/></label>
+                <label>Shop owner<input name="owner" required maxlength="120"/></label>
+                <label>HTTPS webhook (optional)<input type="url" name="webhook" placeholder="https://"/></label>
+                <label>Requests per minute<input type="number" name="limit" required value="120" min="1" max="600"/></label>
+                <label>Logo (PNG, JPEG, up to 48 KB)<input type="file" name="logo" accept="image/png,image/jpeg"/></label>
+                <fieldset><legend>Receiving accounts</legend><div id="site-targets"></div></fieldset>
+                <button class="btn primary">Create website</button>
+              </form>
+            </div>
+              <div id="site-result" class="hidden" role="status">
+                <strong id="site-message"></strong>
+                <textarea readonly rows="5" aria-label="Website details"></textarea>
+                <button type="button" class="btn small">Close</button>
+              </div>
+
+            <div class="order-tools">
+              <input id="customer-search" type="search" placeholder="Search owner, website, plan or ID" maxlength="128"/>
+              <select id="customer-filter" aria-label="Customer status">
+                <option value="">All websites</option>
+                <option value="active">Active</option>
+                <option value="soon">Expires within 7 days</option>
+                <option value="expired">Expired</option>
+                <option value="full">Monthly limit reached</option>
+                <option value="off">Disabled</option>
+              </select>
+              <select id="customer-sort" aria-label="Sort customers">
+                <option value="title">Website name</option>
+                <option value="end">Expiry date</option>
+                <option value="sales">Highest revenue</option>
+              </select>
+              <button class="btn small" id="customer-refresh" type="button">Refresh</button>
+            </div>
+            <p id="customer-count" class="muted" role="status"></p>
+            <div id="site-list"></div>
+            <div class="review-toolbar"><button class="btn small" id="customer-prev">Previous</button>
+              <button class="btn small" id="customer-next">Next</button></div>
+          </section>
+          <section class="page" id="page-webhooks">
+            <div class="page-head">
+              <div>
+                <h2>Webhooks &amp; API</h2>
+                <p class="muted">
+                  Connect your website: Mypay calls a webhook for every new transaction, and
+                  your website calls the API to create QR codes and check orders.
+                </p>
+              </div>
+              <button class="btn primary" id="add-webhook-button" type="button">
+                Add webhook +
+              </button>
+            </div>
+            <button class="btn small hidden" type="button" data-open-page="customers">Websites and payment links</button>
+            <div class="list-grid" id="webhooks-grid"></div>
+            <article class="card doc-card">
+              <h2>Let an AI tool connect your website</h2>
+              <p class="muted">
+                Open your website project in Claude, Cursor or Codex and paste this
+                prompt. Your website can be anywhere: it draws the QR code itself and waits
+                for Mypay to call it, so nothing on this computer has to be opened to the
+                internet.
+              </p>
+              <button class="btn primary small" id="prompt-copy" type="button">
+                Copy the prompt
+              </button>
+              <pre class="prompt"><code id="website-prompt"></code></pre>
+            </article>
+            <article class="card doc-card">
+              <h2>What a webhook receives</h2>
+              <p class="muted">
+                A JSON <code>POST</code> request, tried again for about a day (with
+                growing pauses) if the URL returns an error. Check the <code>token</code> to be
+                sure the request comes from Mypay.
+              </p>
+              <pre><code>{
+  "token": "&lt;webhook token&gt;",
+  "payment": {
+    "transaction_id": "vcbbank-5213 - 12345",
+    "content": "MYPAY ABC123",
+    "amount": 50000,
+    "date": "2026-12-12T08:30:00.000Z",
+    "gate": "VCBBANK",
+    "account_receiver": "0123456789"
+  }
+}</code></pre>
+            </article>
+            <article class="card doc-card">
+              <h2>API</h2>
+              <p class="muted">
+                Your website calls these addresses to create payment QR codes and check
+                orders. Send the token <code>GATEWAY_API_TOKEN</code> with every call; it is
+                in <code>.env</code> or <code>config/mypay.env</code> in the Mypay folder.
+                Only call the API from the backend, never from the browser.
+              </p>
+              <ul class="tool-list">
+                <li>
+                  <code>POST /api/payment-requests</code> Create a VietQR for an order
+                </li>
+                <li>
+                  <code>GET /api/payment-requests/:id</code> Status of the order:
+                  <code>pending</code> <code>success</code> <code>expired</code>
+                </li>
+                <li>
+                  <code>POST /api/payment-requests/:id/verify</code> Read the bank now and
+                  check the order
+                </li>
+                <li>
+                  <code>GET /api/payment-requests/targets</code> Accounts that can receive
+                  money, with their <code>gatewayName</code>
+                </li>
+                <li><code>GET /payments</code> Stored transactions, 500 at most</li>
+                <li><code>POST /gateways/scan</code> Scan the bank history now</li>
+              </ul>
+              <pre><code id="api-command"></code></pre>
+            </article>
+            <article class="card doc-card">
+              <h2>“I have paid” button</h2>
+              <p class="muted">
+                When a customer presses the button on your website, its <b>backend</b> asks Mypay whether the order has been paid.
+                Do not call it from the browser, that would expose the token. Mypay scans the bank (results are reused for 10 seconds, then it keeps scanning for 5 minutes so the webhook fires as soon as the money arrives)
+                and only looks at transactions from the last 24 hours that match the conditions of the webhook, have the right amount and contain the order code
+                (at least 6 characters).
+              </p>
+              <pre><code id="paid-command"></code></pre>
+            </article>
+          </section>
+
+          <!-- Notifications -->
+          <section class="page" id="page-bots">
+            <div class="page-head">
+              <div>
+                <h2>Notifications</h2>
+                <p class="muted">
+                  Be told about new payments and bank errors. Add as many as you like.
+                </p>
+              </div>
+              <div class="add-buttons">
+                <button class="btn primary" data-bot-add="TELEGRAM" type="button">
+                  Telegram +
+                </button>
+                <button class="btn primary" data-bot-add="DISCORD" type="button">
+                  Discord +
+                </button>
+                <button class="btn primary" data-bot-add="EMAIL" type="button">
+                  Email +
+                </button>
+              </div>
+            </div>
+            <div class="list-grid" id="bots-grid"></div>
+          </section>
+
+          <!-- MCP -->
+          <section class="page" id="page-connect">
+            <div class="page-head">
+              <div>
+                <h2>MCP</h2>
+                <p class="muted">
+                  Let Claude and other AI tools read transactions and create payment QR
+                  codes.
+                </p>
+              </div>
+            </div>
+            <div class="grid two">
+              <article class="card doc-card">
+                <h2>MCP server</h2>
+                <p class="muted">Endpoint Streamable HTTP:</p>
+                <pre><code id="mcp-url">/mcp</code></pre>
+                <p class="muted" id="mcp-help">
+                  The domain is behind Cloudflare Access, so the client needs an Access
+                  <b>service token</b> (Zero Trust → Access → Service
+                  Auth), sent in 2 headers. With Claude Code:
+                </p>
+                <pre><code id="mcp-command">claude mcp add --transport http mypay …</code></pre>
+              </article>
+              <article class="card doc-card">
+                <h2>Available tools</h2>
+                <ul class="tool-list">
+                  <li>
+                    <code>get_overview</code> Today's overview and the latest
+                    transactions
+                  </li>
+                  <li>
+                    <code>list_banks</code> Accounts and gateway status
+                  </li>
+                  <li>
+                    <code>list_transactions</code> Search transactions by description,
+                    id or bank
+                  </li>
+                  <li>
+                    <code>create_payment_request</code> Create a VietQR with its own amount
+                    and description
+                  </li>
+                  <li>
+                    <code>verify_payment_request</code> Check whether a request has been
+                    paid
+                  </li>
+                  <li><code>list_webhooks</code> List webhooks</li>
+                  <li><code>create_webhook</code> Create a webhook (generates a token)</li>
+                  <li><code>update_webhook</code> / <code>delete_webhook</code> Update or delete a webhook</li>
+                  <li><code>test_webhook</code> Send a sample transaction to a webhook</li>
+                  <li><code>set_bank_enabled</code> Turn a bank gateway on or off</li>
+                  <li><code>scan_gateway</code> Scan the bank history now</li>
+                </ul>
+              </article>
+            </div>
+          </section>
+          <!-- Settings -->
+          <section class="page" id="page-settings">
+            <div class="page-head">
+              <div>
+                <h2>Settings</h2>
+              </div>
+            </div>
+            <div class="grid two">
+              <article class="card settings-card">
+                <h2>Appearance</h2>
+                <p class="muted small">Choices are saved in this browser.</p>
+                <fieldset class="setting">
+                  <legend>Language</legend>
+                  <div class="segmented">
+                    <label
+                      ><input type="radio" name="lang" value="vi" data-pref="lang" /><span lang="vi">Tiếng Việt</span></label
+                    >
+                    <label
+                      ><input type="radio" name="lang" value="en" data-pref="lang" /><span lang="en">English</span></label
+                    >
+                  </div>
+                </fieldset>
+                <fieldset class="setting">
+                  <legend>Theme</legend>
+                  <div class="segmented">
+                    <label
+                      ><input type="radio" name="theme" value="light" data-pref="theme" /><span>Light</span></label
+                    >
+                    <label
+                      ><input type="radio" name="theme" value="dark" data-pref="theme" /><span>Dark</span></label
+                    >
+                    <label
+                      ><input type="radio" name="theme" value="system" data-pref="theme" /><span>System</span></label
+                    >
+                  </div>
+                </fieldset>
+                <label class="setting" for="setting-refresh">
+                  <span>Refresh the dashboard</span>
+                  <select id="setting-refresh" data-pref="refresh"></select>
+                </label>
+              </article>
+              <form class="card settings-card" id="settings-form">
+                <h2>Bank scans</h2>
+                <p class="muted small">Saved on the server, applied at once.</p>
+                <label class="setting">
+                  <span>While an order waits for payment</span>
+                  <select name="order"></select>
+                </label>
+                <div class="setting">
+                  <label for="setting-continuous">
+                    Scan all the time
+                    <small class="muted"
+                      >Also finds transfers without a payment request.</small
+                    >
+                  </label>
+                  <label class="switch">
+                    <input
+                      id="setting-continuous"
+                      name="continuous"
+                      type="checkbox"
+                    />
+                    <span></span>
+                  </label>
+                </div>
+                <label class="setting">
+                  <span>Interval of continuous scans</span>
+                  <select name="continuousInterval"></select>
+                </label>
+                <p class="muted small">
+                  Scanning too often can make a bank lock your session. 5 seconds for
+                  orders suits most shops.
+                </p>
+                <button class="btn primary" type="submit" disabled>Save settings</button>
+              </form>
+              <form class="card settings-card span-2 hidden" id="change-password" method="post">
+                <h2>Change admin password</h2>
+                <p class="muted small">Use at least 12 characters. All dashboard sessions will end.</p>
+                <input type="hidden" name="username" value="mypay" autocomplete="username" />
+                <div class="form-grid">
+                  <label>Current password<input type="password" name="current" required autocomplete="current-password" /></label>
+                  <label class="hidden" id="change-otp">New authenticator code<input name="otp" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" /></label>
+                  <label>New password<input type="password" name="newPassword" required minlength="12" autocomplete="new-password" /></label>
+                  <label>Confirm new password<input type="password" name="confirmPassword" required minlength="12" autocomplete="new-password" /></label>
+                </div>
+                <p class="hidden" role="alert" id="change-error"></p>
+                <button class="btn primary" type="submit">Change password and sign out</button>
+              </form>
+              <article class="card settings-card span-2">
+                <h2>About</h2>
+                <div class="setting">
+                  <span>Version</span><strong id="about-version">—</strong>
+                </div>
+                <div class="setting">
+                  <label for="setting-simulator">
+                    Simulator
+                    <small class="muted"
+                      >Adds a fake bank, to try orders without real money.</small
+                    >
+                  </label>
+                  <label class="switch">
+                    <input id="setting-simulator" type="checkbox" />
+                    <span></span>
+                  </label>
+                </div>
+                <div class="setting">
+                  <div>
+                    <span>Delivery queue</span>
+                    <small class="muted"
+                      >Webhook and bot deliveries, with their errors.</small
+                    >
+                  </div>
+                  <a class="btn ghost small" href="/admin/queues">Open</a>
+                </div>
+              </article>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Bank modal -->
+    <div class="modal-backdrop hidden" id="bank-modal">
+      <section
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="bank-modal-title"
+      >
+        <div class="modal-head">
+          <h2 id="bank-modal-title">Add bank</h2>
+          <button
+            class="round-button small"
+            data-close-modal
+            type="button"
+            aria-label="Close"
+          >
+            ×
+          </button>
+        </div>
+        <form id="bank-form">
+          <div class="form-grid">
+            <label
+              >Gateway name
+              <input
+                name="name"
+                id="bank-name"
+                placeholder="vcb_1"
+                pattern="[a-zA-Z0-9_\-]{3,50}"
+                required
+              />
+            </label>
+            <label
+              >Bank
+              <select name="type" id="bank-type" required>
+                <option value="VCBBANK">Vietcombank</option>
+                <option value="MBBANK">MB Bank</option>
+                <option value="ACBBANK">ACB</option>
+                <option value="TPBANK">TPBank</option>
+                <option value="TECHCOMBANK">Techcombank</option>
+                <option value="VPBANK">VPBank</option>
+                <option value="VIETINBANK">VietinBank</option>
+                <option value="BIDV">BIDV</option>
+                <option value="OCB">OCB</option>
+                <option value="TIMO">Timo</option>
+              </select>
+            </label>
+            <p class="wide muted small hidden" id="bank-hint"></p>
+            <details class="wide bank-guide hidden" id="bank-guide">
+              <summary>Show me step by step, with pictures</summary>
+              <ol id="guide-steps"></ol>
+            </details>
+            <label
+              ><span id="bank-login-id-label">Username</span>
+              <input
+                name="loginId"
+                id="bank-login-id"
+                autocomplete="off"
+                required
+              />
+            </label>
+            <label
+              ><span id="bank-password-label">Bank password</span>
+              <input
+                name="password"
+                id="bank-password"
+                type="password"
+                autocomplete="new-password"
+                required
+              />
+            </label>
+            <label
+              >Receiving account number
+              <input name="account" inputmode="numeric" required />
+            </label>
+            <label
+              >Account holder
+              <input name="accountName" placeholder="NGUYEN VAN A" />
+            </label>
+            <label
+              >Bank BIN
+              <input name="bankId" id="bank-id" inputmode="numeric" />
+            </label>
+            <label class="hidden" id="device-id-field"
+              >Device ID
+              <input name="deviceId" id="device-id" autocomplete="off" />
+            </label>
+            <label class="wide hidden" id="user-agent-field"
+              >User-Agent of the VCB browser
+              <input name="userAgent" id="bank-user-agent" autocomplete="off" />
+            </label>
+          </div>
+          <div class="device-window hidden" id="device-window">
+            <button class="btn primary small" id="device-find" type="button">
+              Get the Device ID for me
+            </button>
+            <p class="muted small" id="device-status" role="status"></p>
+          </div>
+          <details class="device-help hidden" id="device-help">
+            <summary>Or get the Device ID by hand</summary>
+            <ol id="device-steps"></ol>
+            <pre><code id="device-script"></code></pre>
+            <button class="btn ghost small" id="device-copy" type="button">
+              Copy command
+            </button>
+            <p class="muted small">
+              Only paste the command shown by your own Mypay. Never paste a command from
+              a stranger into a bank page.
+            </p>
+          </details>
+          <label class="check">
+            <input name="enabled" type="checkbox" checked />
+            <span id="bank-enabled-label"
+              >Turn on and log in right after adding</span
+            >
+          </label>
+          <p class="form-error hidden" id="bank-form-error" role="alert"></p>
+          <div class="modal-actions">
+            <button class="btn ghost" data-close-modal type="button">
+              Cancel
+            </button>
+            <button class="btn primary" id="bank-submit-button" type="submit">
+              Save bank
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- Notification modal -->
+    <div class="modal-backdrop hidden" id="bot-modal">
+      <section
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="bot-modal-title"
+      >
+        <div class="modal-head">
+          <h2 id="bot-modal-title">Notifications</h2>
+          <button
+            class="round-button small"
+            data-close-modal
+            type="button"
+            aria-label="Close"
+          >
+            ×
+          </button>
+        </div>
+        <form id="bot-form">
+          <fieldset class="form-part" data-for="TELEGRAM">
+            <p class="muted small">
+              Open <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a>
+              in Telegram, send <code>/newbot</code>, choose a name, then paste the token it
+              gives you.
+            </p>
+            <label
+              >Bot token
+              <input name="telegramToken" autocomplete="off" spellcheck="false" />
+            </label>
+            <input name="chatName" type="hidden" />
+            <input name="adminId" type="hidden" />
+            <button class="btn ghost small hidden" id="bot-relink" type="button">
+              Connect another chat
+            </button>
+            <div class="bot-link hidden" id="bot-link">
+              <p id="bot-link-message" role="status"></p>
+              <div id="bot-link-actions">
+                <a class="btn primary small" id="bot-link-chat" target="_blank" rel="noopener"
+                  >Open the bot</a
+                >
+                <a class="btn ghost small" id="bot-link-group" target="_blank" rel="noopener"
+                  >Add it to a group</a
+                >
+                <p class="muted small">
+                  For a channel: make the bot an administrator, then post this code there:
+                  <code id="bot-link-code"></code>
+                </p>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset class="form-part" data-for="DISCORD">
+            <p class="muted small">
+              In Discord, open Edit channel → Integrations → Webhooks → New webhook, then press
+              Copy webhook URL.
+            </p>
+            <label
+              >Webhook URL
+              <input name="discordUrl" type="url" autocomplete="off" />
+            </label>
+          </fieldset>
+          <fieldset class="form-part" data-for="EMAIL">
+            <label
+              >Email address that sends
+              <input name="address" type="email" placeholder="you@gmail.com" required />
+            </label>
+            <label
+              ><span id="mail-password-label">Password of the mailbox</span>
+              <input name="password" type="password" autocomplete="new-password" />
+            </label>
+            <p class="muted small" id="mail-gmail-help">
+              Your normal Gmail password does not work here. Turn on 2-Step Verification, then
+              <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener"
+                >create an app password</a
+              >
+              and paste it.
+            </p>
+            <p class="muted small" id="mail-other-help">
+              Works with Gmail and with mail on your own domain. Mypay looks for the mail
+              server by itself.
+            </p>
+            <label
+              >Send to
+              <input name="to" placeholder="Empty: the same address. Separate several with commas" />
+            </label>
+          </fieldset>
+
+          <div class="bot-events">
+            <label class="check">
+              <input name="payments" type="checkbox" checked />
+              <span>New payments</span>
+            </label>
+            <label class="check">
+              <input name="alerts" type="checkbox" checked />
+              <span>A bank stops working or works again</span>
+            </label>
+          </div>
+          <div class="form-grid">
+            <label
+              >Report of the day
+              <select name="reportHour">
+                <option value="-1">Off</option>
+              </select>
+            </label>
+            <label
+              >Language of the messages
+              <select name="language">
+                <option value="vi" lang="vi">Tiếng Việt</option>
+                <option value="en" lang="en">English</option>
+              </select>
+            </label>
+          </div>
+          <details class="device-help" id="bot-more">
+            <summary>More options</summary>
+            <div class="form-grid">
+              <label
+                >Name
+                <input name="name" pattern="[a-zA-Z0-9_\-]{3,50}" placeholder="shop_main" />
+              </label>
+              <label
+                >Only from this amount (VND)
+                <input name="minAmount" type="number" min="0" step="1" />
+              </label>
+              <label
+                >Description regex
+                <input name="contentRegex" placeholder=".*" />
+              </label>
+              <label
+                >Account regex
+                <input name="accountRegex" placeholder=".*" />
+              </label>
+            </div>
+            <fieldset class="form-part" data-for="TELEGRAM">
+              <label
+                >Chat ID
+                <input name="chatId" autocomplete="off" />
+              </label>
+            </fieldset>
+            <fieldset class="form-part" data-for="EMAIL">
+              <div class="form-grid">
+                <label
+                  >Mail server
+                  <input name="host" list="mail-servers" autocomplete="off" />
+                  <datalist id="mail-servers">
+                    <option value="smtp.gmail.com" label="Gmail, Google Workspace"></option>
+                    <option value="smtp.zoho.com" label="Zoho Mail"></option>
+                  </datalist>
+                </label>
+                <label
+                  >Port
+                  <input name="port" type="number" min="1" max="65535" placeholder="465" />
+                </label>
+                <label class="wide"
+                  >Username, if it is not the address
+                  <input name="username" autocomplete="off" />
+                </label>
+              </div>
+            </fieldset>
+          </details>
+          <p class="form-error hidden" id="bot-form-error" role="alert"></p>
+          <div class="modal-actions">
+            <button class="btn ghost" data-close-modal type="button">Cancel</button>
+            <button class="btn primary" type="submit">Save</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- Bank login modal -->
+    <div class="modal-backdrop hidden" id="login-modal">
+      <section
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="login-modal-title"
+      >
+        <div class="modal-head">
+          <h2 id="login-modal-title">Connect bank</h2>
+          <button
+            class="round-button small"
+            data-close-modal
+            type="button"
+            aria-label="Close"
+          >
+            ×
+          </button>
+        </div>
+        <p id="login-message" role="status"></p>
+        <form class="hidden" id="login-form">
+          <img class="captcha hidden" id="login-image" alt="Captcha image" />
+          <div class="form-grid">
+            <label class="wide"
+              >Confirmation code
+              <input
+                name="value"
+                id="login-value"
+                autocomplete="one-time-code"
+                pattern="[a-zA-Z0-9]{1,20}"
+                required
+              />
+            </label>
+          </div>
+          <div class="modal-actions">
+            <button class="btn primary" type="submit">Send code</button>
+          </div>
+        </form>
+        <p class="form-error hidden" id="login-error" role="alert"></p>
+      </section>
+    </div>
+
+    <!-- Webhook modal -->
+    <div class="modal-backdrop hidden" id="webhook-modal">
+      <section
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="webhook-modal-title"
+      >
+        <div class="modal-head">
+          <h2 id="webhook-modal-title">Add webhook</h2>
+          <button
+            class="round-button small"
+            data-close-modal
+            type="button"
+            aria-label="Close"
+          >
+            ×
+          </button>
+        </div>
+        <form id="webhook-form">
+          <div class="form-grid">
+            <label
+              >Webhook name
+              <input
+                name="name"
+                id="webhook-name"
+                placeholder="shop_main"
+                pattern="[a-zA-Z0-9_\-]{3,50}"
+                required
+              />
+            </label>
+            <label
+              >Token
+              <span class="input-with-button">
+                <input
+                  name="token"
+                  id="webhook-token"
+                  autocomplete="off"
+                  minlength="16"
+                  required
+                />
+                <button
+                  class="btn ghost small"
+                  id="webhook-token-generate"
+                  type="button"
+                >
+                  Generate
+                </button>
+              </span>
+            </label>
+            <label class="wide"
+              >Destination URL
+              <input
+                name="url"
+                type="url"
+                placeholder="https://shop.example.com/api/mypay"
+                required
+              />
+            </label>
+            <label
+              >Description regex
+              <input name="contentRegex" placeholder=".*" />
+            </label>
+            <label
+              >Receiving account regex
+              <input name="accountRegex" placeholder=".*" />
+            </label>
+          </div>
+          <p class="muted small">
+            Leave the regex empty to get every transaction. For example, orders only:
+            <code>^MYPAY</code>
+          </p>
+          <p class="form-error hidden" id="webhook-form-error" role="alert"></p>
+          <div class="modal-actions">
+            <button class="btn ghost" data-close-modal type="button">
+              Cancel
+            </button>
+            <button class="btn primary" type="submit">Save webhook</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <div class="toast hidden" id="toast" role="status"></div>
+    <script src="/admin.js?v=16" defer></script>
+  </body>
+</html>

@@ -1,0 +1,388 @@
+[
+ {
+  "name": "login and history",
+  "config": {
+   "name": "bank_1",
+   "type": "VPBANK",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100
+  },
+  "ops": [
+   "history"
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://neo.vpbank.com.vn/cb/odata/ns/authenticationservice/ValidationNonSecureNotificationShare?KeyShare='0900000000'&PinShare='p%40ss%20''w%22ord%26%3D%C4%91'",
+     "headers": {
+      "accept": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36"
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"d\":{\"Status\":\"1\",\"Jwt\":\"jwt-1\"}}"
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://neo.vpbank.com.vn/cb/odata/ns/authenticationservice/GetNonSecureNotificationShare?KeyShare='0900000000'&PinShare='p%40ss%20''w%22ord%26%3D%C4%91'&AccountNumber='123456789'",
+     "headers": {
+      "accept": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "authkey": "jwt-1"
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"d\":{\"Message\":\"{\\\"group\\\":[\\\"VPB:26/01/2026 23:11|123456789|+1,500,000VND|2,000,000VND|MYPAY 1\\\",\\\"VPB:26/01/2026 23:11:09|123456789|+ 1,000.00 VND|1VND|Tiếng Việt | có | gạch \\\",\\\"VPB:26/01/2026 23:12|123456789|-5,000VND|1VND|out\\\",\\\"VPB:26/01/2026 23:13|123456789|5,000VND|1VND|no sign\\\",\\\"VPB:26/01/2026 23:14|123456789|+5USD|1USD|foreign\\\",\\\"VPB:26/01/2026 23:15|999999999|+5,000VND|1VND|other\\\",\\\"VPB:26/01/2026 23:15|12****789|+7,000VND|1VND|masked\\\",\\\"VPB:32/01/2026 23:15|123456789|+5,000VND|1VND|bad date\\\",\\\"VPB:26/01/2026 23:15|123456789|+5,000.50VND|1VND|half\\\",\\\"broken\\\"],\\\"other\\\":[\\\"VPB:27/01/2026 01:02|123456789|+2,000VND|1VND|second group\\\"]}\"}}"
+    }
+   }
+  ],
+  "payments": [
+   {
+    "transaction_id": "vpbank-872aa7d2768fbf8e831b35bcaeb743331aaeccd1d3acc13fd5b67e9f370a3ee9",
+    "amount": 1500000,
+    "content": "MYPAY 1",
+    "date": "2026-01-26T16:11:00.000Z",
+    "account_receiver": "123456789",
+    "gate": "VPBANK"
+   },
+   {
+    "transaction_id": "vpbank-e22db792970d478a47a4f9b34d07abd9244009b179566f86db5cfcfae169e97e",
+    "amount": 1000,
+    "content": "Tiếng Việt | có | gạch",
+    "date": "2026-01-26T16:11:09.000Z",
+    "account_receiver": "123456789",
+    "gate": "VPBANK"
+   },
+   {
+    "transaction_id": "vpbank-f67c27d51df945102c5a819c930aedf2d77ccdc640e7f30d2f183e937c29cf16",
+    "amount": 7000,
+    "content": "masked",
+    "date": "2026-01-26T16:15:00.000Z",
+    "account_receiver": "123456789",
+    "gate": "VPBANK"
+   },
+   {
+    "transaction_id": "vpbank-5ff8bcd0dbde271bb142b69162e8635efdcbca977b037f3acbb8a9dceecf8bd6",
+    "amount": 2000,
+    "content": "second group",
+    "date": "2026-01-26T18:02:00.000Z",
+    "account_receiver": "123456789",
+    "gate": "VPBANK"
+   }
+  ]
+ },
+ {
+  "name": "renews once",
+  "config": {
+   "name": "bank_1",
+   "type": "VPBANK",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100
+  },
+  "ops": [
+   "history",
+   "history"
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://neo.vpbank.com.vn/cb/odata/ns/authenticationservice/ValidationNonSecureNotificationShare?KeyShare='0900000000'&PinShare='p%40ss%20''w%22ord%26%3D%C4%91'",
+     "headers": {
+      "accept": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36"
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"d\":{\"Status\":\"1\",\"Jwt\":\"jwt-1\"}}"
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://neo.vpbank.com.vn/cb/odata/ns/authenticationservice/GetNonSecureNotificationShare?KeyShare='0900000000'&PinShare='p%40ss%20''w%22ord%26%3D%C4%91'&AccountNumber='123456789'",
+     "headers": {
+      "accept": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "authkey": "jwt-1"
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"d\":{\"Message\":\"{}\"}}"
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://neo.vpbank.com.vn/cb/odata/ns/authenticationservice/GetNonSecureNotificationShare?KeyShare='0900000000'&PinShare='p%40ss%20''w%22ord%26%3D%C4%91'&AccountNumber='123456789'",
+     "headers": {
+      "accept": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "authkey": "jwt-1"
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"d\":null}"
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://neo.vpbank.com.vn/cb/odata/ns/authenticationservice/ValidationNonSecureNotificationShare?KeyShare='0900000000'&PinShare='p%40ss%20''w%22ord%26%3D%C4%91'",
+     "headers": {
+      "accept": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36"
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"d\":{\"Status\":\"1\",\"Jwt\":\"jwt-2\"}}"
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://neo.vpbank.com.vn/cb/odata/ns/authenticationservice/GetNonSecureNotificationShare?KeyShare='0900000000'&PinShare='p%40ss%20''w%22ord%26%3D%C4%91'&AccountNumber='123456789'",
+     "headers": {
+      "accept": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "authkey": "jwt-2"
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"d\":{\"Message\":\"{\\\"group\\\":[\\\"VPB:26/01/2026 23:11|123456789|+1,500,000VND|2,000,000VND|MYPAY 1\\\",\\\"VPB:26/01/2026 23:11:09|123456789|+ 1,000.00 VND|1VND|Tiếng Việt | có | gạch \\\",\\\"VPB:26/01/2026 23:12|123456789|-5,000VND|1VND|out\\\",\\\"VPB:26/01/2026 23:13|123456789|5,000VND|1VND|no sign\\\",\\\"VPB:26/01/2026 23:14|123456789|+5USD|1USD|foreign\\\",\\\"VPB:26/01/2026 23:15|999999999|+5,000VND|1VND|other\\\",\\\"VPB:26/01/2026 23:15|12****789|+7,000VND|1VND|masked\\\",\\\"VPB:32/01/2026 23:15|123456789|+5,000VND|1VND|bad date\\\",\\\"VPB:26/01/2026 23:15|123456789|+5,000.50VND|1VND|half\\\",\\\"broken\\\"],\\\"other\\\":[\\\"VPB:27/01/2026 01:02|123456789|+2,000VND|1VND|second group\\\"]}\"}}"
+    }
+   }
+  ],
+  "payments": [
+   {
+    "transaction_id": "vpbank-872aa7d2768fbf8e831b35bcaeb743331aaeccd1d3acc13fd5b67e9f370a3ee9",
+    "amount": 1500000,
+    "content": "MYPAY 1",
+    "date": "2026-01-26T16:11:00.000Z",
+    "account_receiver": "123456789",
+    "gate": "VPBANK"
+   },
+   {
+    "transaction_id": "vpbank-e22db792970d478a47a4f9b34d07abd9244009b179566f86db5cfcfae169e97e",
+    "amount": 1000,
+    "content": "Tiếng Việt | có | gạch",
+    "date": "2026-01-26T16:11:09.000Z",
+    "account_receiver": "123456789",
+    "gate": "VPBANK"
+   },
+   {
+    "transaction_id": "vpbank-f67c27d51df945102c5a819c930aedf2d77ccdc640e7f30d2f183e937c29cf16",
+    "amount": 7000,
+    "content": "masked",
+    "date": "2026-01-26T16:15:00.000Z",
+    "account_receiver": "123456789",
+    "gate": "VPBANK"
+   },
+   {
+    "transaction_id": "vpbank-5ff8bcd0dbde271bb142b69162e8635efdcbca977b037f3acbb8a9dceecf8bd6",
+    "amount": 2000,
+    "content": "second group",
+    "date": "2026-01-26T18:02:00.000Z",
+    "account_receiver": "123456789",
+    "gate": "VPBANK"
+   }
+  ]
+ },
+ {
+  "name": "gives up after one renewal",
+  "config": {
+   "name": "bank_1",
+   "type": "VPBANK",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100
+  },
+  "ops": [
+   "history",
+   "history"
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://neo.vpbank.com.vn/cb/odata/ns/authenticationservice/ValidationNonSecureNotificationShare?KeyShare='0900000000'&PinShare='p%40ss%20''w%22ord%26%3D%C4%91'",
+     "headers": {
+      "accept": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36"
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"d\":{\"Status\":\"1\",\"Jwt\":\"jwt-1\"}}"
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://neo.vpbank.com.vn/cb/odata/ns/authenticationservice/GetNonSecureNotificationShare?KeyShare='0900000000'&PinShare='p%40ss%20''w%22ord%26%3D%C4%91'&AccountNumber='123456789'",
+     "headers": {
+      "accept": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "authkey": "jwt-1"
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"d\":{\"Message\":\"{}\"}}"
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://neo.vpbank.com.vn/cb/odata/ns/authenticationservice/GetNonSecureNotificationShare?KeyShare='0900000000'&PinShare='p%40ss%20''w%22ord%26%3D%C4%91'&AccountNumber='123456789'",
+     "headers": {
+      "accept": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "authkey": "jwt-1"
+     },
+     "body": null
+    },
+    "response": {
+     "status": 500,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{}"
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://neo.vpbank.com.vn/cb/odata/ns/authenticationservice/ValidationNonSecureNotificationShare?KeyShare='0900000000'&PinShare='p%40ss%20''w%22ord%26%3D%C4%91'",
+     "headers": {
+      "accept": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36"
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"d\":{\"Status\":\"1\",\"Jwt\":\"jwt-1\"}}"
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://neo.vpbank.com.vn/cb/odata/ns/authenticationservice/GetNonSecureNotificationShare?KeyShare='0900000000'&PinShare='p%40ss%20''w%22ord%26%3D%C4%91'&AccountNumber='123456789'",
+     "headers": {
+      "accept": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+      "authkey": "jwt-1"
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"d\":null}"
+    }
+   }
+  ],
+  "error": "VPBank did not return any balance notification"
+ },
+ {
+  "name": "refused share",
+  "config": {
+   "name": "bank_1",
+   "type": "VPBANK",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100
+  },
+  "ops": [
+   "history"
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "GET",
+     "url": "https://neo.vpbank.com.vn/cb/odata/ns/authenticationservice/ValidationNonSecureNotificationShare?KeyShare='0900000000'&PinShare='p%40ss%20''w%22ord%26%3D%C4%91'",
+     "headers": {
+      "accept": "application/json",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36"
+     },
+     "body": null
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"d\":{\"Status\":\"0\"}}"
+    }
+   }
+  ],
+  "error": "VPBank refused the share code: check the KeyShare, the PIN and the sharing expiry",
+  "refused": true
+ }
+]

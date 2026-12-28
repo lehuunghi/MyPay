@@ -1,0 +1,14 @@
+/* The blue of the dashboard. */
+.light {
+  --links: #2563c4;
+  --sidebar-active: #2563c4;
+}
+.language {
+  padding: 0 10px;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+.content main img {
+  border: 1px solid var(--table-border-color);
+  border-radius: 8px;
+}

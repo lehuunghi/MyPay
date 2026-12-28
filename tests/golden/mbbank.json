@@ -1,0 +1,199 @@
+[
+ {
+  "name": "history",
+  "config": {
+   "name": "bank_1",
+   "type": "MBBANK",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100
+  },
+  "ops": [
+   "history"
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://online.mbbank.com.vn/api/retail-transactionms/transactionms/get-account-transaction-history",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json; charset=UTF-8",
+      "x-request-id": "<today DDMMYYYY><HHmmssSSS>",
+      "cache-control": "no-cache",
+      "authorization": "Basic RU1CUkVUQUlMV0VCOlNEMjM0ZGZnMzQlI0BGR0AzNHNmc2RmNDU4NDNm",
+      "deviceid": "DEVICE",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.0.0 Safari/537.36",
+      "origin": "https://online.mbbank.com.vn",
+      "referer": "https://online.mbbank.com.vn/",
+      "refno": "123456789<today DDMMYYYY><HHmmssSSS>"
+     },
+     "body": "{\"accountNo\":\"123456789\",\"fromDate\":\"<from DD/MM/YYYY>\",\"toDate\":\"<today DD/MM/YYYY>\",\"sessionId\":\"SESSION\",\"refNo\":\"123456789<today DDMMYYYY><HHmmssSSS>\",\"deviceIdCommon\":\"DEVICE\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"result\":{\"ok\":true,\"responseCode\":\"00\"},\"transactionHistoryList\":[{\"refNo\":\"FT1\\\\BNK\",\"postingDate\":\"14/10/2026 04:29:00\",\"transactionDate\":\"14/10/2026 04:29:07\",\"accountNo\":\"123456789\",\"creditAmount\":\"150000\",\"debitAmount\":\"0\",\"currency\":\"VND\",\"description\":\"MYPAY 1\"},{\"refNo\":\"FT2\",\"postingDate\":\"14/10/2026 04:29:00\",\"transactionDate\":\"14/10/2026 04:29:07\",\"accountNo\":\"123456789\",\"creditAmount\":\"0\",\"debitAmount\":\"5000\",\"currency\":\"VND\",\"description\":\"MYPAY 1\"}]}"
+    }
+   }
+  ],
+  "payments": [
+   {
+    "transaction_id": "mbbank-FT1\\BNK",
+    "amount": 150000,
+    "content": "MYPAY 1",
+    "date": "2026-10-13T21:29:07.000Z",
+    "account_receiver": "123456789",
+    "gate": "MBBANK"
+   },
+   {
+    "transaction_id": "mbbank-FT2",
+    "amount": 0,
+    "content": "MYPAY 1",
+    "date": "2026-10-13T21:29:07.000Z",
+    "account_receiver": "123456789",
+    "gate": "MBBANK"
+   }
+  ]
+ },
+ {
+  "name": "empty",
+  "config": {
+   "name": "bank_1",
+   "type": "MBBANK",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100
+  },
+  "ops": [
+   "history"
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://online.mbbank.com.vn/api/retail-transactionms/transactionms/get-account-transaction-history",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json; charset=UTF-8",
+      "x-request-id": "<today DDMMYYYY><HHmmssSSS>",
+      "cache-control": "no-cache",
+      "authorization": "Basic RU1CUkVUQUlMV0VCOlNEMjM0ZGZnMzQlI0BGR0AzNHNmc2RmNDU4NDNm",
+      "deviceid": "DEVICE",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.0.0 Safari/537.36",
+      "origin": "https://online.mbbank.com.vn",
+      "referer": "https://online.mbbank.com.vn/",
+      "refno": "123456789<today DDMMYYYY><HHmmssSSS>"
+     },
+     "body": "{\"accountNo\":\"123456789\",\"fromDate\":\"<from DD/MM/YYYY>\",\"toDate\":\"<today DD/MM/YYYY>\",\"sessionId\":\"SESSION\",\"refNo\":\"123456789<today DDMMYYYY><HHmmssSSS>\",\"deviceIdCommon\":\"DEVICE\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"result\":{\"ok\":true},\"transactionHistoryList\":null}"
+    }
+   }
+  ],
+  "payments": []
+ },
+ {
+  "name": "expired",
+  "config": {
+   "name": "bank_1",
+   "type": "MBBANK",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100
+  },
+  "ops": [
+   "history"
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://online.mbbank.com.vn/api/retail-transactionms/transactionms/get-account-transaction-history",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json; charset=UTF-8",
+      "x-request-id": "<today DDMMYYYY><HHmmssSSS>",
+      "cache-control": "no-cache",
+      "authorization": "Basic RU1CUkVUQUlMV0VCOlNEMjM0ZGZnMzQlI0BGR0AzNHNmc2RmNDU4NDNm",
+      "deviceid": "DEVICE",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.0.0 Safari/537.36",
+      "origin": "https://online.mbbank.com.vn",
+      "referer": "https://online.mbbank.com.vn/",
+      "refno": "123456789<today DDMMYYYY><HHmmssSSS>"
+     },
+     "body": "{\"accountNo\":\"123456789\",\"fromDate\":\"<from DD/MM/YYYY>\",\"toDate\":\"<today DD/MM/YYYY>\",\"sessionId\":\"SESSION\",\"refNo\":\"123456789<today DDMMYYYY><HHmmssSSS>\",\"deviceIdCommon\":\"DEVICE\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"result\":{\"ok\":false,\"responseCode\":\"GW200\"}}"
+    }
+   }
+  ],
+  "error": "Session expired"
+ },
+ {
+  "name": "refused",
+  "config": {
+   "name": "bank_1",
+   "type": "MBBANK",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100
+  },
+  "ops": [
+   "history"
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://online.mbbank.com.vn/api/retail-transactionms/transactionms/get-account-transaction-history",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json; charset=UTF-8",
+      "x-request-id": "<today DDMMYYYY><HHmmssSSS>",
+      "cache-control": "no-cache",
+      "authorization": "Basic RU1CUkVUQUlMV0VCOlNEMjM0ZGZnMzQlI0BGR0AzNHNmc2RmNDU4NDNm",
+      "deviceid": "DEVICE",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.0.0 Safari/537.36",
+      "origin": "https://online.mbbank.com.vn",
+      "referer": "https://online.mbbank.com.vn/",
+      "refno": "123456789<today DDMMYYYY><HHmmssSSS>"
+     },
+     "body": "{\"accountNo\":\"123456789\",\"fromDate\":\"<from DD/MM/YYYY>\",\"toDate\":\"<today DD/MM/YYYY>\",\"sessionId\":\"SESSION\",\"refNo\":\"123456789<today DDMMYYYY><HHmmssSSS>\",\"deviceIdCommon\":\"DEVICE\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"result\":{\"ok\":false,\"responseCode\":\"GW01\",\"message\":\"Lỗi hệ thống\"}}"
+    }
+   }
+  ],
+  "error": "Lỗi hệ thống"
+ }
+]

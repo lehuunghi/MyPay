@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Store dashboard</title>
+<script src="/prefs.js"></script>
+<script defer src="/merchant.js"></script>
+<style>
+*{box-sizing:border-box}
+[hidden],.translating body{display:none!important}
+body{margin:0;background:#f2f6f5;color:#173b36;font:15px/1.5 system-ui,sans-serif}
+main{width:min(1080px,94%);margin:32px auto}
+header,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:20px}
+header img{width:42px;height:42px;object-fit:contain}
+h1,h2,p{margin:0}h1{font-size:24px;overflow-wrap:anywhere}h2{font-size:17px;margin-bottom:14px}
+section,.metric,#login{background:white;padding:20px;border:1px solid #dce8e4;border-radius:18px;margin-bottom:16px;min-width:0}
+#login{max-width:420px;margin:12vh auto;padding:30px}
+#login p,small{color:#56726e}#login input,#login button,#link{width:100%;margin-top:14px}
+input,select,button{border:1px solid #c7d9d4;font:inherit;border-radius:10px;padding:10px 14px;max-width:100%;background:white;color:inherit}
+button{font-weight:600;cursor:pointer}button:disabled{opacity:.5;cursor:default}
+.primary{background:#087962;border-color:#087962;color:white}
+.grid{display:grid;gap:16px;grid-template-columns:2fr 1fr 1fr}
+.metric:first-child{background:#124b42;color:white}.metric strong{display:block;font-size:clamp(18px,3vw,28px);overflow-wrap:anywhere}
+#chart{display:grid;gap:7px;grid-template-columns:repeat(7,1fr);text-align:center}
+#chart div{display:flex;flex-direction:column;justify-content:flex-end;min-width:0;font-size:13px}
+#chart span{background:#149e81;border-radius:6px 6px 1px 1px;margin:6px auto;width:65%;min-height:2px}
+#chart strong{font-size:12px;overflow-wrap:anywhere}
+.scroll{overflow:auto;margin:14px 0}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left}
+td,th{padding:12px 10px;border-bottom:1px solid #edf1f0}th{font-size:13px;color:#496963}
+#notice{color:#a03821;position:sticky;top:4px;background:#fff0e6;border-radius:10px;padding:10px;z-index:1}
+#notice:empty{display:none}
+@media(max-width:640px){.grid{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.metric{margin:0;padding:14px}.metric:first-child{grid-column:1/-1}section{padding:12px}main{margin:16px auto}.row>*{min-width:0}input,select{font-size:16px}#chart strong{font-size:10px}}
+#authQR{display:block;width:235px;max-width:100%;margin:12px auto}
+#setupSecret{display:block;font-family:monospace;text-align:center;overflow-wrap:anywhere;margin:10px 0}
+#security summary{cursor:pointer;font-weight:600;margin-bottom:10px}
+#security input{width:100%;max-width:330px}
+#plan{margin:0 0 14px;color:#42635d}
+#bill{text-align:center;overflow-wrap:anywhere;margin:16px auto}
+#bill img{width:min(100%,245px);display:block;margin:10px auto}
+#billStatus,#expiry{font-weight:600;margin:10px 0;color:#93531a}
+#renew{margin-bottom:12px}
+#period{margin-bottom:12px}
+#chart{min-width:calc(var(--columns,7)*42px);grid-template-columns:repeat(var(--columns,7),1fr)}
+#merchant-workspace { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:16px; }
+#merchant-workspace h2 { font-size:18px; }
+#merchant-workspace .scroll { margin-bottom:10px; }
+#plan-card { border:1px solid #bcdad1; padding:14px; margin-bottom:16px; border-radius:12px; background:#f2faf7; }
+#plan-card p:empty { display:none; }
+#plan-card #plan { margin:0; font-weight:550; overflow-wrap:anywhere; }
+#renew { margin:12px 0 0; }
+#usage { display:block; width:100%; accent-color:#098369; height:9px; margin-top:10px; }
+#renewal-history summary { font-size:17px; font-weight:650; cursor:pointer; }
+#renewal-list td { font-variant-numeric:tabular-nums; }
+#create select { width:100%; }
+#create input { flex:1; min-width:130px; }
+#chart { min-height:155px; padding-top:14px; background:repeating-linear-gradient(0deg,#e6f0ed 0 1px,transparent 1px 40px); }
+#period-total { display:block; font-size:22px; line-height:1.3; color:#087962; }
+.metric:first-child { background:linear-gradient(110deg,#08473e,#117463); }
+.metric { box-shadow:0 4px 12px #12362f06; }
+@media(max-width:860px){#merchant-workspace{grid-template-columns:100%;gap:0}}
+</style>
+</head>
+<body>
+<main>
+<p id="notice" role="alert"></p>
+<form id="login" hidden>
+<h1>Store dashboard</h1>
+<p>Use the login code issued by your administrator.</p>
+<input type="password" id="password" required autocomplete="current-password" aria-label="Store login code" placeholder="Store login code">
+<input id="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" placeholder="Authenticator code (if enabled)" aria-label="Authenticator code (if enabled)">
+<button class="primary">Sign in</button>
+</form>
+<div id="dashboard" hidden>
+<header><div class="row"><img id="logo" alt="" hidden><h1 id="title"></h1></div>
+<div class="row"><button id="refresh">Refresh</button><button id="logout">Sign out</button></div></header>
+<div class="grid">
+<div class="metric">Revenue excluding tests<strong id="total"></strong></div>
+<div class="metric">Orders<strong id="orders"></strong></div>
+<div class="metric">Paid<strong id="paid"></strong></div>
+</div>
+<div id="merchant-workspace">
+<section><h2>Revenue (VND)</h2>
+<strong id="period-total"></strong>
+<select id="period" aria-label="Reporting period">
+<option value="day">Last 7 days</option>
+<option value="month">Last 12 months</option>
+<option value="year">Last 5 years</option>
+</select>
+<div class="scroll"><div id="chart"></div></div>
+<small>By transfer date in Vietnam. Test orders count towards orders and payments only.</small></section>
+<section><h2>Create payment link</h2>
+<div id="plan-card">
+<p id="plan"></p>
+<progress id="usage" hidden aria-label="Orders this month"></progress>
+<p id="expiry" role="status"></p>
+<button type="button" id="renew" hidden>Renew by QR</button>
+<p role="status" id="billStatus"></p>
+<div id="bill" hidden>
+<strong id="billAmount"></strong>
+<img id="billQR" alt="Renewal QR code">
+<p id="billBank"></p>
+<strong id="billCode"></strong>
+<p id="billExpires"></p>
+</div>
+</div>
+<form id="create" class="row">
+<select id="target" aria-label="Receiving accounts" required></select>
+<input id="amount" type="number" placeholder="Amount (VND)" aria-label="Amount (VND)" min="2000" max="9999999999999" required>
+<button class="primary">Create payment link</button>
+</form>
+<input id="link" readonly hidden aria-label="Payment link">
+</section>
+</div>
+<section><h2>Orders</h2>
+<form id="filters" class="row">
+<input name="query" type="search" placeholder="Search orders" maxlength="128">
+<select name="status" aria-label="Order status">
+<option value="">All statuses</option><option value="pending">Pending</option>
+<option value="success">Paid</option><option value="review">Needs review</option>
+<option value="failed">Check failed</option><option value="expired">Expired</option>
+</select>
+<input name="from" type="date" aria-label="From"><input name="to" type="date" aria-label="To">
+<button class="primary">Filter</button><button type="button" id="export">Export Excel</button>
+</form>
+<div class="scroll"><table><thead><tr><th>Created</th><th>Order code</th><th>Amount (VND)</th><th>Received</th><th>Order status</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<div class="row"><button id="prev">Previous</button><button id="next">Next</button></div>
+</section>
+<section>
+<details id="renewal-history">
+<summary>Renewal history</summary>
+<small>Latest 50 renewal requests</small>
+<div class="scroll"><table>
+<thead><tr><th>Created</th><th>Order code</th><th>Amount (VND)</th><th>Order status</th><th>Valid through</th></tr></thead>
+<tbody id="renewal-list"></tbody>
+</table></div>
+</details>
+</section>
+<section>
+<details id="security">
+<summary id="factorTitle">Two-factor authentication</summary>
+<form class="row" id="factorForm">
+<input type="password" required id="authPassword" autocomplete="current-password" placeholder="Store login code" aria-label="Store login code">
+<div id="pair" hidden>
+<p>Scan this QR code with your authenticator app or enter the secret manually. Confirm within 10 minutes.</p>
+<img id="authQR" alt="Authenticator QR code"><span id="setupSecret"></span>
+</div>
+<input id="authCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" placeholder="Six-digit code" aria-label="Six-digit code" hidden>
+<button class="primary" id="factorButton">Set up 2FA</button>
+</form>
+</details>
+</section>
+</div>
+</main>
+</body></html>

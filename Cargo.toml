@@ -1,0 +1,65 @@
+[package]
+name = "mypay"
+version = "1.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Self-hosted tool that confirms VietQR transfers by reading your own bank account"
+repository = "https://github.com/lehuunghi/MyPay"
+readme = "README.md"
+keywords = ["vietqr", "payment", "bank-transfer", "webhook", "self-hosted"]
+publish = false
+
+[dependencies]
+ring = "0.17.14"
+totp-rs = { version = "6.0.0", default-features = false, features = ["std", "qr", "zeroize"] }
+aes = "0.9.4"
+aes-gcm = "0.11.1"
+anyhow = "1.0.105"
+async-trait = "0.1.92"
+axum = "0.8"
+base64 = "0.23.1"
+chromiumoxide = "0.9.1"
+chrono = { version = "0.4.46", features = ["serde"] }
+ctr = "0.10.1"
+fancy-regex = "0.22.0"
+futures = "0.3.34"
+getrandom = { version = "0.4.4", features = ["sys_rng"] }
+hex = "0.4.3"
+hmac = "0.13.0"
+image = { version = "0.25.10", default-features = false, features = ["jpeg", "png"] }
+lettre = { version = "0.11.26", default-features = false, features = ["builder", "smtp-transport", "tokio1-rustls-tls"] }
+md-5 = "0.11.0"
+percent-encoding = "2.3.2"
+rsa = { version = "0.10.0", features = ["pkcs1v15"] }
+rusqlite = { version = "0.44.0", features = ["bundled", "backup"] }
+rust_xlsxwriter = "0.107.0"
+scraper = "0.29.0"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = { version = "1.0.157", features = ["preserve_order"] }
+serde_norway = "0.9.42"
+sha1 = "0.11.0"
+sha2 = "0.11.3"
+subtle = "2.6.1"
+tokio = { version = "1", features = ["full"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
+tract-onnx = "0.23.12"
+url = "2.5.9"
+uuid = { version = "1.30.0", features = ["v4"] }
+wreq = { version = "0.16.5", features = ["json", "cookies", "socks", "gzip", "brotli", "deflate", "zstd", "form", "query"] }
+wreq-util = "0.2.1"
+
+[dev-dependencies]
+tempfile = "3"
+tower = { version = "0.5", features = ["util"] }
+tokio = { version = "1", features = ["test-util"] }
+
+# Debug builds of the captcha model are 20x slower than release.
+[profile.dev.package."*"]
+opt-level = 1
+debug = false
+
+[profile.release]
+lto = "thin"
+strip = true

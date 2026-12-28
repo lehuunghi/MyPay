@@ -1,0 +1,751 @@
+[
+ {
+  "name": "new device OTP, then history",
+  "config": {
+   "name": "bank_1",
+   "type": "TIMO",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100
+  },
+  "ops": [
+   [
+    "654321"
+   ],
+   "history"
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://app2.timo.vn/login",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json; charset=UTF-8",
+      "origin": "https://my.timo.vn",
+      "referer": "https://my.timo.vn/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+      "x-gofs-context-id": "ad568eeba2ead55633eb2828064ade30abb8a124ae71522f64d74bcaf6ed2974.<uuid>",
+      "x-timo-devicereg": "9d0803a687eaa6ee9dedf3343266802b:WEB:WEB:337:WEB:desktop:chrome"
+     },
+     "body": "{\"username\":\"0900000000\",\"password\":\"57b1c52ca8df4108d5c2f4a01fffe3b6b6f5e6e7f8dc70f7c9213f50e02d219440448a3162f32085c7dd9e6ed850e9da4b5c96bf918a5857754a4144fb4546b2\",\"lang\":\"vn\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"code\":6001,\"data\":{\"refNo\":\"ref-1\",\"token\":\"tmp\"}}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://app2.timo.vn/login/commit",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json; charset=UTF-8",
+      "origin": "https://my.timo.vn",
+      "referer": "https://my.timo.vn/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+      "x-gofs-context-id": "ad568eeba2ead55633eb2828064ade30abb8a124ae71522f64d74bcaf6ed2974.<uuid>",
+      "x-timo-devicereg": "9d0803a687eaa6ee9dedf3343266802b:WEB:WEB:337:WEB:desktop:chrome",
+      "token": "tmp"
+     },
+     "body": "{\"lang\":\"vn\",\"refNo\":\"ref-1\",\"otp\":\"654321\",\"securityChallenge\":\"654321\",\"securityCode\":\"654321\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"code\":200,\"data\":{\"token\":\"t1\",\"timoDeviceId\":\"dev-key\"}}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://app2.timo.vn/user/account/transaction/list",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json; charset=UTF-8",
+      "origin": "https://my.timo.vn",
+      "referer": "https://my.timo.vn/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+      "x-gofs-context-id": "ad568eeba2ead55633eb2828064ade30abb8a124ae71522f64d74bcaf6ed2974.<uuid>",
+      "token": "t1",
+      "x-timo-devicekey": "dev-key:WEB:WEB:337:WEB:desktop:chrome"
+     },
+     "body": "{\"format\":\"group\",\"index\":0,\"offset\":-1,\"accountNo\":\"123456789\",\"accountType\":\"1025\",\"fromDate\":\"<from DD/MM/YYYY>\",\"toDate\":\"<today DD/MM/YYYY>\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"code\":200,\"data\":{\"items\":[{\"item\":[{\"refNo\":\"R1\",\"txnAmount\":10000,\"txnDesc\":\"MYPAY 1\",\"transactionTime\":\"24/10/2026 10:20:30 +0700\"},{\"refNo\":\"R2\",\"txnAmount\":-10000,\"txnDesc\":\"MYPAY 1\",\"transactionTime\":\"24/10/2026 10:20:30 +0700\"},{\"txnAmount\":50000,\"txnDesc\":\"không mã\",\"txnTime\":\"24/10/2026 10:20:31 +0700\"}]},{\"item\":[{\"txnAmount\":1234567,\"transactionTime\":\"23/10/2026 00:00:01\"},{\"refNo\":\"R4\",\"txnAmount\":10000,\"txnDesc\":\"MYPAY 1\",\"transactionTime\":\"x\"}]},{}]}}"
+    }
+   }
+  ],
+  "payments": [
+   {
+    "transaction_id": "timo-R1",
+    "amount": 10000,
+    "content": "MYPAY 1",
+    "date": "2026-10-24T03:20:30.000Z",
+    "account_receiver": "123456789",
+    "gate": "TIMO"
+   },
+   {
+    "transaction_id": "timo-eee92ac8ec9c0c5e2722daa9cf9cf0c9f217b6721323b012a89de9bfaa38045a",
+    "amount": 50000,
+    "content": "không mã",
+    "date": "2026-10-24T03:20:31.000Z",
+    "account_receiver": "123456789",
+    "gate": "TIMO"
+   },
+   {
+    "transaction_id": "timo-9c9f63de8fe7f60b43bcee19628dd3e48ad8864473d81f073f0dbf907a5f1686",
+    "amount": 1234567,
+    "content": "",
+    "date": "2026-10-22T17:00:01.000Z",
+    "account_receiver": "123456789",
+    "gate": "TIMO"
+   }
+  ],
+  "connected": true
+ },
+ {
+  "name": "two factor",
+  "config": {
+   "name": "bank_1",
+   "type": "TIMO",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100
+  },
+  "ops": [
+   [
+    "654321"
+   ]
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://app2.timo.vn/login",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json; charset=UTF-8",
+      "origin": "https://my.timo.vn",
+      "referer": "https://my.timo.vn/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+      "x-gofs-context-id": "ad568eeba2ead55633eb2828064ade30abb8a124ae71522f64d74bcaf6ed2974.<uuid>",
+      "x-timo-devicereg": "9d0803a687eaa6ee9dedf3343266802b:WEB:WEB:337:WEB:desktop:chrome"
+     },
+     "body": "{\"username\":\"0900000000\",\"password\":\"57b1c52ca8df4108d5c2f4a01fffe3b6b6f5e6e7f8dc70f7c9213f50e02d219440448a3162f32085c7dd9e6ed850e9da4b5c96bf918a5857754a4144fb4546b2\",\"lang\":\"vn\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"code\":6006,\"data\":{\"refNo\":\"ref-1\",\"token\":\"tmp\"}}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://app2.timo.vn/login/afs/commit",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json; charset=UTF-8",
+      "origin": "https://my.timo.vn",
+      "referer": "https://my.timo.vn/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+      "x-gofs-context-id": "ad568eeba2ead55633eb2828064ade30abb8a124ae71522f64d74bcaf6ed2974.<uuid>",
+      "x-timo-devicereg": "9d0803a687eaa6ee9dedf3343266802b:WEB:WEB:337:WEB:desktop:chrome",
+      "token": "tmp"
+     },
+     "body": "{\"lang\":\"vn\",\"refNo\":\"ref-1\",\"otp\":\"654321\",\"securityChallenge\":\"654321\",\"securityCode\":\"654321\",\"smsOTP\":\"654321\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"code\":200,\"data\":{\"token\":\"t1\",\"timoDeviceId\":\"dev-key\"}}"
+    }
+   }
+  ],
+  "connected": true
+ },
+ {
+  "name": "401 then one silent login",
+  "config": {
+   "name": "bank_1",
+   "type": "TIMO",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100
+  },
+  "ops": [
+   [],
+   "history"
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://app2.timo.vn/login",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json; charset=UTF-8",
+      "origin": "https://my.timo.vn",
+      "referer": "https://my.timo.vn/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+      "x-gofs-context-id": "ad568eeba2ead55633eb2828064ade30abb8a124ae71522f64d74bcaf6ed2974.<uuid>",
+      "x-timo-devicereg": "9d0803a687eaa6ee9dedf3343266802b:WEB:WEB:337:WEB:desktop:chrome"
+     },
+     "body": "{\"username\":\"0900000000\",\"password\":\"57b1c52ca8df4108d5c2f4a01fffe3b6b6f5e6e7f8dc70f7c9213f50e02d219440448a3162f32085c7dd9e6ed850e9da4b5c96bf918a5857754a4144fb4546b2\",\"lang\":\"vn\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"code\":200,\"data\":{\"token\":\"t1\",\"timoDeviceId\":\"dev-key\"}}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://app2.timo.vn/user/account/transaction/list",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json; charset=UTF-8",
+      "origin": "https://my.timo.vn",
+      "referer": "https://my.timo.vn/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+      "x-gofs-context-id": "ad568eeba2ead55633eb2828064ade30abb8a124ae71522f64d74bcaf6ed2974.<uuid>",
+      "token": "t1",
+      "x-timo-devicekey": "dev-key:WEB:WEB:337:WEB:desktop:chrome"
+     },
+     "body": "{\"format\":\"group\",\"index\":0,\"offset\":-1,\"accountNo\":\"123456789\",\"accountType\":\"1025\",\"fromDate\":\"<from DD/MM/YYYY>\",\"toDate\":\"<today DD/MM/YYYY>\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"code\":401}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://app2.timo.vn/login",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json; charset=UTF-8",
+      "origin": "https://my.timo.vn",
+      "referer": "https://my.timo.vn/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+      "x-gofs-context-id": "ad568eeba2ead55633eb2828064ade30abb8a124ae71522f64d74bcaf6ed2974.<uuid>",
+      "x-timo-devicereg": "9d0803a687eaa6ee9dedf3343266802b:WEB:WEB:337:WEB:desktop:chrome"
+     },
+     "body": "{\"username\":\"0900000000\",\"password\":\"57b1c52ca8df4108d5c2f4a01fffe3b6b6f5e6e7f8dc70f7c9213f50e02d219440448a3162f32085c7dd9e6ed850e9da4b5c96bf918a5857754a4144fb4546b2\",\"lang\":\"vn\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"code\":200,\"data\":{\"token\":\"t1\",\"timoDeviceId\":\"dev-key\"}}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://app2.timo.vn/user/account/transaction/list",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json; charset=UTF-8",
+      "origin": "https://my.timo.vn",
+      "referer": "https://my.timo.vn/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+      "x-gofs-context-id": "ad568eeba2ead55633eb2828064ade30abb8a124ae71522f64d74bcaf6ed2974.<uuid>",
+      "token": "t1",
+      "x-timo-devicekey": "dev-key:WEB:WEB:337:WEB:desktop:chrome"
+     },
+     "body": "{\"format\":\"group\",\"index\":0,\"offset\":-1,\"accountNo\":\"123456789\",\"accountType\":\"1025\",\"fromDate\":\"<from DD/MM/YYYY>\",\"toDate\":\"<today DD/MM/YYYY>\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"code\":200,\"data\":{\"items\":[{\"item\":[{\"refNo\":\"R1\",\"txnAmount\":10000,\"txnDesc\":\"MYPAY 1\",\"transactionTime\":\"24/10/2026 10:20:30 +0700\"},{\"refNo\":\"R2\",\"txnAmount\":-10000,\"txnDesc\":\"MYPAY 1\",\"transactionTime\":\"24/10/2026 10:20:30 +0700\"},{\"txnAmount\":50000,\"txnDesc\":\"không mã\",\"txnTime\":\"24/10/2026 10:20:31 +0700\"}]},{\"item\":[{\"txnAmount\":1234567,\"transactionTime\":\"23/10/2026 00:00:01\"},{\"refNo\":\"R4\",\"txnAmount\":10000,\"txnDesc\":\"MYPAY 1\",\"transactionTime\":\"x\"}]},{}]}}"
+    }
+   }
+  ],
+  "payments": [
+   {
+    "transaction_id": "timo-R1",
+    "amount": 10000,
+    "content": "MYPAY 1",
+    "date": "2026-10-24T03:20:30.000Z",
+    "account_receiver": "123456789",
+    "gate": "TIMO"
+   },
+   {
+    "transaction_id": "timo-eee92ac8ec9c0c5e2722daa9cf9cf0c9f217b6721323b012a89de9bfaa38045a",
+    "amount": 50000,
+    "content": "không mã",
+    "date": "2026-10-24T03:20:31.000Z",
+    "account_receiver": "123456789",
+    "gate": "TIMO"
+   },
+   {
+    "transaction_id": "timo-9c9f63de8fe7f60b43bcee19628dd3e48ad8864473d81f073f0dbf907a5f1686",
+    "amount": 1234567,
+    "content": "",
+    "date": "2026-10-22T17:00:01.000Z",
+    "account_receiver": "123456789",
+    "gate": "TIMO"
+   }
+  ],
+  "connected": true
+ },
+ {
+  "name": "401 twice",
+  "config": {
+   "name": "bank_1",
+   "type": "TIMO",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100
+  },
+  "ops": [
+   [],
+   "history"
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://app2.timo.vn/login",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json; charset=UTF-8",
+      "origin": "https://my.timo.vn",
+      "referer": "https://my.timo.vn/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+      "x-gofs-context-id": "ad568eeba2ead55633eb2828064ade30abb8a124ae71522f64d74bcaf6ed2974.<uuid>",
+      "x-timo-devicereg": "9d0803a687eaa6ee9dedf3343266802b:WEB:WEB:337:WEB:desktop:chrome"
+     },
+     "body": "{\"username\":\"0900000000\",\"password\":\"57b1c52ca8df4108d5c2f4a01fffe3b6b6f5e6e7f8dc70f7c9213f50e02d219440448a3162f32085c7dd9e6ed850e9da4b5c96bf918a5857754a4144fb4546b2\",\"lang\":\"vn\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"code\":200,\"data\":{\"token\":\"t1\",\"timoDeviceId\":\"dev-key\"}}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://app2.timo.vn/user/account/transaction/list",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json; charset=UTF-8",
+      "origin": "https://my.timo.vn",
+      "referer": "https://my.timo.vn/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+      "x-gofs-context-id": "ad568eeba2ead55633eb2828064ade30abb8a124ae71522f64d74bcaf6ed2974.<uuid>",
+      "token": "t1",
+      "x-timo-devicekey": "dev-key:WEB:WEB:337:WEB:desktop:chrome"
+     },
+     "body": "{\"format\":\"group\",\"index\":0,\"offset\":-1,\"accountNo\":\"123456789\",\"accountType\":\"1025\",\"fromDate\":\"<from DD/MM/YYYY>\",\"toDate\":\"<today DD/MM/YYYY>\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"code\":401}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://app2.timo.vn/login",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json; charset=UTF-8",
+      "origin": "https://my.timo.vn",
+      "referer": "https://my.timo.vn/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+      "x-gofs-context-id": "ad568eeba2ead55633eb2828064ade30abb8a124ae71522f64d74bcaf6ed2974.<uuid>",
+      "x-timo-devicereg": "9d0803a687eaa6ee9dedf3343266802b:WEB:WEB:337:WEB:desktop:chrome"
+     },
+     "body": "{\"username\":\"0900000000\",\"password\":\"57b1c52ca8df4108d5c2f4a01fffe3b6b6f5e6e7f8dc70f7c9213f50e02d219440448a3162f32085c7dd9e6ed850e9da4b5c96bf918a5857754a4144fb4546b2\",\"lang\":\"vn\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"code\":200,\"data\":{\"token\":\"t1\",\"timoDeviceId\":\"dev-key\"}}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://app2.timo.vn/user/account/transaction/list",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json; charset=UTF-8",
+      "origin": "https://my.timo.vn",
+      "referer": "https://my.timo.vn/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+      "x-gofs-context-id": "ad568eeba2ead55633eb2828064ade30abb8a124ae71522f64d74bcaf6ed2974.<uuid>",
+      "token": "t1",
+      "x-timo-devicekey": "dev-key:WEB:WEB:337:WEB:desktop:chrome"
+     },
+     "body": "{\"format\":\"group\",\"index\":0,\"offset\":-1,\"accountNo\":\"123456789\",\"accountType\":\"1025\",\"fromDate\":\"<from DD/MM/YYYY>\",\"toDate\":\"<today DD/MM/YYYY>\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"code\":401,\"message\":\"het phien\"}"
+    }
+   }
+  ],
+  "error": "Could not read the Timo history: het phien",
+  "connected": false
+ },
+ {
+  "name": "silent login needs OTP",
+  "config": {
+   "name": "bank_1",
+   "type": "TIMO",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100
+  },
+  "ops": [
+   [],
+   "history"
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://app2.timo.vn/login",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json; charset=UTF-8",
+      "origin": "https://my.timo.vn",
+      "referer": "https://my.timo.vn/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+      "x-gofs-context-id": "ad568eeba2ead55633eb2828064ade30abb8a124ae71522f64d74bcaf6ed2974.<uuid>",
+      "x-timo-devicereg": "9d0803a687eaa6ee9dedf3343266802b:WEB:WEB:337:WEB:desktop:chrome"
+     },
+     "body": "{\"username\":\"0900000000\",\"password\":\"57b1c52ca8df4108d5c2f4a01fffe3b6b6f5e6e7f8dc70f7c9213f50e02d219440448a3162f32085c7dd9e6ed850e9da4b5c96bf918a5857754a4144fb4546b2\",\"lang\":\"vn\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"code\":200,\"data\":{\"token\":\"t1\",\"timoDeviceId\":\"dev-key\"}}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://app2.timo.vn/user/account/transaction/list",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json; charset=UTF-8",
+      "origin": "https://my.timo.vn",
+      "referer": "https://my.timo.vn/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+      "x-gofs-context-id": "ad568eeba2ead55633eb2828064ade30abb8a124ae71522f64d74bcaf6ed2974.<uuid>",
+      "token": "t1",
+      "x-timo-devicekey": "dev-key:WEB:WEB:337:WEB:desktop:chrome"
+     },
+     "body": "{\"format\":\"group\",\"index\":0,\"offset\":-1,\"accountNo\":\"123456789\",\"accountType\":\"1025\",\"fromDate\":\"<from DD/MM/YYYY>\",\"toDate\":\"<today DD/MM/YYYY>\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"code\":401}"
+    }
+   },
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://app2.timo.vn/login",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json; charset=UTF-8",
+      "origin": "https://my.timo.vn",
+      "referer": "https://my.timo.vn/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+      "x-gofs-context-id": "ad568eeba2ead55633eb2828064ade30abb8a124ae71522f64d74bcaf6ed2974.<uuid>",
+      "x-timo-devicereg": "9d0803a687eaa6ee9dedf3343266802b:WEB:WEB:337:WEB:desktop:chrome"
+     },
+     "body": "{\"username\":\"0900000000\",\"password\":\"57b1c52ca8df4108d5c2f4a01fffe3b6b6f5e6e7f8dc70f7c9213f50e02d219440448a3162f32085c7dd9e6ed850e9da4b5c96bf918a5857754a4144fb4546b2\",\"lang\":\"vn\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"code\":6001,\"data\":{\"refNo\":\"r\",\"token\":\"x\"}}"
+    }
+   }
+  ],
+  "error": "Timo needs an OTP: press \"Connect\" to log in again",
+  "connected": false
+ },
+ {
+  "name": "wrong password",
+  "config": {
+   "name": "bank_1",
+   "type": "TIMO",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100
+  },
+  "ops": [
+   []
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://app2.timo.vn/login",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json; charset=UTF-8",
+      "origin": "https://my.timo.vn",
+      "referer": "https://my.timo.vn/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+      "x-gofs-context-id": "ad568eeba2ead55633eb2828064ade30abb8a124ae71522f64d74bcaf6ed2974.<uuid>",
+      "x-timo-devicereg": "9d0803a687eaa6ee9dedf3343266802b:WEB:WEB:337:WEB:desktop:chrome"
+     },
+     "body": "{\"username\":\"0900000000\",\"password\":\"57b1c52ca8df4108d5c2f4a01fffe3b6b6f5e6e7f8dc70f7c9213f50e02d219440448a3162f32085c7dd9e6ed850e9da4b5c96bf918a5857754a4144fb4546b2\",\"lang\":\"vn\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"code\":401}"
+    }
+   }
+  ],
+  "error": "Timo refused the login: wrong phone number or password",
+  "refused": true,
+  "connected": false
+ },
+ {
+  "name": "old web version",
+  "config": {
+   "name": "bank_1",
+   "type": "TIMO",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100
+  },
+  "ops": [
+   []
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://app2.timo.vn/login",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json; charset=UTF-8",
+      "origin": "https://my.timo.vn",
+      "referer": "https://my.timo.vn/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+      "x-gofs-context-id": "ad568eeba2ead55633eb2828064ade30abb8a124ae71522f64d74bcaf6ed2974.<uuid>",
+      "x-timo-devicereg": "9d0803a687eaa6ee9dedf3343266802b:WEB:WEB:337:WEB:desktop:chrome"
+     },
+     "body": "{\"username\":\"0900000000\",\"password\":\"57b1c52ca8df4108d5c2f4a01fffe3b6b6f5e6e7f8dc70f7c9213f50e02d219440448a3162f32085c7dd9e6ed850e9da4b5c96bf918a5857754a4144fb4546b2\",\"lang\":\"vn\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"code\":6777}"
+    }
+   }
+  ],
+  "error": "Timo refused the login: the Timo web version has changed, Mypay needs an update",
+  "connected": false
+ },
+ {
+  "name": "other code",
+  "config": {
+   "name": "bank_1",
+   "type": "TIMO",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100
+  },
+  "ops": [
+   []
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://app2.timo.vn/login",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json; charset=UTF-8",
+      "origin": "https://my.timo.vn",
+      "referer": "https://my.timo.vn/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+      "x-gofs-context-id": "ad568eeba2ead55633eb2828064ade30abb8a124ae71522f64d74bcaf6ed2974.<uuid>",
+      "x-timo-devicereg": "9d0803a687eaa6ee9dedf3343266802b:WEB:WEB:337:WEB:desktop:chrome"
+     },
+     "body": "{\"username\":\"0900000000\",\"password\":\"57b1c52ca8df4108d5c2f4a01fffe3b6b6f5e6e7f8dc70f7c9213f50e02d219440448a3162f32085c7dd9e6ed850e9da4b5c96bf918a5857754a4144fb4546b2\",\"lang\":\"vn\"}"
+    },
+    "response": {
+     "status": 200,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "{\"code\":9,\"message\":\"bảo trì\"}"
+    }
+   }
+  ],
+  "error": "Timo refused the login: bảo trì",
+  "connected": false
+ },
+ {
+  "name": "blocked ip",
+  "config": {
+   "name": "bank_1",
+   "type": "TIMO",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100
+  },
+  "ops": [
+   []
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://app2.timo.vn/login",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json; charset=UTF-8",
+      "origin": "https://my.timo.vn",
+      "referer": "https://my.timo.vn/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+      "x-gofs-context-id": "ad568eeba2ead55633eb2828064ade30abb8a124ae71522f64d74bcaf6ed2974.<uuid>",
+      "x-timo-devicereg": "9d0803a687eaa6ee9dedf3343266802b:WEB:WEB:337:WEB:desktop:chrome"
+     },
+     "body": "{\"username\":\"0900000000\",\"password\":\"57b1c52ca8df4108d5c2f4a01fffe3b6b6f5e6e7f8dc70f7c9213f50e02d219440448a3162f32085c7dd9e6ed850e9da4b5c96bf918a5857754a4144fb4546b2\",\"lang\":\"vn\"}"
+    },
+    "response": {
+     "status": 403,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "x"
+    }
+   }
+  ],
+  "error": "Timo blocks the IP address of this server",
+  "connected": false
+ },
+ {
+  "name": "odd body",
+  "config": {
+   "name": "bank_1",
+   "type": "TIMO",
+   "login_id": "0900000000",
+   "password": "p@ss 'w\"ord&=đ",
+   "account": "123456789",
+   "repeat_interval_in_sec": 10,
+   "get_transaction_day_limit": 14,
+   "get_transaction_count_limit": 100
+  },
+  "ops": [
+   []
+  ],
+  "exchanges": [
+   {
+    "request": {
+     "method": "POST",
+     "url": "https://app2.timo.vn/login",
+     "headers": {
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json; charset=UTF-8",
+      "origin": "https://my.timo.vn",
+      "referer": "https://my.timo.vn/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
+      "x-gofs-context-id": "ad568eeba2ead55633eb2828064ade30abb8a124ae71522f64d74bcaf6ed2974.<uuid>",
+      "x-timo-devicereg": "9d0803a687eaa6ee9dedf3343266802b:WEB:WEB:337:WEB:desktop:chrome"
+     },
+     "body": "{\"username\":\"0900000000\",\"password\":\"57b1c52ca8df4108d5c2f4a01fffe3b6b6f5e6e7f8dc70f7c9213f50e02d219440448a3162f32085c7dd9e6ed850e9da4b5c96bf918a5857754a4144fb4546b2\",\"lang\":\"vn\"}"
+    },
+    "response": {
+     "status": 502,
+     "headers": {
+      "content-type": "application/json"
+     },
+     "body": "bad gateway"
+    }
+   }
+  ],
+  "error": "Request failed with status code 502",
+  "connected": false
+ }
+]
