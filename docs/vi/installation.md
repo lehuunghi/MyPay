@@ -161,7 +161,7 @@ Sau khi sửa mã nguồn, chạy `docker compose up -d --build` để dùng b�
 
 Trong container, Mypay chạy bằng người dùng thường, không phải root: chủ của thư mục `config`, hoặc người dùng 10001 nếu chủ là root. Trên Linux, các file trong `config/` khi đó thuộc về người dùng này, nên có thể bạn cần `sudo` để sửa.
 
-Trên Windows và macOS, lệnh cài đặt còn cho Docker Desktop tự chạy khi bạn đăng nhập. Muốn bỏ, tắt **Docker Desktop for Mypay** trong Task Manager > Startup apps, hoặc trên macOS xóa `~/Library/LaunchAgents/io.github.namhuynh208.mypay.docker.plist`.
+Nếu muốn MyPay tự chạy sau khi khởi động máy, hãy bật chế độ khởi động cùng hệ thống của Docker Desktop trên Windows hoặc macOS.
 
 ## Thử trước khi kết nối ngân hàng
 

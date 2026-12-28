@@ -2,12 +2,12 @@
 
 ## Unreleased
 
+- Refresh the English and Vietnamese walkthroughs with screenshots from the admin, store and mobile interfaces.
+
 - Added responsive dashboard navigation, a recent transfer table, administrator password rotation, session invalidation and offline password recovery.
 - Documented installation from the lehuunghi/MyPay source tree and simulated order verification.
 
 This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org).
-
-## [Unreleased]
 
 ### 1.1.0 preview
 
@@ -57,7 +57,7 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and 
 - Reconcile incoming transfers atomically with notifications. Review exceptions and record decisions under Transactions.
 - Check expiry and canonical payment details, report incomplete scans, and retry failed Node.js callbacks twice. See the upgrade notes before using the sample shops.
 
-## [0.3.0] - 2026-12-28
+## 0.3.0 - 2026-12-28
 
 The first start encrypts the passwords in `config.yml`, which removes the comments in that file. To go back to 0.2.3 or earlier afterwards, run `mypay decrypt-config` first.
 
@@ -69,7 +69,7 @@ The first start encrypts the passwords in `config.yml`, which removes the commen
 
 - `mypay decrypt-config` writes the passwords as plain text again, to move to another computer. `MYPAY_KEY_FILE` chooses another file for the key.
 
-## [0.2.3] - 2026-12-26
+## 0.2.3 - 2026-12-26
 
 If you use Timo, press **Connect** after the update and enter one more OTP.
 
@@ -84,7 +84,7 @@ If you use Timo, press **Connect** after the update and enter one more OTP.
 
 - On the **Overview** page, large amounts no longer run into the little charts beside them on windows of 1180 to 1440 pixels and on phones.
 
-## [0.2.2] - 2026-12-26
+## 0.2.2 - 2026-12-26
 
 ### Changed
 
@@ -96,7 +96,7 @@ If you use Timo, press **Connect** after the update and enter one more OTP.
 - The login to ACB on a new device failed when Google Chrome found the password in a list of leaked ones: Chrome opened a box of its own, which took every click on the page. The browser of Mypay no longer asks Google about the passwords of the banks.
 - The tab of the browser shows the logo of Mypay.
 
-## [0.2.1] - 2026-12-26
+## 0.2.1 - 2026-12-26
 
 If you use a proxy, check its `schema` in `config/config.yml` before you update: with a wrong one the bank is no longer called.
 
@@ -131,7 +131,7 @@ If you use a proxy, check its `schema` in `config/config.yml` before you update:
 
 - `ACB_SAFEKEY_CONSOLE`, which asked for the SafeKey in the terminal, and `docker attach` for it.
 
-## [0.2.0] - 2026-12-26
+## 0.2.0 - 2026-12-26
 
 The first public release.
 
@@ -279,10 +279,3 @@ The first version, written in NestJS. It ran on the author's own server before t
 - A new dashboard behind Cloudflare Access, with webhooks edited and tested from the page.
 - The MCP server at `POST /mcp`.
 - Fast scans while a payment request is waiting, and `POST /api/public/check` for an "I have paid" button.
-
-[Unreleased]: https://github.com/NamHuynh208/Mypay-qr-payment-checker/compare/v0.3.0...main
-[0.3.0]: https://github.com/NamHuynh208/Mypay-qr-payment-checker/releases/tag/v0.3.0
-[0.2.3]: https://github.com/NamHuynh208/Mypay-qr-payment-checker/releases/tag/v0.2.3
-[0.2.2]: https://github.com/NamHuynh208/Mypay-qr-payment-checker/releases/tag/v0.2.2
-[0.2.1]: https://github.com/NamHuynh208/Mypay-qr-payment-checker/releases/tag/v0.2.1
-[0.2.0]: https://github.com/NamHuynh208/Mypay-qr-payment-checker/releases/tag/v0.2.0

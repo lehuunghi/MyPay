@@ -6,6 +6,8 @@
 
 By default the dashboard uses the password `ADMIN_PASSWORD` from `config/mypay.env`. A session lasts 7 days, and changing the password logs everyone out. After 5 wrong passwords within a minute, new browsers have to wait one minute. Browsers you have logged in with before are counted separately, so a stranger cannot lock you out of them. A password of 24 characters or more, like the one Mypay generates, always works. Logging out ends the session on the server too.
 
+Open **Settings → Change admin password**. After rotation the password hash in SQLite takes precedence over the bootstrap value. See [recovery instructions](installation.md).
+
 ### Cloudflare Access instead of the password
 
 This is optional; most people do not need it.
@@ -29,6 +31,31 @@ When both `CF_ACCESS_TEAM_DOMAIN` and `CF_ACCESS_AUD` are set, the password is t
 ![The Transactions page with its bank and period filters](images/transactions.png)
 
 Gateway states are `idle`, `connecting`, `ready`, `scanning`, `error` and `disabled`. Open `/demo` to look around with sample data.
+
+## Roles and the store dashboard
+
+| User | Sign in | Tasks |
+| --- | --- | --- |
+| Admin | `/login` | Manage accounts, websites, plans, webhooks, credentials and reconciliation. |
+| Staff | `/login` with `STAFF_PASSWORD` | View overview, orders and transfers. |
+| Accountant | `/login` with `ACCOUNTANT_PASSWORD` | Staff access plus Excel export and payment review. |
+| Store owner | `/merchant` with a store login code | Manage payment links, orders and plan details for the assigned site. |
+
+### From a new site to its first order
+
+1. Under **Customers**, add a site, enter its display name and owner, then select receiving accounts. Save the issued API key for the site backend.
+2. Expand the row to assign a plan, set limits or issue a store login code. Keep the API key on the backend. Give the owner only the store login code.
+3. Open **Orders** from the site to view filtered orders. Check status and amount received before confirming payment with a customer.
+
+![Website directory and plan status](images/customers.png)
+
+![Order status and expected versus received amounts](images/orders.png)
+
+### Create a payment link
+
+Visit `/merchant`, choose an account, enter an amount and create a link. Share a publicly reachable HTTPS address with the payer. Check the table below for paid orders. The example shows two paid orders and zero revenue because TEST transfers are excluded from actual revenue.
+
+![Sample store dashboard](images/merchant.png)
 
 ## Settings
 

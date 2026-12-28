@@ -156,7 +156,7 @@ After changing the source code, run `docker compose up -d --build` to use it.
 
 In the container Mypay runs as a normal user, not as root: the owner of the `config` folder, or user 10001 if that is root. On Linux, the files in `config/` then belong to that user, so you may need `sudo` to edit them.
 
-On Windows and macOS the script also makes Docker Desktop start when you log in. To undo that, turn off **Docker Desktop for Mypay** in Task Manager > Startup apps, or on macOS delete `~/Library/LaunchAgents/io.github.namhuynh208.mypay.docker.plist`.
+On Windows or macOS, enable Docker Desktop at startup to bring the service back when the machine starts.
 
 ## Try it before connecting a bank
 

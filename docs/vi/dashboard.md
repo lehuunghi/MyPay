@@ -6,6 +6,8 @@
 
 Mặc định dashboard dùng mật khẩu `ADMIN_PASSWORD` trong `config/mypay.env`. Mỗi phiên kéo dài 7 ngày, và đổi mật khẩu sẽ đăng xuất mọi người. Sau 5 lần sai mật khẩu trong một phút, trình duyệt mới phải chờ một phút. Trình duyệt bạn từng đăng nhập được đếm riêng, nên người lạ không khóa được bạn ở đó. Mật khẩu từ 24 ký tự trở lên, như mật khẩu Mypay tự sinh, luôn đăng nhập được. Đăng xuất cũng kết thúc phiên trên máy chủ.
 
+Để đổi mật khẩu, mở **Cài đặt → Đổi mật khẩu quản trị**. Sau lần đổi đầu tiên, mật khẩu mới được lưu dưới dạng bản băm trong SQLite và được ưu tiên hơn mật khẩu khởi tạo. Xem [hướng dẫn khôi phục](installation.md).
+
 ### Cloudflare Access thay cho mật khẩu
 
 Phần này là tùy chọn, không cần cho cách dùng thông thường.
@@ -29,6 +31,31 @@ Khi đặt cả `CF_ACCESS_TEAM_DOMAIN` và `CF_ACCESS_AUD`, mật khẩu bị t
 ![Trang Giao dịch với bộ lọc ngân hàng và thời gian](../images/transactions.vi.png)
 
 Trạng thái ngân hàng gồm `idle`, `connecting`, `ready`, `scanning`, `error` và `disabled`. Mở `/demo` để xem thử với dữ liệu mẫu.
+
+## Phân quyền và cổng cửa hàng
+
+| Người dùng | Đăng nhập | Công việc |
+| --- | --- | --- |
+| Quản trị | `/login` | Quản lý ngân hàng, website, gói, webhook, mật khẩu và đối soát. |
+| Nhân viên | `/login` với `STAFF_PASSWORD` | Xem tổng quan, đơn hàng và giao dịch. |
+| Kế toán | `/login` với `ACCOUNTANT_PASSWORD` | Có quyền xem như nhân viên, thêm xuất Excel và xử lý đối soát. |
+| Chủ cửa hàng | `/merchant` với mã riêng do quản trị cấp | Xem dữ liệu của website được cấp quyền, tạo liên kết thu tiền và theo dõi gói. |
+
+### Từ website mới đến đơn hàng đầu tiên
+
+1. Trong **Khách hàng**, thêm website, nhập tên hiển thị, người phụ trách và chọn tài khoản nhận tiền. Lưu khóa API ngay khi cấp để dùng trên backend.
+2. Mở dòng website để đặt gói, hạn mức hoặc cấp mã truy cập cổng cửa hàng. Mã đăng nhập cửa hàng và khóa API có mục đích riêng. Không gửi mật khẩu quản trị cho cửa hàng.
+3. Mở **Đơn hàng** từ website để xem danh sách đã lọc. Kiểm tra trạng thái và số tiền nhận được trước khi xác nhận với khách.
+
+![Danh sách website và tình trạng gói](../images/customers.vi.png)
+
+![Đơn hàng và số tiền đối chiếu](../images/orders.vi.png)
+
+### Tạo liên kết thu tiền
+
+Vào `/merchant`, chọn tài khoản, nhập số tiền và tạo liên kết. Dùng địa chỉ HTTPS công khai cho người trả tiền. Theo dõi đơn đã thanh toán tại bảng bên dưới. Trong ảnh, hai đơn thử đã thanh toán nhưng doanh thu thực tế vẫn là 0 đồng vì giao dịch TEST bị loại khỏi doanh thu.
+
+![Cổng của cửa hàng mẫu](../images/merchant.vi.png)
 
 ## Cài đặt
 

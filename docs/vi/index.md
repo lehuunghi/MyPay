@@ -9,7 +9,7 @@ Mypay là công cụ bạn tự chạy trên máy của mình để xác nhận 
 
 ## Bắt đầu
 
-1. [Cài đặt](installation.md) bằng một lệnh.
+1. [Cài MyPay bằng Docker](installation.md), đăng nhập và đổi mật khẩu quản trị.
 2. [Bật giả lập](installation.md#thử-trước-khi-kết-nối-ngân-hàng) để thử toàn bộ quy trình bằng tiền giả.
 3. [Kết nối web của bạn](api.md), hoặc [để AI làm giúp](ai-integration.md).
 4. [Thêm ngân hàng thật](banks.md) và tự chuyển cho mình một khoản nhỏ.

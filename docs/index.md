@@ -9,7 +9,7 @@ Mypay is a self-hosted tool that confirms VietQR transfers to your own bank acco
 
 ## Start here
 
-1. [Install](installation.md) with one command.
+1. [Install MyPay with Docker](installation.md), sign in and change the admin password.
 2. [Turn on the simulator](installation.md#try-it-before-connecting-a-bank) to try the whole flow with fake money.
 3. [Connect your website](api.md), or [let an AI do it](ai-integration.md).
 4. [Add a real bank](banks.md) and send yourself a small transfer.

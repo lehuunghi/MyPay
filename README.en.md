@@ -4,7 +4,7 @@
 
 <img src="public/logo.svg" width="88" height="88" alt="">
 
-# Mypay
+# MyPay
 
 **[Installation, admin passwords and usage](docs/installation.md)**
 
@@ -15,7 +15,7 @@
 [![Built with Rust](https://img.shields.io/badge/built_with-Rust-2563c4?logo=rust)](https://www.rust-lang.org)
 [![Docker: amd64 and arm64](https://img.shields.io/badge/docker-amd64_%7C_arm64-2563c4?logo=docker&logoColor=white)](docs/installation.md)
 
-[Install](#install) · [Connect your website](#connect-your-website) · [Banks](#supported-banks) · [Documentation](#documentation) · [Contributing](CONTRIBUTING.md)
+[Screenshots](#screenshots) · [Install](#install) · [Roles](docs/dashboard.md#roles-and-the-store-dashboard) · [Connect your website](#connect-your-website) · [Banks](#supported-banks) · [Documentation](#documentation) · [Contributing](CONTRIBUTING.md)
 
 </div>
 
@@ -32,6 +32,18 @@ Mypay is a self-hosted tool that confirms [VietQR](https://vietqr.net) transfers
 > - Bank passwords are stored on your machine, [encrypted](docs/installation.md#encrypted-passwords) in `config/config.yml`. That protects a leaked copy of the file, not a machine that someone else controls: Mypay must be able to read the passwords, and so can they.
 > - Use a secondary account that holds little money and only receives payments.
 
+## What’s new in MyPay 1.1.0?
+
+| Task | Where to start |
+| --- | --- |
+| Manage multiple websites | Under **Customers**, assign receiving accounts, issue separate API keys and set limits. Editing a pricing template leaves assigned plans unchanged. |
+| Reconcile orders | Find an order by code and compare expected and received amounts. Review differences under **Transactions**. Record the reason for any manual approval because approving an underpayment confirms the entire order. |
+| Give a store access | Issue a separate code for the [store dashboard](http://127.0.0.1:3001/merchant). Owners can view daily, monthly or annual revenue, create payment links and follow renewals. |
+| Manage credentials | Go to **Settings → Change admin password**. Rotation invalidates existing dashboard sessions. Configure two-factor login and separate staff and accountant passwords as needed. |
+| Monitor the server | Check pending orders, queued deliveries and snapshots under **Overview → System health**. See [backup and recovery](docs/operations.md). |
+
+**Try it after installation** — open the [local demo](http://127.0.0.1:3001/demo) to explore browser-only data. For a simulated 50,000 VND order, [sign in](http://127.0.0.1:3001/login) and follow the [installation guide](docs/installation.md). The server simulator can still deliver webhooks to live endpoints.
+
 ## Features
 
 - **Ten Vietnamese banks**, each with its own [status](#supported-banks).
@@ -45,50 +57,52 @@ Mypay is a self-hosted tool that confirms [VietQR](https://vietqr.net) transfers
 
 ## Screenshots
 
-The dashboard with sample data. Click a picture to enlarge it. Try it in your browser on the [demo page](http://127.0.0.1:3001/demo), no installation needed.
+Captured in MyPay 1.1.0 with sample data. Select any image to view it at full size.
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="docs/images/banks.png"><img src="docs/images/banks.png" alt="Banks"></a>
-      <p><b>Banks</b><br>Turn on, turn off, edit and check each receiving account.</p>
+      <a href="docs/images/customers.png"><img src="docs/images/customers.png" alt="Customers"></a>
+      <p><b>Customers</b><br>Check the active plan, monthly order usage and expiration for each site. Expand a row to edit limits or see that site’s orders.</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/images/orders.png"><img src="docs/images/orders.png" alt="Orders"></a>
+      <p><b>Orders</b><br>Filter by site, status and date. Compare expected and received amounts before exporting to Excel.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/images/merchant.png"><img src="docs/images/merchant.png" alt="Store dashboard"></a>
+      <p><b>Store dashboard</b><br>Store owners create payment links and track their own orders and revenue. Simulated transfers are excluded from revenue.</p>
     </td>
     <td width="50%" valign="top">
       <a href="docs/images/transactions.png"><img src="docs/images/transactions.png" alt="Transactions"></a>
-      <p><b>Transactions</b><br>Search and filter by bank and period, with the total.</p>
+      <p><b>Transactions</b><br>Search by reference, description or account. Open the review panel to investigate unmatched amounts.</p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
+      <a href="docs/images/banks.png"><img src="docs/images/banks.png" alt="Banks"></a>
+      <p><b>Banks</b><br>Check each receiving account and resolve sign-in requests.</p>
+    </td>
+    <td width="50%" valign="top">
       <a href="docs/images/webhooks.png"><img src="docs/images/webhooks.png" alt="Webhooks &amp; API"></a>
-      <p><b>Webhooks &amp; API</b><br>Add and test webhooks, with ready-made API commands.</p>
+      <p><b>Webhooks &amp; API</b><br>Choose which transfers to deliver, configure the destination and send a test.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/images/settings.png"><img src="docs/images/settings.png" alt="Admin settings"></a>
+      <p><b>Admin settings</b><br>Rotate the password, choose a language, set scan intervals and control the simulator.</p>
     </td>
     <td width="50%" valign="top">
       <a href="docs/images/notifications.png"><img src="docs/images/notifications.png" alt="Notifications"></a>
-      <p><b>Notifications</b><br>Telegram, Discord and email, with a daily report.</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="docs/images/settings.png"><img src="docs/images/settings.png" alt="Settings"></a>
-      <p><b>Settings</b><br>Language, light or dark, and how often banks are scanned.</p>
-    </td>
-    <td width="50%" valign="top">
-      <a href="docs/images/mcp.png"><img src="docs/images/mcp.png" alt="MCP"></a>
-      <p><b>MCP</b><br>Let Claude and other AI tools read transactions and create QR codes.</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="docs/images/dark.png"><img src="docs/images/dark.png" alt="Dark mode"></a>
-      <p><b>Dark mode</b><br>Choose it in Settings or follow the device.</p>
-    </td>
-    <td width="50%" valign="top">
-      <a href="docs/images/login.png"><img src="docs/images/login.png" alt="Login"></a>
-      <p><b>Login</b><br>With the password created during installation. Cloudflare Access is optional.</p>
+      <p><b>Notifications</b><br>Configure Telegram, Discord or email alerts for incoming transfers, connection errors and daily summaries.</p>
     </td>
   </tr>
 </table>
+
+[Sign in](docs/images/login.png) · [Mobile view](docs/images/mobile.png) · [Dark mode](docs/images/dark.png) · [MCP setup](docs/images/mcp.png)
 
 ## How it works
 
@@ -146,18 +160,18 @@ When the money arrives, Mypay calls your webhook.
 
 ## Supported banks
 
-Vietcombank and Techcombank have been tested all the way: a real transfer reached the webhook within seconds. The other banks have only run on sample data. Whichever bank you use, send yourself a small transfer before you start selling.
+These connectors are included in the source. The 1.1.0 screenshots and examples use sample data. Before going live, test sign-in and a small transfer to your own account and compare the bank record with the webhook.
 
-| Bank                  | Tested so far                                 | Needs                                                  |
-| --------------------- | --------------------------------------------- | ------------------------------------------------------ |
-| Vietcombank           | A real transfer reached the webhook           | Device ID, which the dashboard can get for you         |
-| TPBank                | Sample data only                              | Device ID, which the dashboard can get for you         |
-| ACB                   | Sample data only                              | You type the captcha, or your own captcha service      |
-| MB Bank               | Sample data only                              | You type the captcha, or your own captcha service      |
-| Techcombank           | A real transfer reached the webhook           | Approval in the app, again every 30 minutes            |
-| VPBank                | Sample data only                              | Balance-change share code, no bank password            |
-| VietinBank, BIDV, OCB | Sample data only                              | Press **Connect**, then enter a captcha or OTP         |
-| Timo                  | Sample data only                              | OTP the first time; blocks some foreign server IPs     |
+| Bank                  | Needs                                                  |
+| --------------------- | ------------------------------------------------------ |
+| Vietcombank           | Device ID, which the dashboard can get for you         |
+| TPBank                | Device ID, which the dashboard can get for you         |
+| ACB                   | You type the captcha, or your own captcha service      |
+| MB Bank               | You type the captcha, or your own captcha service      |
+| Techcombank           | Approval in the app, again every 30 minutes            |
+| VPBank                | Balance-change share code, no bank password            |
+| VietinBank, BIDV, OCB | Press **Connect**, then enter a captcha or OTP         |
+| Timo                  | OTP the first time; blocks some foreign server IPs     |
 
 Did a bank work for you, or fail? Please send a [bank report](https://github.com/lehuunghi/MyPay/issues/new?template=bank_report.yml) so this table stays accurate. Details for each bank are in [Banks](docs/banks.md).
 
@@ -178,16 +192,6 @@ Guides in this repository
 | [AI integration](docs/ai-integration.md)         | Prompts for AI coding tools                          |
 | [Troubleshooting](docs/troubleshooting.md)       | Common problems                                      |
 
-## Project history
-
-| Date             | Milestone                                                                                                                                |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| 12 December 2026 | The project, then written in NestJS, became Mypay and started running on its author's own server, logged in to a real Vietcombank account. |
-| 24 December 2026 | Added VPBank, VietinBank, BIDV, OCB and Timo, tested on sample data only, and the demo page.                                             |
-| 25 December 2026 | Rewritten in Rust. The author's server moved to the Rust version, which read the same real Vietcombank history.                          |
-
-The commits of 12 and 24 December were restored from server backups of those days, without private settings. See the [changelog](CHANGELOG.md) for details.
-
 ## Contributing
 
 Bug reports, bank reports and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). Please report security problems [privately](SECURITY.md).
@@ -205,5 +209,3 @@ This is not legal advice. If you plan to use Mypay in a business and are unsure,
 ## License
 
 [Apache License 2.0](LICENSE)
-
-Based on [NamHuynh208/Mypay-qr-payment-checker](https://github.com/NamHuynh208/Mypay-qr-payment-checker) · [Apache 2.0](LICENSE).

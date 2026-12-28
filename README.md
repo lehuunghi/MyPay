@@ -4,7 +4,7 @@
 
 <img src="public/logo.svg" width="88" height="88" alt="">
 
-# Mypay
+# MyPay
 
 **[Hướng dẫn cài đặt, đổi mật khẩu admin và sử dụng](docs/vi/installation.md)**
 
@@ -15,7 +15,7 @@
 [![Viết bằng Rust](https://img.shields.io/badge/built_with-Rust-2563c4?logo=rust)](https://www.rust-lang.org)
 [![Docker: amd64 và arm64](https://img.shields.io/badge/docker-amd64_%7C_arm64-2563c4?logo=docker&logoColor=white)](docs/vi/installation.md)
 
-[Cài đặt](#cài-đặt) · [Kết nối web của bạn](#kết-nối-web-của-bạn) · [Ngân hàng](#ngân-hàng-hỗ-trợ) · [Tài liệu](#tài-liệu) · [Đóng góp](CONTRIBUTING.md)
+[Hình ảnh](#hình-ảnh) · [Cài đặt](#cài-đặt) · [Phân quyền](docs/vi/dashboard.md#phân-quyền-và-cổng-cửa-hàng) · [Kết nối web của bạn](#kết-nối-web-của-bạn) · [Ngân hàng](#ngân-hàng-hỗ-trợ) · [Tài liệu](#tài-liệu) · [Đóng góp](CONTRIBUTING.md)
 
 </div>
 
@@ -32,6 +32,18 @@ Mypay là công cụ bạn tự chạy trên máy của mình để xác nhận 
 > - Mật khẩu ngân hàng được lưu trên máy bạn, [đã mã hóa](docs/vi/installation.md#mật-khẩu-được-mã-hóa) trong `config/config.yml`. Cách này bảo vệ khi lộ một bản sao của file, không bảo vệ được khi máy đã bị người khác chiếm quyền: Mypay phải đọc được mật khẩu thì họ cũng đọc được.
 > - Nên dùng một tài khoản phụ, để ít tiền và chỉ để nhận thanh toán.
 
+## MyPay 1.1.0 có gì mới?
+
+| Công việc | Cách thực hiện |
+| --- | --- |
+| Quản lý nhiều website | Trong **Khách hàng**, chọn tài khoản nhận tiền cho từng website, cấp khóa API riêng và đặt hạn mức. Dùng mẫu bảng giá để tạo gói. Sửa mẫu không tự cập nhật gói đã gán. |
+| Kiểm tra đơn | Trong **Đơn hàng**, tìm đơn theo mã rồi so sánh hai cột tiền cần thu và đã nhận. Mở **Giao dịch** để xem khoản chênh lệch. Khi duyệt thủ công, ghi rõ lý do vì duyệt một khoản thiếu vẫn xác nhận toàn bộ đơn. |
+| Cấp quyền cho cửa hàng | Tạo mã đăng nhập riêng cho chủ cửa hàng để vào [cổng cửa hàng](http://127.0.0.1:3001/merchant). Có thể xem doanh thu theo ngày, tháng hoặc năm, tạo liên kết thanh toán và theo dõi gia hạn. |
+| Bảo vệ tài khoản | Vào **Cài đặt → Đổi mật khẩu quản trị**. Sau khi đổi, các phiên dashboard cũ hết hiệu lực. Có thể bật xác thực hai bước và cấp mật khẩu riêng cho nhân viên hoặc kế toán. |
+| Theo dõi máy chủ | Mở **Tổng quan → Tình trạng hệ thống** để kiểm tra đơn đang chờ, hàng đợi và bản sao lưu. Xem [cách sao lưu và phục hồi](docs/vi/operations.md). |
+
+**Dùng thử sau khi cài** — mở [demo trên máy](http://127.0.0.1:3001/demo) để xem dữ liệu trình duyệt. Để thử quy trình tạo đơn 50.000 đồng, đăng nhập [quản trị](http://127.0.0.1:3001/login) và làm theo [hướng dẫn giả lập](docs/vi/installation.md). Chế độ giả lập trên máy chủ vẫn có thể gửi webhook tới địa chỉ thật.
+
 ## Tính năng
 
 - **Mười ngân hàng Việt Nam**, mỗi ngân hàng có [tình trạng kiểm thử](#ngân-hàng-hỗ-trợ) riêng.
@@ -45,50 +57,52 @@ Mypay là công cụ bạn tự chạy trên máy của mình để xác nhận 
 
 ## Hình ảnh
 
-Ảnh chụp dashboard với dữ liệu mẫu. Bấm vào ảnh để xem lớn. Muốn bấm thử ngay mà chưa cần cài, mở [trang dùng thử](http://127.0.0.1:3001/demo).
+Ảnh chụp trực tiếp từ MyPay 1.1.0 với dữ liệu mẫu. Bấm vào ảnh để xem kích thước đầy đủ.
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="docs/images/banks.vi.png"><img src="docs/images/banks.vi.png" alt="Ngân hàng"></a>
-      <p><b>Ngân hàng</b><br>Bật, tắt, sửa và xem trạng thái từng tài khoản nhận tiền.</p>
+      <a href="docs/images/customers.vi.png"><img src="docs/images/customers.vi.png" alt="Khách hàng"></a>
+      <p><b>Khách hàng</b><br>Xem website đang hoạt động, gói dịch vụ, số đơn trong tháng và hạn sử dụng. Mở một dòng để chỉnh hạn mức hoặc xem đơn của website đó.</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/images/orders.vi.png"><img src="docs/images/orders.vi.png" alt="Đơn hàng"></a>
+      <p><b>Đơn hàng</b><br>Lọc theo website, trạng thái và thời gian. So sánh số tiền cần thu với số tiền đã nhận trước khi xuất Excel.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/images/merchant.vi.png"><img src="docs/images/merchant.vi.png" alt="Cổng cửa hàng"></a>
+      <p><b>Cổng cửa hàng</b><br>Chủ cửa hàng tạo liên kết thanh toán, tra cứu đơn và xem doanh thu riêng. Giao dịch giả lập không cộng vào doanh thu.</p>
     </td>
     <td width="50%" valign="top">
       <a href="docs/images/transactions.vi.png"><img src="docs/images/transactions.vi.png" alt="Giao dịch"></a>
-      <p><b>Giao dịch</b><br>Tìm và lọc theo ngân hàng, khoảng thời gian, kèm tổng tiền.</p>
+      <p><b>Giao dịch</b><br>Tìm theo mã giao dịch, nội dung hoặc số tài khoản. Mở mục đối soát để xem khoản tiền chưa khớp.</p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
+      <a href="docs/images/banks.vi.png"><img src="docs/images/banks.vi.png" alt="Ngân hàng"></a>
+      <p><b>Ngân hàng</b><br>Kiểm tra trạng thái từng tài khoản nhận tiền và xử lý yêu cầu đăng nhập lại.</p>
+    </td>
+    <td width="50%" valign="top">
       <a href="docs/images/webhooks.vi.png"><img src="docs/images/webhooks.vi.png" alt="Webhook &amp; API"></a>
-      <p><b>Webhook &amp; API</b><br>Thêm webhook, gửi thử, có sẵn lệnh gọi API.</p>
+      <p><b>Webhook &amp; API</b><br>Chọn giao dịch cần gửi, cấu hình địa chỉ nhận và gửi thử trước khi bật tích hợp.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/images/settings.vi.png"><img src="docs/images/settings.vi.png" alt="Cài đặt quản trị"></a>
+      <p><b>Cài đặt quản trị</b><br>Đổi mật khẩu, chọn ngôn ngữ, chỉnh chu kỳ quét và bật hoặc tắt giả lập.</p>
     </td>
     <td width="50%" valign="top">
       <a href="docs/images/notifications.vi.png"><img src="docs/images/notifications.vi.png" alt="Thông báo"></a>
-      <p><b>Thông báo</b><br>Telegram, Discord và email, kèm báo cáo hằng ngày.</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="docs/images/settings.vi.png"><img src="docs/images/settings.vi.png" alt="Cài đặt"></a>
-      <p><b>Cài đặt</b><br>Ngôn ngữ, sáng/tối và tần suất quét ngân hàng.</p>
-    </td>
-    <td width="50%" valign="top">
-      <a href="docs/images/mcp.vi.png"><img src="docs/images/mcp.vi.png" alt="MCP"></a>
-      <p><b>MCP</b><br>Cho Claude và công cụ AI khác đọc giao dịch, tạo mã QR.</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="docs/images/dark.vi.png"><img src="docs/images/dark.vi.png" alt="Chế độ tối"></a>
-      <p><b>Chế độ tối</b><br>Chọn trong Cài đặt hoặc theo máy.</p>
-    </td>
-    <td width="50%" valign="top">
-      <a href="docs/images/login.vi.png"><img src="docs/images/login.vi.png" alt="Đăng nhập"></a>
-      <p><b>Đăng nhập</b><br>Bằng mật khẩu tự tạo khi cài. Cloudflare Access là tùy chọn.</p>
+      <p><b>Thông báo</b><br>Chọn Telegram, Discord hoặc email để báo tiền về, lỗi kết nối và tổng kết ngày.</p>
     </td>
   </tr>
 </table>
+
+[Đăng nhập](docs/images/login.vi.png) · [Giao diện điện thoại](docs/images/mobile.vi.png) · [Chế độ tối](docs/images/dark.vi.png) · [Kết nối MCP](docs/images/mcp.vi.png)
 
 ## Cách hoạt động
 
@@ -146,18 +160,18 @@ Khi tiền về, Mypay gọi webhook của bạn.
 
 ## Ngân hàng hỗ trợ
 
-Vietcombank và Techcombank đã được thử trọn vẹn: khoản chuyển thật tới webhook sau vài giây. Các ngân hàng khác mới chạy với dữ liệu mẫu. Dùng ngân hàng nào, bạn cũng hãy tự chuyển cho mình một khoản nhỏ trước khi bán hàng.
+Bảng dưới đây liệt kê các kết nối có trong mã nguồn. Ảnh và ví dụ của bản 1.1.0 dùng dữ liệu mẫu. Trước khi vận hành, hãy kiểm tra đăng nhập, thử một khoản nhỏ trên tài khoản của bạn và đối chiếu giao dịch với webhook.
 
-| Ngân hàng             | Đã thử tới đâu                               | Cần có                                                |
-| --------------------- | -------------------------------------------- | ----------------------------------------------------- |
-| Vietcombank           | Khoản chuyển thật đã tới webhook             | Device ID, dashboard lấy giúp được                    |
-| TPBank                | Chỉ với dữ liệu mẫu                          | Device ID, dashboard lấy giúp được                    |
-| ACB                   | Chỉ với dữ liệu mẫu                          | Bạn tự nhập captcha, hoặc dịch vụ giải captcha của bạn |
-| MB Bank               | Chỉ với dữ liệu mẫu                          | Bạn tự nhập captcha, hoặc dịch vụ giải captcha của bạn |
-| Techcombank           | Khoản chuyển thật đã tới webhook             | Duyệt trong ứng dụng, lặp lại sau mỗi 30 phút         |
-| VPBank                | Chỉ với dữ liệu mẫu                          | Mã chia sẻ biến động số dư, không cần mật khẩu        |
-| VietinBank, BIDV, OCB | Chỉ với dữ liệu mẫu                          | Bấm **Kết nối** rồi nhập captcha hoặc OTP             |
-| Timo                  | Chỉ với dữ liệu mẫu                          | OTP lần đầu; chặn IP của một số server nước ngoài     |
+| Ngân hàng             | Cần có                                                |
+| --------------------- | ----------------------------------------------------- |
+| Vietcombank           | Device ID, dashboard lấy giúp được                    |
+| TPBank                | Device ID, dashboard lấy giúp được                    |
+| ACB                   | Bạn tự nhập captcha, hoặc dịch vụ giải captcha của bạn |
+| MB Bank               | Bạn tự nhập captcha, hoặc dịch vụ giải captcha của bạn |
+| Techcombank           | Duyệt trong ứng dụng, lặp lại sau mỗi 30 phút         |
+| VPBank                | Mã chia sẻ biến động số dư, không cần mật khẩu        |
+| VietinBank, BIDV, OCB | Bấm **Kết nối** rồi nhập captcha hoặc OTP             |
+| Timo                  | OTP lần đầu; chặn IP của một số server nước ngoài     |
 
 Ngân hàng nào chạy được hoặc bị lỗi, bạn hãy gửi [báo cáo ngân hàng](https://github.com/lehuunghi/MyPay/issues/new?template=bank_report.yml) để bảng này luôn đúng. Chi tiết từng ngân hàng ở [Ngân hàng](docs/vi/banks.md).
 
@@ -178,16 +192,6 @@ Các hướng dẫn trong kho mã nguồn
 | [Tích hợp bằng AI](docs/vi/ai-integration.md)            | Câu lệnh cho các công cụ lập trình AI                  |
 | [Xử lý sự cố](docs/vi/troubleshooting.md)                | Các lỗi thường gặp                                     |
 
-## Lịch sử dự án
-
-| Ngày       | Cột mốc                                                                                                                        |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| 12/12/2026 | Dự án, khi đó viết bằng NestJS, lấy tên Mypay và bắt đầu chạy trên server của tác giả, đăng nhập vào một tài khoản Vietcombank thật. |
-| 24/12/2026 | Thêm VPBank, VietinBank, BIDV, OCB và Timo, mới thử với dữ liệu mẫu, cùng trang xem thử.                                         |
-| 25/12/2026 | Viết lại bằng Rust. Server của tác giả chuyển sang bản Rust và đọc đúng lịch sử Vietcombank thật như trước.                      |
-
-Các commit ngày 12/12 và 24/12 được khôi phục từ bản sao lưu trên server của những ngày đó, đã bỏ cấu hình riêng. Chi tiết ở [nhật ký thay đổi](CHANGELOG.md).
-
 ## Đóng góp
 
 Mypay hoan nghênh báo lỗi, báo cáo ngân hàng và pull request. Bắt đầu với [CONTRIBUTING.md](CONTRIBUTING.md) và [quy tắc ứng xử](CODE_OF_CONDUCT.md). Lỗi bảo mật xin báo [riêng tư](SECURITY.md).
@@ -205,5 +209,3 @@ Mypay là dự án độc lập, không liên kết với ngân hàng nào, cũn
 ## Giấy phép
 
 [Apache License 2.0](LICENSE)
-
-Phát triển từ [NamHuynh208/Mypay-qr-payment-checker](https://github.com/NamHuynh208/Mypay-qr-payment-checker) · [Apache 2.0](LICENSE).
